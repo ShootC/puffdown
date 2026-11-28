@@ -1,7 +1,7 @@
 {
-  "name": "PuffDown — Quit Vaping",
-  "short_name": "PuffDown",
-  "description": "Count it. Cut it. Quit it. A puff-by-puff step-down plan to quit vaping.",
+  "name": "Stepwise — Habit Tracker",
+  "short_name": "Stepwise",
+  "description": "Step down the bad. Step up the good. Step-down plans for habits you're cutting, growing goals for habits you're building.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

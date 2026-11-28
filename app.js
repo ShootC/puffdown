@@ -1,9 +1,11 @@
-/* PuffDown — count it, cut it, quit it.
-   Everything is stored in localStorage on the device. No servers, no accounts. */
+/* Stepwise — step down the bad habits, step up the good ones. (Formerly PuffDown.)
+   Everything is stored in localStorage on this device. No servers, no accounts. */
 'use strict';
 (function () {
-  const KEY = 'puffdown:v1';
+  const KEY = 'stepwise:v2';
+  const OLD_KEY = 'puffdown:v1';
   const DAY = 864e5;
+  let S = null;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -11,30 +13,107 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const num = (v, d = 0) => { const n = parseFloat(v); return isFinite(n) ? n : d; };
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const uid = () => 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const byStart = (a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
 
   /* ---------- content ---------- */
-  const TRIGGERS = ['Waking up', 'Stress', 'Boredom', 'After eating', 'Coffee', 'Driving', 'Work break', 'Alcohol', 'Social', 'Scrolling', 'Bedtime', 'Autopilot'];
-  const PHRASE = {
-    'Waking up': 'I just woke up', 'Stress': "I'm stressed", 'Boredom': "I'm bored", 'After eating': "I've just eaten",
-    'Coffee': "I'm having coffee", 'Driving': "I'm driving", 'Work break': "I'm on a break", 'Alcohol': "I'm drinking",
-    'Social': "I'm around people who vape", 'Scrolling': "I'm scrolling my phone", 'Bedtime': "I'm getting ready for bed",
-    'Autopilot': 'I reach for it without thinking'
+  const TRIG = {
+    vape: {
+      list: ['Waking up', 'Stress', 'Boredom', 'After eating', 'Coffee', 'Driving', 'Work break', 'Alcohol', 'Social', 'Scrolling', 'Bedtime', 'Autopilot'],
+      phrase: {
+        'Waking up': 'I just woke up', 'Stress': "I'm stressed", 'Boredom': "I'm bored", 'After eating': "I've just eaten",
+        'Coffee': "I'm having coffee", 'Driving': "I'm driving", 'Work break': "I'm on a break", 'Alcohol': "I'm drinking",
+        'Social': "I'm around people who vape", 'Scrolling': "I'm scrolling my phone", 'Bedtime': "I'm getting ready for bed",
+        'Autopilot': 'I reach for it without thinking'
+      },
+      idea: {
+        'Waking up': 'leave the vape in another room and drink a full glass of water first',
+        'Stress': 'step away and take 5 slow breaths before I decide',
+        'Boredom': 'start the 5-minute SOS timer and keep my hands busy',
+        'After eating': 'get up from the table and brush my teeth or chew gum',
+        'Coffee': 'keep the vape out of reach until the cup is finished',
+        'Driving': 'keep the vape in the trunk and put on a podcast',
+        'Work break': 'take a short walk instead of a vape break',
+        'Alcohol': 'hold my drink in my vape hand and tell a friend my plan',
+        'Social': "tell people I'm cutting down and step away for 5 minutes",
+        'Scrolling': 'put the phone down and stand up for a minute',
+        'Bedtime': 'charge the vape outside the bedroom',
+        'Autopilot': 'keep the vape in a bag, not my pocket, so every puff is a choice'
+      }
+    },
+    drink: {
+      list: ['After work', 'Stress', 'Social', 'Boredom', 'With dinner', 'Weekend', 'Bad mood', 'Celebrating', 'Watching TV', "Can't sleep", 'Autopilot'],
+      phrase: {
+        'After work': 'I get home from work', 'Stress': "I'm stressed", 'Social': "I'm out with friends", 'Boredom': "I'm bored",
+        'With dinner': "I'm having dinner", 'Weekend': "it's the weekend", 'Bad mood': "I'm feeling down", 'Celebrating': "I'm celebrating",
+        'Watching TV': 'I sit down to watch TV', "Can't sleep": "I can't sleep", 'Autopilot': 'I reach for a drink without thinking'
+      },
+      idea: {
+        'After work': 'change clothes, drink a big glass of water and take a 10-minute walk before I decide',
+        'Stress': 'take 5 slow breaths and text someone before I pour anything',
+        'Social': 'order a non-alcoholic drink first and alternate every drink with water',
+        'Boredom': 'start the SOS timer and do something with my hands',
+        'With dinner': 'have sparkling water or a mocktail with the meal',
+        'Weekend': 'decide my limit before the day starts and tell my partner',
+        'Bad mood': 'go for a walk or call someone instead',
+        'Celebrating': "toast with something I enjoy that isn't alcohol",
+        'Watching TV': 'have a cold soda water or tea ready instead',
+        "Can't sleep": 'read a few pages or do a breathing exercise instead',
+        'Autopilot': 'keep no alcohol in the fridge so every drink is a choice'
+      }
+    },
+    generic: {
+      list: ['Stress', 'Boredom', 'Tired', 'Bad mood', 'Social', 'Reward', 'Scrolling', 'Autopilot'],
+      phrase: {
+        'Stress': "I'm stressed", 'Boredom': "I'm bored", 'Tired': "I'm tired", 'Bad mood': "I'm feeling down",
+        'Social': "I'm with people who do it", 'Reward': 'I want to treat myself', 'Scrolling': "I'm scrolling my phone", 'Autopilot': 'I start without thinking'
+      },
+      idea: {
+        'Stress': 'take 5 slow breaths and wait 5 minutes before I decide',
+        'Boredom': 'start the SOS timer and do something with my hands',
+        'Tired': 'drink some water and step outside for a minute',
+        'Bad mood': 'text or call someone',
+        'Social': "tell them I'm cutting down and step away for a few minutes",
+        'Reward': "pick a different treat I've planned ahead",
+        'Scrolling': 'put the phone down and stand up for a minute',
+        'Autopilot': 'make it harder to reach so every time is a choice'
+      }
+    }
   };
-  const IDEAS = {
-    'Waking up': 'leave the vape in another room and drink a full glass of water first',
-    'Stress': 'step away and take 5 slow breaths before I decide',
-    'Boredom': 'start the 5-minute SOS timer and keep my hands busy',
-    'After eating': 'get up from the table and brush my teeth or chew gum',
-    'Coffee': 'keep the vape out of reach until the cup is finished',
-    'Driving': 'keep the vape in the trunk and put on a podcast',
-    'Work break': 'take a short walk instead of a vape break',
-    'Alcohol': 'hold my drink in my vape hand and tell a friend my plan',
-    'Social': "tell people I'm cutting down and step away for 5 minutes",
-    'Scrolling': 'put the phone down and stand up for a minute',
-    'Bedtime': 'charge the vape outside the bedroom',
-    'Autopilot': 'keep the vape in a bag, not my pocket, so every puff is a choice'
+  const STACK = {
+    water: ['After I wake up', 'drink a full glass of water'],
+    walk: ['After lunch', 'walk for 10 minutes'],
+    workout: ['When I get home on workout days', 'change into my gym clothes right away'],
+    yoga: ['After my morning coffee', 'do 5 minutes of yoga'],
+    read: ['When I get into bed', 'read for 10 minutes before I pick up my phone'],
+    selfhelp: ['On Sunday evening', 'spend 10 minutes journaling about my week'],
+    learn: ['After dinner', 'practice for 15 minutes'],
+    clean: ['After dinner', 'tidy one room for 10 minutes'],
+    metime: ['When I clock out', 'take 30 minutes just for me, no work'],
+    work: ['15 minutes before my stop time', "write tomorrow's to-do list and wrap up"],
+    buildOther: ['After I', '']
   };
-  const REASON_IDEAS = ['My health', 'Save money', 'My family', 'Breathe easier', 'Not being controlled by it', 'Better sleep', 'Set an example', 'Feel proud of myself'];
+  const TPL = {
+    vape: { kind: 'cut', name: 'Vape', icon: '💨', desc: 'Count puffs, step down to quit', unit: 'puff', units: 'puffs', pace: true, trig: 'vape', money: { kind: 'pack', price: 24.99, tax: 7, perWeek: 2 }, free: 0, help: 'nicotine' },
+    drinks: { kind: 'cut', name: 'Drinks', icon: '🍺', desc: 'Count drinks, add dry days', unit: 'drink', units: 'drinks', pace: false, trig: 'drink', money: { kind: 'each', price: 6, tax: 0 }, free: 3, help: 'alcohol' },
+    cutOther: { kind: 'cut', name: '', icon: '⛔', desc: 'Anything to do less of', unit: 'time', units: 'times', pace: false, trig: 'generic', money: { kind: 'each', price: 0, tax: 0 }, free: 0 },
+    work: { kind: 'clock', name: 'Work', icon: '💼', desc: 'Clock out on time' },
+    water: { kind: 'build', name: 'Water', icon: '💧', desc: 'Glasses a day', type: 'count', unit: 'glass', units: 'glasses', from: 5, to: 8, step: 1, every: 7, perWeek: 7, quick: 1, swap: 'Drink a glass of water', swapAmt: 1 },
+    walk: { kind: 'build', name: 'Walk', icon: '🚶', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 7, perWeek: 7, quick: 10, timer: true, swap: 'Walk for 5 minutes', swapAmt: 5 },
+    workout: { kind: 'build', name: 'Workout', icon: '🏋️', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 10 squats or push-ups', swapAmt: 0 },
+    yoga: { kind: 'build', name: 'Yoga', icon: '🧘', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 5 minutes of yoga stretches', swapAmt: 1 },
+    read: { kind: 'build', name: 'Read', icon: '📖', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 14, perWeek: 7, quick: 10, timer: true, swap: 'Read for 5 minutes', swapAmt: 5 },
+    selfhelp: { kind: 'build', name: 'Self-help', icon: '🌱', desc: 'Journaling, reflection, growth', type: 'min', from: 10, to: 10, step: 0, every: 14, perWeek: 4, quick: 10, timer: true, swap: 'Write down how you feel for 5 minutes', swapAmt: 5 },
+    learn: { kind: 'build', name: 'Learn a skill', icon: '🧠', desc: 'Practice something useful', type: 'min', from: 15, to: 30, step: 5, every: 14, perWeek: 4, quick: 15, timer: true, swap: '', swapAmt: 0 },
+    clean: { kind: 'build', name: 'Cleaning', icon: '🧹', desc: 'A few minutes a day', type: 'min', from: 10, to: 10, step: 0, every: 14, perWeek: 6, quick: 5, timer: true, swap: 'Tidy one spot for 5 minutes', swapAmt: 5 },
+    metime: { kind: 'build', name: 'Me time', icon: '🛋️', desc: 'Guilt-free time for you', type: 'min', from: 30, to: 30, step: 0, every: 14, perWeek: 7, quick: 15, timer: true, swap: '', swapAmt: 0, note: "Guilt-free. It's part of the plan." },
+    buildOther: { kind: 'build', name: '', icon: '⭐', desc: 'Anything to do more of', type: 'check', from: 3, to: 3, step: 0, every: 14, perWeek: 7, quick: 1, swap: '', swapAmt: 0 }
+  };
+  const TPL_ORDER = Object.keys(TPL);
+  const CUSTOM = { cutOther: 1, buildOther: 1 };
+  const REASON_IDEAS = ['My health', 'Save money', 'My family', 'More energy', 'Feel in control', 'Better sleep', 'Set an example', 'Feel proud of myself'];
   const MILESTONES = [
     [24, '1 day', 'One full day without nicotine. Levels in your blood are already dropping fast.'],
     [72, '3 days', 'Nicotine itself is out of your system. Withdrawal often peaks around now — it gets easier from here.'],
@@ -45,79 +124,75 @@
     [8760, '1 year', 'A full year nicotine-free.']
   ];
   const LEARN = [
-    { t: 'Cutting down works — if it ends in a quit day',
+    { g: 'build', t: 'Habits take about two months, and a missed day is fine',
+      b: 'In a study that followed 96 people building a new daily habit, it took a median of 66 days for the habit to feel automatic (anywhere from 18 to 254). Missing a single day did not set people back. Being very inconsistent did.',
+      app: 'weekly goals, and daily streaks that survive one missed day but not two in a row.',
+      src: [['Lally et al., European Journal of Social Psychology', 'https://doi.org/10.1002/ejsp.674']] },
+    { g: 'build', t: 'Tie a new habit to something you already do',
+      b: 'Plans in the form “When X happens, I will do Y” had a medium-to-large effect on reaching goals across 94 studies. “After my morning coffee, I do 5 minutes of yoga” beats “I should do more yoga.”',
+      app: 'add an if-then plan on any habit page. It shows on the habit\'s card.',
+      src: [['Gollwitzer & Sheeran 2006', 'https://doi.org/10.1016/S0065-2601(06)38002-1']] },
+    { g: 'build', t: 'Start small, then grow',
+      b: 'A goal you can hit on a bad day is one you keep doing, and repetition is what builds the habit. Grow the goal once it feels routine, not before.',
+      app: 'good habits can grow on a schedule, like 10 minutes of walking now and 5 more every week.',
+      src: [] },
+    { g: 'build', t: 'Track it, and show someone',
+      b: 'A review of 138 studies found that keeping track of progress helps people reach goals. It helped more when progress was written down or shared with others.',
+      app: 'one-tap logging, and a daily report you can text to your partner.',
+      src: [['Harkin et al. 2016, Psychological Bulletin', 'https://doi.org/10.1037/bul0000025']] },
+    { g: 'build', t: 'Moving beats cravings',
+      b: 'A review of 14 studies found that even short, easy exercise cut cigarette cravings quickly, and the effect lasted up to 50 minutes.',
+      app: 'SOS suggests a walk or a glass of water as a swap, and counts it toward that habit.',
+      src: [['Taylor et al. 2007, Addiction', 'https://pubmed.ncbi.nlm.nih.gov/17286639/']] },
+    { g: 'vape', t: 'Cutting down works — if it ends in a quit day',
       b: 'A Cochrane review of reduction-to-quit trials found that cutting down first worked about as well as stopping all at once (moderate-certainty evidence). The taper is the runway, not the destination: it has to land on a real quit date.',
-      app: 'your step-down schedule always ends at 0 on a quit date.',
+      app: 'a vape plan always ends at 0 on a quit date.',
       src: [['Cochrane review CD013183', 'https://doi.org/10.1002/14651858.CD013183.pub2']] },
-    { t: 'Space it out on a schedule',
+    { g: 'vape', t: 'Space it out on a schedule',
       b: '“Scheduled reduction” means spreading use evenly across the day instead of whenever. It did best of four approaches in a 1995 trial, and a 2023 trial of 916 people found scheduled reduction plus nicotine patches beat quitting cold turkey early on. Other trials found no extra benefit, so treat it as a helpful habit, not magic.',
-      app: 'the pace line on Today shows when your next puff fits your schedule.',
+      app: 'the vape card shows when your next puff fits your schedule.',
       src: [['Cinciripini et al. 1995', 'https://quittingschedule.mdanderson.org/Pdf/Smoking_1995.pdf'], ['JMIR Formative Research 2023', 'https://formative.jmir.org/2023/1/e39487']] },
-    { t: 'Cravings are waves — they pass',
+    { g: 'vape', t: 'Cravings are waves — they pass',
       b: 'A single craving usually eases within a few minutes (most quit programs say 3–5; some sources say up to 15–20). Delaying 5–10 minutes, slow breathing, water and switching activity all help. “Urge surfing”, a mindfulness technique from psychologist Alan Marlatt, means watching the craving rise and fall without acting on it.',
       app: 'SOS gives you a 3, 5 or 10-minute timer with paced breathing.',
       src: [['Smokefree.gov: managing cravings', 'https://smokefree.gov/challenges-when-quitting/cravings-triggers/how-manage-cravings']] },
-    { t: 'Decide your if-then moves in advance',
+    { g: 'vape', t: 'Decide your if-then moves in advance',
       b: 'A meta-analysis of 12 studies found that people who wrote “If [situation], then I will [action]” plans for their high-risk moments quit more often (10.7% vs 4.9%; odds ratio 1.70).',
       app: 'tag your triggers, then make if-then plans for the top ones.',
       src: [['McWilliams et al. 2019, Health Psychology', 'https://eprints.whiterose.ac.uk/154864/']] },
-    { t: 'Put something on the line',
+    { g: 'vape', t: 'Put something on the line',
       b: 'A 2025 Cochrane review found financial incentives raise long-term quit rates (high-certainty evidence). People who put their own money into a deposit they could win back did as well as or better than people in reward-only programs.',
       app: 'a reward you are saving toward, plus an optional promise to your partner if you go over.',
       src: [['Cochrane review CD004307', 'https://doi.org/10.1002/14651858.CD004307.pub7']] },
-    { t: "Don't do it alone",
-      b: 'Text-message programs may help people quit vaping (Cochrane, low-certainty evidence, mostly young adults). Quitlines give free coaching, and many states hand out free patches or gum. Telling someone and checking in every day adds accountability.',
-      app: 'send your daily report to your accountability partner.',
-      src: [['Cochrane review: quitting vaping', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12645533/']] },
-    { t: 'Ask about medication',
+    { g: 'vape', t: 'Ask about medication',
       b: 'For cigarettes, varenicline and combination nicotine replacement (a patch plus gum or lozenges) are among the most effective quit aids, and early trials suggest varenicline helps vapers too. The Cochrane cut-down review found reduction worked best alongside medication. Patches, gum and lozenges are sold over the counter; ask a pharmacist or doctor what fits you.',
       app: '',
       src: [['Cochrane review: quitting vaping', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12645533/']] },
-    { t: 'A slip is information, not failure',
+    { g: 'vape', t: 'A slip is information, not failure',
       b: 'One puff after quit day does not erase your progress. The danger is the “I blew it, so who cares” spiral. Log it, tag the trigger, add an if-then plan for it, and go straight back to the plan.',
       app: 'slips are logged honestly without resetting your plan.',
-      src: [] }
+      src: [] },
+    { g: 'drink', t: 'Cut back on alcohol safely',
+      b: 'If you drink heavily or every day, stopping suddenly can cause dangerous withdrawal, including seizures. Step down gradually and talk to a doctor, who can help you plan and may offer medication. Get urgent care for shaking, confusion, hallucinations or a fever.',
+      app: 'the drinks plan steps down gradually instead of all at once.',
+      src: [['NIAAA: Rethinking Drinking', 'https://rethinkingdrinking.niaaa.nih.gov/']] },
+    { g: 'drink', t: 'Dry days and simple swaps',
+      b: 'Pick your dry days ahead of time. Decide your limit before you start, alternate every drink with water, keep less alcohol at home, and have a drink you enjoy that isn\'t alcohol ready.',
+      app: 'set a weekly dry-day goal on the drinks habit.',
+      src: [['NIAAA: Rethinking Drinking', 'https://rethinkingdrinking.niaaa.nih.gov/']] }
   ];
-
-  /* ---------- state ---------- */
-  const DEFAULTS = {
-    v: 1, setupDone: false, phase: 'plan', measureStart: null,
-    baseline: 0, price: 24.99, tax: 7, perWeek: 2,
-    plans: [],
-    wake: '07:00', sleep: '23:00', resetHour: 4,
-    reasons: [], pledge: '', stakes: '',
-    partnerName: '', partnerPhone: '',
-    rewardName: '', rewardCost: 0,
-    ifThen: [], puffs: [], tags: {}, wins: [], checkins: {}, stakesSeen: {},
-    installDismissed: false
-  };
-  const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));
-  function normalize(o) {
-    const s = Object.assign(fresh(), o || {});
-    ['plans', 'reasons', 'ifThen', 'puffs', 'wins'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
-    ['tags', 'checkins', 'stakesSeen'].forEach(k => { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {}; });
-    s.puffs = s.puffs.filter(t => typeof t === 'number' && isFinite(t)).sort((a, b) => a - b);
-    s.plans = s.plans.filter(p => p && p.start).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
-    s.resetHour = clamp(Math.round(num(s.resetHour, 4)), 0, 6);
-    return s;
-  }
-  function load() {
-    try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) { /* fall through */ }
-    return fresh();
-  }
-  let S = load();
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save. Is storage full?'); }
-  }
+  const LEARN_GROUPS = [['build', 'Building habits'], ['vape', 'Quitting vaping'], ['drink', 'Drinking less']];
 
   /* ---------- dates ---------- */
+  const RH = () => (S && isFinite(S.resetHour) ? S.resetHour : 4);
   const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  const dayKey = ts => keyOf(new Date(ts - (S.resetHour || 0) * 36e5));
+  const dayKey = ts => keyOf(new Date(ts - RH() * 36e5));
   const today = () => dayKey(Date.now());
   function parseKey(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
   function addDays(k, n) { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); }
   const daysBetween = (a, b) => Math.round((parseKey(b) - parseKey(a)) / DAY);
-  function dayStartTs(k) { const d = parseKey(k); d.setHours(S.resetHour || 0, 0, 0, 0); return d.getTime(); }
+  function dayStartTs(k) { const d = parseKey(k); d.setHours(RH(), 0, 0, 0); return d.getTime(); }
+  const weekStart = k => addDays(k, -((parseKey(k).getDay() + 6) % 7));
   const fmtDate = (k, o = { month: 'short', day: 'numeric' }) => parseKey(k).toLocaleDateString(undefined, o);
   const fmtDay = k => fmtDate(k, { weekday: 'short', month: 'short', day: 'numeric' });
   function fmtRange(a, b) {
@@ -126,6 +201,10 @@
     return A.getMonth() === B.getMonth() ? `${fmtDate(a)}–${B.getDate()}` : `${fmtDate(a)} – ${fmtDate(b)}`;
   }
   const fmtTime = ts => new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const fmtMin = m => new Date(2000, 0, 1, 0, Math.round(m)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  const toHHMM = m => { const r = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad(Math.floor(r / 60))}:${pad(r % 60)}`; };
+  function hm(s) { const [h, m] = String(s || '0:0').split(':').map(Number); return (h || 0) * 60 + (m || 0); }
+  const nowMin = () => (Date.now() - dayStartTs(today())) / 6e4 + RH() * 60;
   const money = n => (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function ago(ts) {
     const m = Math.floor((Date.now() - ts) / 6e4);
@@ -134,30 +213,120 @@
     const h = Math.floor(m / 60);
     return `${h} h ${m % 60} min ago`;
   }
+  const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return s >= 3600 ? `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`; };
 
-  /* ---------- puff counts ---------- */
-  let _counts = null;
-  const dirty = () => { _counts = null; };
-  function counts() {
-    if (_counts) return _counts;
-    const m = {};
-    for (const t of S.puffs) { const k = dayKey(t); m[k] = (m[k] || 0) + 1; }
-    return (_counts = m);
+  /* ---------- state ---------- */
+  const DEFAULTS = {
+    v: 2, setupDone: false, news: 2,
+    wake: '07:00', sleep: '23:00', resetHour: 4,
+    reasons: [], pledge: '', stakes: '',
+    partnerName: '', partnerPhone: '', rewardName: '', rewardCost: 0,
+    habits: [], wins: [], ifThen: [], checkins: {}, stakesSeen: {}, timers: {},
+    installDismissed: false
+  };
+  const fresh = () => clone(DEFAULTS);
+  function normHabit(h) {
+    const t = TPL[h.tpl] || {};
+    const kind = h.kind || t.kind || 'build';
+    const base = { id: uid(), tpl: kind === 'cut' ? 'cutOther' : kind === 'clock' ? 'work' : 'buildOther', kind, name: t.name || 'Habit', icon: t.icon || '⭐', archived: false, created: '', plans: [] };
+    let extra;
+    if (kind === 'cut') extra = { unit: t.unit || 'time', units: t.units || 'times', pace: !!t.pace, trig: t.trig || 'generic', money: clone(t.money || { kind: 'each', price: 0, tax: 0 }), free: t.free || 0, phase: 'plan', measureStart: null, baseline: 0, ts: [], tags: {} };
+    else if (kind === 'clock') extra = { workdays: [1, 2, 3, 4, 5], days: {}, link: null };
+    else extra = { type: t.type || 'check', unit: t.unit || '', units: t.units || '', timer: !!t.timer, quick: t.quick || 1, swap: t.swap || '', swapAmt: t.swapAmt || 0, note: t.note || '', days: {} };
+    const o = Object.assign(base, extra, h);
+    o.kind = kind;
+    if (!Array.isArray(o.plans)) o.plans = [];
+    o.plans = o.plans.filter(p => p && p.start).sort(byStart);
+    if (kind === 'cut') {
+      if (!Array.isArray(o.ts)) o.ts = [];
+      o.ts = o.ts.filter(x => typeof x === 'number' && isFinite(x)).sort((a, b) => a - b);
+      if (!isObj(o.tags)) o.tags = {};
+      if (!isObj(o.money)) o.money = { kind: 'each', price: 0, tax: 0 };
+    } else {
+      if (!isObj(o.days)) o.days = {};
+      if (kind === 'clock' && !Array.isArray(o.workdays)) o.workdays = [1, 2, 3, 4, 5];
+    }
+    if (!o.created) {
+      const c = [];
+      if (o.plans[0]) c.push(o.plans[0].start);
+      if (o.measureStart) c.push(o.measureStart);
+      if (kind === 'cut' && o.ts.length) c.push(dayKey(o.ts[0]));
+      o.created = c.length ? c.sort()[0] : today();
+    }
+    return o;
   }
-  const countOn = k => counts()[k] || 0;
-  const lastPuff = () => (S.puffs.length ? S.puffs[S.puffs.length - 1] : null);
-  function trackStart() {
-    const c = [];
-    if (S.measureStart) c.push(S.measureStart);
-    if (S.plans[0]) c.push(S.plans[0].start);
-    if (S.puffs.length) c.push(dayKey(S.puffs[0]));
-    return c.length ? c.sort()[0] : today();
+  function normalize(o) {
+    const s = Object.assign(fresh(), o || {});
+    ['reasons', 'wins', 'ifThen', 'habits'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
+    ['checkins', 'stakesSeen', 'timers'].forEach(k => { if (!isObj(s[k])) s[k] = {}; });
+    s.resetHour = clamp(Math.round(num(s.resetHour, 4)), 0, 6);
+    S = s;
+    s.habits = s.habits.filter(isObj).map(normHabit);
+    s.wins = s.wins.map(w => (typeof w === 'number' ? { t: w, h: '' } : w)).filter(w => w && isFinite(w.t));
+    s.ifThen = s.ifThen.filter(x => x && x.when && x.action);
+    s.v = 2;
+    return s;
+  }
+  function migrateV1(o) {
+    const s = { v: 2, setupDone: !!o.setupDone, news: o.setupDone ? 0 : 2 };
+    ['wake', 'sleep', 'resetHour', 'reasons', 'pledge', 'stakes', 'partnerName', 'partnerPhone', 'rewardName', 'rewardCost', 'checkins', 'installDismissed']
+      .forEach(k => { if (o[k] !== undefined) s[k] = o[k]; });
+    s.habits = []; s.wins = []; s.ifThen = []; s.stakesSeen = {};
+    if (o.setupDone) {
+      s.habits.push({
+        id: 'vape', tpl: 'vape', kind: 'cut', name: 'Vape', icon: '💨',
+        money: { kind: 'pack', price: num(o.price, 24.99), tax: num(o.tax, 7), perWeek: num(o.perWeek, 2) },
+        baseline: Math.round(num(o.baseline, 0)), phase: o.phase === 'measure' ? 'measure' : 'plan', measureStart: o.measureStart || null,
+        plans: (Array.isArray(o.plans) ? o.plans : []).map(p => Object.assign({ target: 0 }, p)),
+        ts: Array.isArray(o.puffs) ? o.puffs : [], tags: isObj(o.tags) ? o.tags : {}
+      });
+      s.wins = (Array.isArray(o.wins) ? o.wins : []).filter(t => typeof t === 'number').map(t => ({ t, h: 'vape' }));
+      s.ifThen = (Array.isArray(o.ifThen) ? o.ifThen : []).map(x => Object.assign({ h: 'vape' }, x));
+      Object.keys(isObj(o.stakesSeen) ? o.stakesSeen : {}).forEach(k => { s.stakesSeen['vape:' + k] = true; });
+    }
+    return normalize(s);
+  }
+  function load() {
+    try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) { /* fall through */ }
+    try {
+      const old = localStorage.getItem(OLD_KEY);
+      if (old) { const s = migrateV1(JSON.parse(old)); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* ignore */ } return s; }
+    } catch (e) { /* fall through */ }
+    return normalize(fresh());
+  }
+  S = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save. Is storage full?'); }
   }
 
-  /* ---------- the step-down schedule ---------- */
+  /* ---------- habits ---------- */
+  const H = id => S.habits.find(h => h.id === id) || null;
+  const KORD = { cut: 0, clock: 1, build: 2 };
+  const active = kind => S.habits.filter(h => !h.archived && (!kind || h.kind === kind)).sort((a, b) => KORD[a.kind] - KORD[b.kind]);
+  function planFor(h, k) { let p = null; for (const q of h.plans) if (q.start <= k) p = q; return p; }
+  const curPlan = h => h.plans[h.plans.length - 1] || null;
+  const tplOf = h => TPL[h.tpl] || {};
+  const isNicotine = h => tplOf(h).help === 'nicotine';
+  const isAlcohol = h => tplOf(h).help === 'alcohol';
+  const uWord = (h, n) => (n === 1 ? h.unit : h.units);
+  const bUnit = (h, n) => (h.type === 'min' ? 'min' : n === 1 ? (h.unit || h.units) : h.units);
+  const singular = w => String(w || '').trim().replace(/ies$/, 'y').replace(/(ss|sh|ch|x)es$/, '$1').replace(/s$/, '');
+
+  /* ---------- cut habits: counts ---------- */
+  let _cnt = new Map();
+  const dirty = () => { _cnt = new Map(); };
+  function counts(h) {
+    let m = _cnt.get(h.id);
+    if (!m) { m = {}; for (const t of h.ts) { const k = dayKey(t); m[k] = (m[k] || 0) + 1; } _cnt.set(h.id, m); }
+    return m;
+  }
+  const countOn = (h, k) => counts(h)[k] || 0;
+  const lastTs = h => (h.ts.length ? h.ts[h.ts.length - 1] : null);
+
+  /* ---------- cut habits: the step-down schedule ---------- */
   const _sc = new Map();
   function sched(p) {
-    const key = JSON.stringify([p.start, p.level, p.mode, p.quitDate, p.every, p.amount, p.percent, p.holds]);
+    const key = JSON.stringify([p.start, p.level, p.target, p.mode, p.quitDate, p.every, p.amount, p.percent, p.holds]);
     let r = _sc.get(key);
     if (!r) { if (_sc.size > 300) _sc.clear(); r = buildSchedule(p); _sc.set(key, r); }
     return r;
@@ -165,25 +334,26 @@
   function buildSchedule(p) {
     const n = Math.max(1, Math.round(num(p.every, 7)));
     const B = Math.max(1, Math.round(num(p.level, 1)));
+    const T = clamp(Math.round(num(p.target, 0)), 0, B - 1);
     const levels = [], lens = [];
     if (p.mode === 'date') {
       const total = Math.max(1, daysBetween(p.start, p.quitDate || addDays(p.start, 28)));
       const want = Math.ceil(total / n);
-      const N = Math.max(1, Math.min(want, B - 1));
+      const N = Math.max(1, Math.min(want, B - T - 1 || 1));
       for (let k = 0; k < N; k++) {
-        levels.push(Math.max(1, Math.round(B * (N - k) / (N + 1))));
+        levels.push(Math.max(T + 1, T + Math.round((B - T) * (N - k) / (N + 1))));
         if (N === want) lens.push(k < N - 1 ? n : total - n * (N - 1));
         else lens.push(Math.floor((k + 1) * total / N) - Math.floor(k * total / N));
       }
     } else if (p.mode === 'amount') {
       const X = Math.max(1, Math.round(num(p.amount, 10)));
-      for (let k = 0; k < 500; k++) { const L = B - X * (k + 1); if (L <= 0) break; levels.push(L); lens.push(n); }
+      for (let k = 0; k < 500; k++) { const L = B - X * (k + 1); if (L <= T) break; levels.push(L); lens.push(n); }
     } else {
       const r = clamp(num(p.percent, 20) / 100, 0.01, 0.9);
       let prev = B;
       for (let k = 0; k < 500; k++) {
         const L = Math.min(prev - 1, Math.round(B * Math.pow(1 - r, k + 1)));
-        if (L < 3) break;
+        if (T > 0 ? L <= T : L < 3) break;
         levels.push(L); lens.push(n); prev = L;
       }
     }
@@ -191,58 +361,38 @@
     const segs = [];
     let at = 0;
     levels.forEach((L, k) => {
-      const len = lens[k] + holds.filter(h => h === k).length * n;
+      const len = lens[k] + holds.filter(x => x === k).length * n;
       segs.push({ k, start: at, end: at + len, limit: L });
       at += len;
     });
-    return { segs, quitIdx: at, n };
+    return { segs, quitIdx: at, n, T };
   }
-  function planFor(k) { let p = null; for (const q of S.plans) if (q.start <= k) p = q; return p; }
-  const currentPlan = () => S.plans[S.plans.length - 1] || null;
   const quitKey = p => addDays(p.start, sched(p).quitIdx);
-  function limitFor(k) {
-    const p = planFor(k);
+  function limitFor(h, k) {
+    const p = planFor(h, k);
     if (!p) return null;
     const sc = sched(p), i = daysBetween(p.start, k);
-    if (i >= sc.quitIdx) return 0;
+    if (i >= sc.quitIdx) return sc.T;
     const seg = sc.segs.find(s => i >= s.start && i < s.end);
     return seg ? seg.limit : p.level;
   }
-  function stepInfo(k) {
-    const p = planFor(k);
+  function stepInfo(h, k) {
+    const p = planFor(h, k);
     if (!p) return null;
     const sc = sched(p), i = daysBetween(p.start, k);
     if (i >= sc.quitIdx) return { p, sc, i, quit: true, idx: sc.segs.length };
     const idx = sc.segs.findIndex(s => i >= s.start && i < s.end);
     const seg = sc.segs[idx], next = sc.segs[idx + 1];
-    return { p, sc, i, idx, seg, quit: false, daysLeft: seg.end - i, nextLimit: next ? next.limit : 0, nextKey: addDays(p.start, seg.end) };
+    return { p, sc, i, idx, seg, quit: false, daysLeft: seg.end - i, nextLimit: next ? next.limit : sc.T, nextKey: addDays(p.start, seg.end) };
   }
-  function newDraft(level) {
-    level = Math.max(1, Math.round(num(level, 1)));
-    return { mode: 'date', quitDate: addDays(today(), 28), every: 3, amount: Math.max(1, Math.round(level * 0.15)), percent: 20, level };
-  }
-  function planErrors(d) {
-    if (!(num(d.level) >= 1)) return 'Enter how many puffs a day you are starting from.';
-    if (d.mode === 'date' && (!d.quitDate || d.quitDate <= today())) return 'Pick a quit date after today.';
-    if (d.mode === 'amount' && !(num(d.amount) >= 1)) return 'Drop at least 1 puff per step.';
-    if (d.mode === 'percent' && !(num(d.percent) >= 1 && num(d.percent) <= 90)) return 'Use a percent between 1 and 90.';
-    return '';
-  }
-  const draftToPlan = (d, start) => ({
-    start, level: Math.round(num(d.level, 1)), mode: d.mode, quitDate: d.quitDate,
-    every: Math.round(num(d.every, 7)), amount: Math.round(num(d.amount, 10)), percent: num(d.percent, 20), holds: []
+  const cutPlanOf = (d, start) => ({
+    start, level: Math.round(num(d.level, 1)), target: d.goal === 'cut' ? Math.round(num(d.target, 0)) : 0, mode: d.mode, quitDate: d.quitDate,
+    every: Math.round(num(d.every, 7)), amount: Math.round(num(d.amount, 1)), percent: num(d.percent, 20), holds: []
   });
-  function commitPlan(d) {
-    const k = today();
-    S.plans = S.plans.filter(p => p.start < k);
-    S.plans.push(draftToPlan(d, k));
-    save();
-  }
 
   /* ---------- pacing (scheduled reduction) ---------- */
-  function hm(s) { const [h, m] = String(s || '0:0').split(':').map(Number); return (h || 0) * 60 + (m || 0); }
   function wakeWindow() {
-    const reset = (S.resetHour || 0) * 60;
+    const reset = RH() * 60;
     const w = (hm(S.wake) - reset + 1440) % 1440;
     let s = (hm(S.sleep) - reset + 1440) % 1440;
     if (s <= w) s += 1440;
@@ -262,36 +412,160 @@
     return { allowed, next };
   }
 
-  /* ---------- money + streaks ---------- */
-  function costs() {
-    const dev = num(S.price) * (1 + num(S.tax) / 100);
-    const daily = dev * num(S.perWeek) / 7;
-    return { dev, daily, weekly: daily * 7, yearly: daily * 365, perPuff: S.baseline > 0 ? daily / S.baseline : 0 };
+  /* ---------- cut habits: money + streaks ---------- */
+  function perUnit(h) {
+    const m = h.money || {}, tax = 1 + num(m.tax) / 100;
+    if (m.kind === 'pack') return h.baseline > 0 ? num(m.price) * tax * num(m.perWeek) / 7 / h.baseline : 0;
+    return num(m.price) * tax;
   }
-  function savings() {
-    const c = costs(), first = S.plans[0] && S.plans[0].start, t = today();
-    let avoided = 0, todayAv = 0;
-    if (first && first <= t && S.baseline > 0) {
-      for (let k = first; k < t; k = addDays(k, 1)) avoided += S.baseline - countOn(k);
-      todayAv = Math.max(0, S.baseline * dayFrac() - countOn(t));
-      avoided += todayAv;
+  function weeklySpend(h) {
+    const m = h.money || {};
+    if (m.kind === 'pack') return num(m.price) * (1 + num(m.tax) / 100) * num(m.perWeek);
+    return perUnit(h) * num(h.baseline) * 7;
+  }
+  function savings(h) {
+    const first = h.plans[0] && h.plans[0].start, t = today(), pu = perUnit(h);
+    let avoided = 0;
+    if (first && first <= t && h.baseline > 0) {
+      for (let k = first; k < t; k = addDays(k, 1)) avoided += h.baseline - countOn(h, k);
+      if (h.pace) avoided += Math.max(0, h.baseline * dayFrac() - countOn(h, t));
     }
-    const m = avoided * c.perPuff;
-    return { avoided: Math.round(avoided), money: m, todayMoney: todayAv * c.perPuff, devices: c.dev > 0 ? m / c.dev : 0 };
+    return { avoided: Math.round(avoided), money: avoided * pu };
   }
-  function dayResults() {
-    const out = [], first = S.plans[0] && S.plans[0].start, t = today();
+  const totalSaved = () => active('cut').reduce((a, h) => a + Math.max(0, savings(h).money), 0);
+  function dayResults(h) {
+    const out = [], first = h.plans[0] && h.plans[0].start, t = today();
     if (!first) return out;
-    for (let k = first; k < t; k = addDays(k, 1)) { const L = limitFor(k), c = countOn(k); out.push({ k, L, c, ok: c <= L }); }
+    for (let k = first; k < t; k = addDays(k, 1)) { const L = limitFor(h, k), c = countOn(h, k); out.push({ k, L, c, ok: c <= L }); }
     return out;
   }
-  function streaks() {
-    const r = dayResults();
+  function cutStreak(h) {
+    const r = dayResults(h);
     let run = 0, best = 0;
     for (const d of r) { if (d.ok) { run++; best = Math.max(best, run); } else run = 0; }
     return { cur: run, best, ok: r.filter(d => d.ok).length, total: r.length };
   }
-  const winsOn = k => S.wins.filter(t => dayKey(t) === k).length;
+  function freeDaysThisWeek(h) {
+    const t = today();
+    let n = 0;
+    for (let k = weekStart(t); k < t; k = addDays(k, 1)) if (k >= h.created && countOn(h, k) === 0) n++;
+    return n;
+  }
+  const freeWord = h => (isAlcohol(h) ? 'dry days' : 'days with none');
+  function quitSince(h) {
+    const p = curPlan(h), qs = p ? dayStartTs(quitKey(p)) : Date.now(), lp = lastTs(h);
+    return lp != null && lp > qs - DAY ? lp : qs;
+  }
+
+  /* ---------- clock habit (work) ---------- */
+  function cutoffFor(h, k) {
+    const p = planFor(h, k);
+    if (!p) return 18 * 60;
+    const steps = p.step > 0 ? Math.floor(daysBetween(p.start, k) / Math.max(1, p.every)) : 0;
+    return Math.max(p.to, p.from - p.step * steps);
+  }
+  const isWorkday = (h, k) => h.workdays.includes(parseKey(k).getDay());
+  function outMin(h, k) { const e = h.days[k]; if (!e || !e.out) return null; return Math.round((e.out - dayStartTs(k)) / 6e4) + RH() * 60; }
+  function clockStatus(h, k) {
+    if (k < h.created) return 'pre';
+    const m = outMin(h, k);
+    if (!isWorkday(h, k)) return m == null ? 'off' : 'worked';
+    if (m == null) return k < today() ? 'none' : 'open';
+    return m <= cutoffFor(h, k) ? 'ok' : 'late';
+  }
+  const clockHit = s => s === 'ok' || s === 'off';
+  function clockStats(h) {
+    const t = today();
+    let wd = 0, ok = 0, sum = 0, n = 0;
+    for (let i = 1; i <= 14; i++) {
+      const k = addDays(t, -i);
+      if (k < h.created) break;
+      const s = clockStatus(h, k);
+      if (isWorkday(h, k)) { wd++; if (s === 'ok') ok++; }
+      const m = outMin(h, k);
+      if (m != null && isWorkday(h, k)) { sum += m; n++; }
+    }
+    let run = clockHit(clockStatus(h, t)) && clockStatus(h, t) !== 'off' ? 1 : 0;
+    for (let k = addDays(t, -1); k >= h.created; k = addDays(k, -1)) { if (clockHit(clockStatus(h, k))) run++; else break; }
+    return { wd, ok, avg: n ? sum / n : null, run };
+  }
+
+  /* ---------- build habits ---------- */
+  function goalFor(h, k) {
+    const p = planFor(h, k);
+    if (!p) return null;
+    const steps = p.step > 0 ? Math.floor(daysBetween(p.start, k) / Math.max(1, p.every)) : 0;
+    const v = p.step > 0 ? Math.min(p.to, p.from + p.step * steps) : p.from;
+    return p.grow === 'days' ? { goal: 1, perWeek: clamp(v, 1, 7) } : { goal: Math.max(1, v), perWeek: clamp(p.perWeek || 7, 1, 7) };
+  }
+  const valOn = (h, k) => num(h.days[k], 0);
+  function hitOn(h, k) { const g = goalFor(h, k); return !!g && valOn(h, k) >= g.goal; }
+  function weekInfo(h, k) {
+    const ws = weekStart(k), t = today(), g = goalFor(h, k) || goalFor(h, addDays(ws, 6)) || { perWeek: 7, goal: 1 };
+    const start = h.plans[0] ? h.plans[0].start : ws;
+    const avail = 7 - clamp(daysBetween(ws, start), 0, 7);
+    const target = Math.min(g.perWeek, avail);
+    const days = [];
+    let hits = 0, open = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(ws, i), hit = d <= t && hitOn(h, d);
+      if (hit) hits++;
+      if (d >= t && d >= start && !hit) open++;
+      days.push({ k: d, hit, fut: d > t, today: d === t });
+    }
+    const left = Math.max(0, target - hits);
+    return { hits, perWeek: target, full: g.perWeek, on: target > 0 && hits >= target, days, left, reachable: left <= open };
+  }
+  function buildStreak(h) {
+    const t = today(), start = h.plans[0] ? h.plans[0].start : t, g = goalFor(h, t);
+    if (!g) return { n: 0, unit: 'day' };
+    if (g.perWeek >= 7) {
+      let n = hitOn(h, t) ? 1 : 0, miss = 0;
+      for (let k = addDays(t, -1); k >= start; k = addDays(k, -1)) {
+        if (hitOn(h, k)) { n++; miss = 0; } else if (++miss >= 2) break;
+      }
+      return { n, unit: 'day' };
+    }
+    let n = weekInfo(h, t).on ? 1 : 0;
+    for (let ws = addDays(weekStart(t), -7); ws >= weekStart(start); ws = addDays(ws, -7)) {
+      if (weekInfo(h, ws).on) n++; else break;
+    }
+    return { n, unit: 'week' };
+  }
+  const streakText = s => (s.n ? `${plural(s.n, s.unit)} streak` : 'No streak yet');
+  function missedYesterday(h) {
+    const t = today(), y = addDays(t, -1), g = goalFor(h, t);
+    return !!g && g.perWeek >= 7 && h.plans[0] && h.plans[0].start <= y && !hitOn(h, y) && !hitOn(h, t);
+  }
+  function addVal(h, k, d) {
+    const v = Math.max(0, valOn(h, k) + d);
+    if (v > 0) h.days[k] = v; else delete h.days[k];
+  }
+  function amtText(h, v) {
+    if (h.type === 'check') return v >= 1 ? 'Done' : 'Not yet';
+    return `${v} ${bUnit(h, v)}`;
+  }
+
+  /* ---------- timers ---------- */
+  const timerOn = h => S.timers[h.id] || 0;
+  function stopTimer(h) {
+    const s = S.timers[h.id];
+    if (!s) return 0;
+    delete S.timers[h.id];
+    const mins = clamp(Math.round((Date.now() - s) / 6e4), 1, 240);
+    addVal(h, dayKey(s), mins);
+    save();
+    return mins;
+  }
+
+  /* ---------- misc ---------- */
+  const winsOn = k => S.wins.filter(w => dayKey(w.t) === k).length;
+  const winsFor = h => S.wins.filter(w => w.h === h.id).length;
+  const ifThenFor = h => S.ifThen.filter(x => x.h === h.id);
+  function trackStart() {
+    const c = S.habits.map(h => h.created).filter(Boolean).sort();
+    return c[0] || today();
+  }
 
   /* ---------- small UI helpers ---------- */
   const C = 2 * Math.PI * 46;
@@ -302,12 +576,15 @@
   const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isTyping = () => { const a = document.activeElement; return a && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
   const modalOpen = () => $('#modal-root').classList.contains('open');
-  function toast(msg) {
+  let toastFn = null;
+  function toast(msg, label, fn) {
     const t = $('#toast');
-    t.textContent = msg;
+    t.innerHTML = `<span>${esc(msg)}</span>${label ? `<button data-act="toastAct">${esc(label)}</button>` : ''}`;
+    toastFn = label ? fn : null;
+    t.classList.toggle('act', !!label);
     t.classList.add('show');
     clearTimeout(t._h);
-    t._h = setTimeout(() => t.classList.remove('show'), 2400);
+    t._h = setTimeout(() => { t.classList.remove('show', 'act'); toastFn = null; }, label ? 4000 : 2400);
   }
   function smsLink(numStr, body) {
     const n = String(numStr || '').replace(/[^\d+]/g, '');
@@ -322,7 +599,7 @@
   function closeModal() { const r = $('#modal-root'); r.classList.remove('open'); r.innerHTML = ''; }
   function confirmModal(title, bodyHTML, okLabel, onOk, danger) {
     modal(`<h2>${esc(title)}</h2><div class="muted">${bodyHTML}</div>
-      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary${danger ? ' danger-btn' : ''}" id="cm-ok" ${danger ? 'style="background:var(--bad);color:#fff"' : ''}>${esc(okLabel)}</button></div>`);
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary${danger ? ' danger-btn' : ''}" id="cm-ok">${esc(okLabel)}</button></div>`);
     $('#cm-ok').onclick = () => { closeModal(); onOk(); };
   }
   function numberModal(title, sub, def, onOk) {
@@ -335,35 +612,274 @@
     $('#nm-ok').onclick = go;
     inp.onkeydown = e => { if (e.key === 'Enter') go(); };
   }
+  function timeModal(title, sub, def, onSave, clearLabel, onClear) {
+    modal(`<h2>${esc(title)}</h2><p class="muted small">${sub}</p><input id="tm-in" type="time" value="${esc(def)}">
+      <div class="setup-nav">${onClear ? `<button class="ghost" id="tm-clear">${esc(clearLabel)}</button>` : '<button class="ghost" data-act="closeModal">Cancel</button>'}<button class="primary" id="tm-ok">Save</button></div>`);
+    $('#tm-ok').onclick = () => { const v = $('#tm-in').value; if (!v) return toast('Pick a time'); closeModal(); onSave(hm(v)); };
+    if (onClear) $('#tm-clear').onclick = () => { closeModal(); onClear(); };
+  }
+  const segHTML = (f, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${String(cur) === String(v) ? 'on' : ''}" data-act="dset" data-f="${f}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const optsHTML = (vals, cur, label) => vals.map(n => `<option value="${n}" ${+cur === n ? 'selected' : ''}>${label ? label(n) : n}</option>`).join('');
+  const evLabel = n => (n === 1 ? 'Every day' : n === 7 ? 'Every week' : n === 14 ? 'Every 2 weeks' : n === 21 ? 'Every 3 weeks' : n === 28 ? 'Every 4 weeks' : `Every ${n} days`);
+  const WD = [[1, 'M'], [2, 'T'], [3, 'W'], [4, 'T'], [5, 'F'], [6, 'S'], [0, 'S']];
+  const WDN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   /* ---------- UI state ---------- */
   let view = 'today';
-  let setupStep = 0;
-  let setupMeasure = false;
+  let curH = null;
   let draft = null;
-  let draftFromBaseline = false;
-  let tagUntil = 0;
+  let setup = { step: 0, picks: [], drafts: [] };
+  let tagFor = null;
   let tagMsg = null;
   let sos = null;
+  let urge = { h: null, sw: [] };
   let installEvt = null;
   let lastTap = 0;
 
-  /* ---------- shared fragments ---------- */
-  function tagChipsHTML() {
-    if (tagMsg && Date.now() < tagMsg.until) {
-      const plan = S.ifThen.find(x => x.trigger === tagMsg.t);
-      return `<div class="card tagcard"><div class="top"><div class="lbl">Trigger: ${esc(tagMsg.t)}</div><button class="x" data-act="tagMsgClose" aria-label="Close">✕</button></div>
-        ${plan ? `<p><b class="okc">Your plan:</b> If ${esc(plan.when)}, then I will ${esc(plan.action)}.</p>`
-          : `<p class="small">Make an if-then plan for this moment so next time you already know what to do.</p><button class="ghost sm" data-act="addIfThen" data-t="${esc(tagMsg.t)}">Make a plan for “${esc(tagMsg.t)}”</button>`}</div>`;
+  /* ---------- plan drafts (add habit / change plan / setup) ---------- */
+  function newDraft(tid, ctx) {
+    const t = TPL[tid], d = { tpl: tid, kind: t.kind, ctx, name: t.name, icon: t.icon, measure: false };
+    if (t.kind === 'cut') {
+      const dr = tid === 'drinks';
+      Object.assign(d, {
+        unit: t.unit, units: t.units, money: clone(t.money), free: t.free || 0, level: '',
+        goal: dr ? 'cut' : 'quit', target: 1, mode: dr ? 'amount' : 'date', quitDate: addDays(today(), 28),
+        every: dr ? 7 : 3, amount: 1, amountSet: dr, percent: 20
+      });
+    } else if (t.kind === 'clock') {
+      Object.assign(d, { cutoff: '18:00', earlier: false, to: '17:30', step: 15, every: 7, workdays: [1, 2, 3, 4, 5] });
+    } else {
+      const check = t.type === 'check';
+      Object.assign(d, {
+        type: t.type, unit: t.unit || '', units: t.units || '', from: t.from, perWeek: t.perWeek || 7,
+        to: t.to > t.from ? t.to : check ? Math.min(7, t.from + 1) : t.from * 2,
+        step: t.step || (t.type === 'min' ? 5 : 1), every: t.every || 14, grow: t.to > t.from, timer: !!t.timer, quick: t.quick || 1
+      });
     }
-    if (Date.now() >= tagUntil) return '';
-    return `<div class="card tagcard"><div class="top"><div class="lbl">What triggered that?</div><button class="x" data-act="tagClose" aria-label="Skip">✕</button></div>
-      <div class="chips">${TRIGGERS.map(t => `<button class="chip" data-act="tag" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
+    return d;
+  }
+  function draftFromHabit(h) {
+    const d = newDraft(TPL[h.tpl] ? h.tpl : h.kind === 'cut' ? 'cutOther' : h.kind === 'clock' ? 'work' : 'buildOther', 'plan');
+    d.hid = h.id; d.name = h.name; d.icon = h.icon;
+    const k = today(), p = curPlan(h);
+    if (h.kind === 'cut') {
+      const L = limitFor(h, k);
+      let lvl = L > 0 ? L : 0;
+      if (!lvl) { let s = 0; for (let i = 1; i <= 3; i++) s += countOn(h, addDays(k, -i)); lvl = Math.round(s / 3) || h.baseline || 20; }
+      Object.assign(d, { unit: h.unit, units: h.units, level: lvl, money: clone(h.money), free: h.free });
+      if (p) {
+        Object.assign(d, { mode: p.mode, every: p.every, amount: p.amount, percent: p.percent, goal: p.target > 0 ? 'cut' : 'quit', amountSet: true });
+        if (p.target > 0) d.target = p.target;
+        const q = quitKey(p);
+        if (q > k) d.quitDate = q;
+      }
+    } else if (h.kind === 'clock') {
+      const c = cutoffFor(h, k), down = !!(p && p.step > 0 && p.to < c);
+      Object.assign(d, { cutoff: toHHMM(c), earlier: down, to: toHHMM(down ? p.to : c - 30), step: p && p.step > 0 ? p.step : 15, every: p ? p.every : 7, workdays: h.workdays.slice() });
+    } else {
+      const g = goalFor(h, k) || { goal: 1, perWeek: 7 }, check = h.type === 'check', cur = check ? g.perWeek : g.goal;
+      const grow = !!(p && p.step > 0 && p.to > cur);
+      Object.assign(d, {
+        type: h.type, unit: h.unit, units: h.units, from: cur, perWeek: g.perWeek, grow, timer: h.timer, quick: h.quick,
+        to: grow ? p.to : check ? Math.min(7, cur + 1) : cur * 2, step: p && p.step > 0 ? p.step : d.step, every: p ? p.every : 14
+      });
+    }
+    return d;
+  }
+  function draftErrors(d, preview) {
+    if (!preview && d.ctx !== 'plan' && CUSTOM[d.tpl] && !String(d.name || '').trim()) return 'Give this habit a name.';
+    if (d.kind === 'cut') {
+      if (d.measure) return '';
+      if (!preview && d.ctx !== 'plan' && d.tpl === 'cutOther' && !String(d.units || '').trim()) return 'Say what you count (for example: cans).';
+      const L = num(d.level);
+      if (!(L >= 1)) return `Enter how many ${d.units || 'times'} a day you're starting from.`;
+      if (d.goal === 'cut') {
+        const T = num(d.target, -1);
+        if (!(T >= 1)) return 'Set a daily goal of 1 or more, or choose Quit completely.';
+        if (T >= L) return `Your goal has to be lower than ${Math.round(L)} a day.`;
+      }
+      if (d.mode === 'date' && (!d.quitDate || d.quitDate <= today())) return 'Pick a date after today.';
+      if (d.mode === 'amount' && !(num(d.amount) >= 1)) return `Drop at least 1 ${d.unit || 'time'} per step.`;
+      if (d.mode === 'percent' && !(num(d.percent) >= 1 && num(d.percent) <= 90)) return 'Use a percent between 1 and 90.';
+    } else if (d.kind === 'clock') {
+      if (!d.cutoff) return 'Pick a clock-out time.';
+      if (d.earlier && !(hm(d.to) < hm(d.cutoff))) return 'Your final clock-out time has to be earlier than the starting one.';
+      if (!d.workdays.length) return 'Pick at least one work day.';
+    } else {
+      if (!preview && d.ctx !== 'plan' && d.type === 'count' && !String(d.units || '').trim()) return 'Say what you count (for example: pages).';
+      const f = num(d.from);
+      if (!(f >= 1)) return d.type === 'check' ? 'Pick at least 1 day a week.' : 'Set a daily goal of at least 1.';
+      if (d.grow) {
+        if (!(num(d.to) > f)) return 'The goal you grow to has to be bigger than where you start.';
+        if (d.type !== 'check' && !(num(d.step) >= 1)) return 'Grow by at least 1 each step.';
+      }
+    }
+    return '';
+  }
+  function pushPlan(h, plan) { const k = today(); h.plans = h.plans.filter(p => p.start < k); plan.start = k; h.plans.push(plan); }
+  function commitDraft(h, d) {
+    if (h.kind === 'cut') {
+      pushPlan(h, cutPlanOf(d, today()));
+      if (d.ctx !== 'plan' || d.fromBaseline) h.baseline = Math.round(num(d.level));
+      h.phase = 'plan';
+    } else if (h.kind === 'clock') {
+      const c = hm(d.cutoff);
+      pushPlan(h, { from: c, to: d.earlier ? Math.min(c, hm(d.to)) : c, step: d.earlier ? num(d.step, 15) : 0, every: Math.max(1, num(d.every, 7)) });
+      h.workdays = d.workdays.slice();
+    } else {
+      const check = h.type === 'check';
+      const from = check ? clamp(Math.round(num(d.from)), 1, 7) : Math.max(1, Math.round(num(d.from)));
+      const to = d.grow ? (check ? clamp(Math.round(num(d.to)), from, 7) : Math.max(from, Math.round(num(d.to)))) : from;
+      pushPlan(h, {
+        grow: check ? 'days' : 'goal', from, to,
+        step: d.grow && to > from ? (check ? 1 : Math.max(1, Math.round(num(d.step, 1)))) : 0,
+        every: Math.max(1, Math.round(num(d.every, 14))), perWeek: check ? 7 : clamp(Math.round(num(d.perWeek, 7)), 1, 7)
+      });
+    }
+    dirty(); save();
+  }
+  function createHabit(d) {
+    const t = TPL[d.tpl];
+    const id = !CUSTOM[d.tpl] && !S.habits.some(x => x.id === d.tpl) ? d.tpl : uid();
+    const h = normHabit({ id, tpl: d.tpl, kind: t.kind, name: String(d.name || t.name || 'Habit').trim(), icon: d.icon || t.icon, created: today() });
+    if (h.kind === 'cut') {
+      if (d.tpl === 'cutOther') { h.units = String(d.units || 'times').trim(); h.unit = singular(h.units) || h.units; }
+      h.money = clone(d.money); h.free = Math.round(num(d.free));
+      if (d.measure) { h.phase = 'measure'; h.measureStart = today(); }
+    } else if (h.kind === 'build') {
+      if (d.tpl === 'buildOther') { h.type = d.type; h.units = d.type === 'count' ? String(d.units).trim() : ''; h.unit = singular(h.units) || h.units; h.timer = d.type === 'min'; h.quick = d.type === 'min' ? 10 : 1; }
+    }
+    S.habits.push(h);
+    if (!(h.kind === 'cut' && d.measure)) commitDraft(h, d);
+    if (h.tpl === 'metime') active('clock').forEach(w => { if (!w.link) w.link = h.id; });
+    if (h.kind === 'clock') { const mt = active('build').find(x => x.tpl === 'metime'); if (mt) h.link = mt.id; }
+    S.news = 2;
+    save();
+    return h;
+  }
+
+  /* ---------- plan editors ---------- */
+  function editorHTML(d) {
+    return d.kind === 'cut' ? cutEditorHTML(d) : d.kind === 'clock' ? clockEditorHTML(d) : buildEditorHTML(d);
+  }
+  function previewHTML(d) {
+    return d.kind === 'cut' ? cutPreviewHTML(d) : d.kind === 'clock' ? clockPreviewHTML(d) : buildPreviewHTML(d);
+  }
+  function moneyFieldsHTML(d) {
+    const m = d.money;
+    if (m.kind === 'pack') {
+      return `<div class="grid2"><label class="fld"><span>Price per vape ($)</span><input type="number" inputmode="decimal" step="0.01" data-plan="money.price" value="${esc(m.price)}"></label>
+        <label class="fld"><span>Sales tax (%)</span><input type="number" inputmode="decimal" step="0.1" data-plan="money.tax" value="${esc(m.tax)}"></label></div>
+        <label class="fld"><span>Vapes per week</span><input type="number" inputmode="decimal" step="0.5" data-plan="money.perWeek" value="${esc(m.perWeek)}"></label>`;
+    }
+    return `<label class="fld"><span>Cost per ${esc(d.unit || 'one')} ($, optional)</span><input type="number" inputmode="decimal" step="0.01" data-plan="money.price" value="${m.price || ''}" placeholder="0"></label>`;
+  }
+  function spendLine(d) {
+    const m = d.money || {}, tax = 1 + num(m.tax) / 100;
+    const w = m.kind === 'pack' ? num(m.price) * tax * num(m.perWeek) : num(m.price) * tax * num(d.level) * 7;
+    if (!(w > 0)) return '';
+    return `<p class="bigspend">Right now that's about <b>${money(w)}</b> a week and <b>${money(w / 7 * 365)}</b> a year.</p>`;
+  }
+  function cutEditorHTML(d) {
+    const isNew = d.ctx !== 'plan', u = esc(d.units || 'times');
+    return `${isNew && d.tpl === 'cutOther' ? `<div class="grid2"><label class="fld"><span>Name</span><input data-plan="name" value="${esc(d.name)}" placeholder="Soda"></label>
+        <label class="fld"><span>What you count</span><input data-plan="units" value="${esc(d.units === 'times' ? '' : d.units)}" placeholder="cans"></label></div>` : ''}
+      <label class="fld"><span>${isNew ? `About how many ${u} a day right now?` : `Starting from (${u} per day)`}</span><input type="number" inputmode="numeric" min="1" data-plan="level" value="${esc(d.level)}" placeholder="${d.tpl === 'vape' ? '200' : '4'}"></label>
+      ${isNew ? moneyFieldsHTML(d) : ''}
+      <div class="fld"><span>Your goal</span>${segHTML('goal', d.goal, [['quit', 'Quit completely'], ['cut', 'Cut down to…']])}</div>
+      ${d.goal === 'cut' ? `<label class="fld"><span>At most this many ${u} a day</span><input type="number" inputmode="numeric" min="1" data-plan="target" value="${esc(d.target)}"></label>` : ''}
+      ${isNew && d.tpl === 'drinks' ? `<label class="fld"><span>Dry days each week</span><select data-plan="free" data-num="1">${optsHTML([0, 1, 2, 3, 4, 5, 6, 7], d.free, n => (n === 0 ? 'None' : n))}</select></label>` : ''}
+      <div class="fld"><span>How to step down</span>${segHTML('mode', d.mode, [['date', 'Pick a date'], ['amount', `Drop by ${u}`], ['percent', 'Drop by %']])}</div>
+      ${d.mode === 'date' ? `<label class="fld"><span>${d.goal === 'quit' ? 'Quit date' : 'Reach my goal by'}</span><input type="date" data-plan="quitDate" min="${addDays(today(), 1)}" value="${esc(d.quitDate)}"></label>` : ''}
+      ${d.mode === 'amount' ? `<label class="fld"><span>How many ${u} to drop each step</span><input type="number" inputmode="numeric" min="1" data-plan="amount" value="${esc(d.amount)}"></label>` : ''}
+      ${d.mode === 'percent' ? `<label class="fld"><span>Percent to drop each step</span><input type="number" inputmode="numeric" min="1" max="90" data-plan="percent" value="${esc(d.percent)}"></label>` : ''}
+      <label class="fld"><span>How often the limit drops</span><select data-plan="every" data-num="1">${optsHTML([1, 2, 3, 4, 5, 7, 10, 14], d.every, evLabel)}</select></label>
+      ${d.tpl === 'drinks' ? '<p class="warnmsg">If you drink heavily or every day, stopping suddenly can be dangerous. Cutting down step by step is the safer way, and a doctor can help you plan it.</p>' : ''}
+      <div class="preview" id="pe-preview">${cutPreviewHTML(d)}</div>`;
+  }
+  function cutPreviewHTML(d) {
+    const err = draftErrors(Object.assign({}, d, { measure: false }), true);
+    const spend = d.ctx !== 'plan' ? spendLine(d) : '';
+    if (err) return `${spend}<p class="warnmsg">${esc(err)}</p>`;
+    const p = cutPlanOf(d, today()), sc = sched(p), q = quitKey(p), T = sc.T;
+    const list = sc.segs.slice(0, 6).map(s => `<li><span>${fmtDay(addDays(p.start, s.start))}</span><b>${s.limit}/day</b></li>`).join('')
+      + (sc.segs.length > 6 ? `<li class="muted"><span>… ${plural(sc.segs.length - 6, 'more step')}</span><span></span></li>` : '')
+      + `<li class="quitli"><span>${fmtDay(q)}</span><b>${T === 0 ? 'Quit day 🎉' : `Goal: ${T}/day 🎉`}</b></li>`;
+    const warns = [];
+    if (!sc.segs.length) warns.push(T === 0 ? 'This plan means quitting today — cold turkey.' : 'This plan drops you straight to your goal today.');
+    else if (sc.segs[0].limit < p.level * 0.6) warns.push('Big first cut. Doable, but expect a rough few days.');
+    if (sc.quitIdx > 90) warns.push("That's a long runway. Steady plans that land within a couple of months tend to keep their momentum.");
+    return `${spend}<div class="pv-sum"><b>${plural(sc.segs.length, 'step')}</b> · ${T === 0 ? 'quit' : 'reach your goal'} in <b>${plural(sc.quitIdx, 'day')}</b></div>${stairSVG(null, p, false)}<ul class="pv-list">${list}</ul>${warns.map(w => `<p class="warnmsg">${w}</p>`).join('')}`;
+  }
+  function clockEditorHTML(d) {
+    return `<label class="fld"><span>Clock out by</span><input type="time" data-plan="cutoff" value="${esc(d.cutoff)}"></label>
+      <div class="fld"><span>Over time</span>${segHTML('earlier', d.earlier, [[false, 'Keep this time'], [true, 'Move it earlier']])}</div>
+      ${d.earlier ? `<div class="grid2"><label class="fld"><span>Final clock-out time</span><input type="time" data-plan="to" value="${esc(d.to)}"></label>
+        <label class="fld"><span>Earlier by</span><select data-plan="step" data-num="1">${optsHTML([10, 15, 30], d.step, n => `${n} min`)}</select></label></div>
+        <label class="fld"><span>How often</span><select data-plan="every" data-num="1">${optsHTML([7, 14], d.every, evLabel)}</select></label>` : ''}
+      <div class="fld"><span>Work days</span><div class="daypick">${WD.map(([v, l]) => `<button class="${d.workdays.includes(v) ? 'on' : ''}" data-act="dday" data-v="${v}" aria-label="${WDN[v]}">${l}</button>`).join('')}</div></div>
+      <div class="preview" id="pe-preview">${clockPreviewHTML(d)}</div>`;
+  }
+  function clockPreviewHTML(d) {
+    const err = draftErrors(d, true);
+    if (err) return `<p class="warnmsg">${esc(err)}</p>`;
+    const c = hm(d.cutoff), off = 7 - d.workdays.length;
+    const note = `<p class="small muted">${off ? `Your ${plural(off, 'day')} off count as wins when you don't work. ` : ''}Tap “Clock out” when you stop for the day.</p>`;
+    if (!d.earlier) return `<p>Clock out by <b>${fmtMin(c)}</b> on work days.</p>${note}`;
+    const to = hm(d.to), step = num(d.step, 15), every = num(d.every, 7), rows = [];
+    for (let i = 0, m = c; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), m }); if (m <= to) break; m = Math.max(to, m - step); }
+    return `<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${fmtMin(r.m)}</b></li>`).join('')}</ul>${note}`;
+  }
+  function buildEditorHTML(d) {
+    const isNew = d.ctx !== 'plan', check = d.type === 'check';
+    const uw = d.type === 'min' ? 'minutes' : esc(d.units || 'times');
+    const evs = [7, 14, 21, 28];
+    return `${isNew && d.tpl === 'buildOther' ? `<label class="fld"><span>Name</span><input data-plan="name" value="${esc(d.name)}" placeholder="Stretch"></label>
+        <div class="fld"><span>How you track it</span>${segHTML('type', d.type, [['check', 'Done or not'], ['min', 'Minutes'], ['count', 'Count']])}</div>
+        ${d.type === 'count' ? `<label class="fld"><span>What you count</span><input data-plan="units" value="${esc(d.units)}" placeholder="pages"></label>` : ''}` : ''}
+      ${check ? `<label class="fld"><span>Days a week${d.grow ? ' to start' : ''}</span><select data-plan="from" data-num="1">${optsHTML([1, 2, 3, 4, 5, 6, 7], d.from)}</select></label>`
+        : `<label class="fld"><span>Daily goal${d.grow ? ' to start' : ''} (${uw})</span><input type="number" inputmode="numeric" min="1" data-plan="from" value="${esc(d.from)}"></label>`}
+      <div class="fld"><span>Over time</span>${segHTML('grow', d.grow, [[false, 'Keep it steady'], [true, 'Grow it']])}</div>
+      ${d.grow ? (check
+        ? `<div class="grid2"><label class="fld"><span>Grow to (days a week)</span><select data-plan="to" data-num="1">${optsHTML([2, 3, 4, 5, 6, 7], d.to)}</select></label>
+            <label class="fld"><span>Add a day</span><select data-plan="every" data-num="1">${optsHTML(evs, d.every, evLabel)}</select></label></div>`
+        : `<div class="grid2"><label class="fld"><span>Grow to (${uw})</span><input type="number" inputmode="numeric" min="1" data-plan="to" value="${esc(d.to)}"></label>
+            <label class="fld"><span>Add each step</span><input type="number" inputmode="numeric" min="1" data-plan="step" value="${esc(d.step)}"></label></div>
+            <label class="fld"><span>How often</span><select data-plan="every" data-num="1">${optsHTML(evs, d.every, evLabel)}</select></label>`) : ''}
+      ${!check ? `<label class="fld"><span>Days a week</span><select data-plan="perWeek" data-num="1">${optsHTML([1, 2, 3, 4, 5, 6, 7], d.perWeek, n => (n === 7 ? 'Every day' : n))}</select></label>` : ''}
+      <div class="preview" id="pe-preview">${buildPreviewHTML(d)}</div>`;
+  }
+  function buildPreviewHTML(d) {
+    const err = draftErrors(d, true);
+    if (err) return `<p class="warnmsg">${esc(err)}</p>`;
+    const check = d.type === 'check', from = Math.round(num(d.from)), to = d.grow ? Math.round(num(d.to)) : from;
+    const step = check ? 1 : Math.round(num(d.step, 1)), every = num(d.every, 14);
+    const u = d.type === 'min' ? 'min' : null;
+    const word = v => (check ? `${plural(v, 'day')} a week` : `${v} ${u || (v === 1 ? (d.unit || singular(d.units) || 'time') : (d.units || 'times'))} a day`);
+    const days = !check && +d.perWeek < 7 ? `, ${d.perWeek} days a week` : '';
+    if (!d.grow) return `<p>Goal: <b>${word(from)}</b>${days}.</p><p class="small muted">A goal you can hit on a bad day is the right size.</p>`;
+    const rows = [];
+    for (let i = 0, v = from; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), v }); if (v >= to) break; v = Math.min(to, v + step); }
+    return `<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${word(r.v)}</b></li>`).join('')}</ul>${days ? `<p class="small">${d.perWeek} days a week.</p>` : ''}<p class="small muted">Start small on purpose. You can change the pace any time.</p>`;
+  }
+
+  /* ---------- shared fragments ---------- */
+  function tagChipsHTML(h) {
+    const tg = TRIG[h.trig] || TRIG.generic;
+    if (tagMsg && tagMsg.h === h.id && Date.now() < tagMsg.until) {
+      const plan = S.ifThen.find(x => x.h === h.id && x.trigger === tagMsg.t);
+      return `<div class="tagbox"><div class="top"><div class="lbl">Trigger: ${esc(tagMsg.t)}</div><button class="x" data-act="tagMsgClose" aria-label="Close">✕</button></div>
+        ${plan ? `<p><b class="okc">Your plan:</b> If ${esc(plan.when)}, then I will ${esc(plan.action)}.</p>`
+          : `<p class="small">Make an if-then plan for this moment so next time you already know what to do.</p><button class="ghost sm" data-act="addIfThen" data-h="${h.id}" data-t="${esc(tagMsg.t)}">Make a plan for “${esc(tagMsg.t)}”</button>`}</div>`;
+    }
+    if (!tagFor || tagFor.h !== h.id || Date.now() >= tagFor.until) return '';
+    return `<div class="tagbox"><div class="top"><div class="lbl">What triggered that?</div><button class="x" data-act="tagClose" aria-label="Skip">✕</button></div>
+      <div class="chips">${tg.list.map(t => `<button class="chip" data-act="tag" data-h="${h.id}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
   }
   function whyCard() {
     const r = S.reasons.filter(x => x && String(x).trim());
     if (!r.length && !S.pledge) return '';
-    return `<div class="card"><div class="lbl">Why I'm quitting</div>${r.length ? `<ul class="reasons">${r.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${S.pledge ? `<div class="pledge">${esc(S.pledge)}</div>` : ''}</div>`;
+    return `<div class="card"><div class="lbl">Why I'm doing this</div>${r.length ? `<ul class="reasons">${r.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${S.pledge ? `<div class="pledge">${esc(S.pledge)}</div>` : ''}</div>`;
   }
   function checkinCard(k) {
     const ci = S.checkins[k] || {};
@@ -371,142 +887,256 @@
     const crave = ['None', 'Mild', 'Some', 'Strong', 'Intense'];
     return `<div class="card"><div class="lbl">Daily check-in${ci.mood && ci.crave ? ' ✓' : ''}</div>
       <div class="ci-row"><span>Mood</span><div class="ci">${moods.map((e, i) => `<button class="${ci.mood === i + 1 ? 'on' : ''}" data-act="ci" data-f="mood" data-v="${i + 1}" aria-label="Mood ${i + 1}">${e}</button>`).join('')}</div></div>
-      <div class="ci-row"><span>Cravings</span><div class="ci words">${crave.map((e, i) => `<button class="${ci.crave === i + 1 ? 'on' : ''}" data-act="ci" data-f="crave" data-v="${i + 1}">${e}</button>`).join('')}</div></div></div>`;
+      ${active('cut').length ? `<div class="ci-row"><span>Urges</span><div class="ci words">${crave.map((e, i) => `<button class="${ci.crave === i + 1 ? 'on' : ''}" data-act="ci" data-f="crave" data-v="${i + 1}">${e}</button>`).join('')}</div></div>` : ''}</div>`;
   }
   function installBanner() {
     if (isStandalone() || S.installDismissed) return '';
-    return `<div class="banner"><span>📲</span><span class="grow">Add PuffDown to your home screen so it works offline and your data stays safe.</span><button class="link" data-act="installHelp">How</button><button class="x" data-act="dismissInstall" aria-label="Dismiss">✕</button></div>`;
+    return `<div class="banner"><span>📲</span><span class="grow">Add Stepwise to your home screen so it works offline and your data stays safe.</span><button class="link" data-act="installHelp">How</button><button class="x" data-act="dismissInstall" aria-label="Dismiss">✕</button></div>`;
   }
   function installCardHTML() {
-    if (installEvt) return `<p class="muted small">Installing makes PuffDown open like an app and work offline.</p><button class="primary block" data-act="install">Install app</button>`;
-    if (isIOS()) return `<p class="muted small">On iPhone, apps on the home screen work offline and iOS will not clear their data.</p><ol class="small"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Open PuffDown from the new icon from now on.</li></ol>`;
-    return `<p class="muted small">Installing makes PuffDown open like an app and work offline.</p><ol class="small"><li>Open the browser menu (⋮).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;
+    if (installEvt) return `<p class="muted small">Installing makes Stepwise open like an app and work offline.</p><button class="primary block" data-act="install">Install app</button>`;
+    if (isIOS()) return `<p class="muted small">On iPhone, apps on the home screen work offline and iOS will not clear their data.</p><ol class="small"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Open Stepwise from the new icon from now on.</li></ol>`;
+    return `<p class="muted small">Installing makes Stepwise open like an app and work offline.</p><ol class="small"><li>Open the browser menu (⋮).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;
+  }
+  function weekDots(h) {
+    const w = weekInfo(h, today());
+    return `<div class="wk" aria-label="${w.hits} of ${w.perWeek} days this week">${w.days.map((d, i) => `<span class="${d.hit ? 'on' : ''}${d.today ? ' today' : ''}">${WD[i][1]}</span>`).join('')}</div>`;
   }
 
-  /* ---------- Today ---------- */
-  function tapButton(c, L, color, label) {
-    const pct = L ? c / L : 0;
-    return `<div class="tapwrap"><button class="tap${L && c > L ? ' over' : ''}" data-act="puff" aria-label="Log one puff">
-      ${ringSVG(L ? (c > L ? 1 : pct) : 0, color)}
-      <span class="tap-inner"><span class="big">${c}</span><span class="of">${label}</span><span class="hint">Tap each puff</span></span></button></div>
-      <div class="row-btns"><button class="ghost sm" data-act="undo">↶ Undo</button><button class="ghost sm" data-act="addSeveral">+ Add several</button></div>`;
+  /* ---------- Today: habit cards ---------- */
+  function cutCard(h) {
+    const k = today(), c = countOn(h, k);
+    const plusBtn = (cls, label) => `<button class="plus cut${cls}" data-act="log" data-h="${h.id}" aria-label="Log one ${esc(h.unit)}">${label || '+1'}</button>`;
+    const head = (n) => `<div class="hc-t"><span class="ic">${esc(h.icon)}</span><span class="nm">${esc(h.name)}</span>${n ? `<span class="hc-n">${n}</span>` : ''}</div>`;
+    if (h.phase === 'measure') {
+      const start = h.measureStart || k, dayNo = daysBetween(start, k) + 1, full = daysBetween(start, k);
+      return `<div class="hc"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head(`${c} ${uWord(h, c)} today`)}
+        <div class="hc-s">Counting your normal amount · day ${dayNo}${dayNo <= 3 ? ' of 3' : ''}</div>
+        ${full >= 1 ? `<div class="hc-s okc"><b>Ready:</b> tap to build your plan</div>` : '<div class="hc-s">Use it like you normally would and log every one.</div>'}</button>${plusBtn('')}</div>${tagChipsHTML(h)}</div>`;
+    }
+    const L = limitFor(h, k);
+    if (L == null) return `<div class="hc"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head('')}<div class="hc-s">No plan yet</div></button><button class="ghost sm" data-act="editPlan" data-h="${h.id}">Make a plan</button></div></div>`;
+    const info = stepInfo(h, k);
+    if (L === 0) {
+      const ms = Math.max(0, Date.now() - quitSince(h));
+      const d = Math.floor(ms / DAY), hh = Math.floor((ms % DAY) / 36e5), m = Math.floor((ms % 36e5) / 6e4);
+      return `<div class="hc done"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head('')}
+        <div class="freesm">${d}<small>d</small> ${hh}<small>h</small> ${m}<small>m</small></div>
+        <div class="hc-s">${isNicotine(h) ? 'Nicotine-free' : 'Free'} since your last one${c ? ` · ${plural(c, 'slip')} today` : ''}</div></button>
+        <button class="ghost sm" data-act="slip" data-h="${h.id}">Log a slip</button></div>${tagChipsHTML(h)}</div>`;
+    }
+    const over = c > L, pct = c / L;
+    const color = over ? 'var(--bad)' : pct >= 0.85 ? 'var(--warn)' : 'var(--accent)';
+    let line, cls = '';
+    if (over) { cls = 'badc'; line = `<b>${c - L} over</b> today's limit. Keep logging honestly.`; }
+    else if (c === L) { cls = 'warnc'; line = "That's today's limit. Urge? Tap SOS."; }
+    else if (h.pace) {
+      const p = pace(L, c);
+      if (c < p.allowed) line = `<b>${L - c}</b> left · on pace`;
+      else { cls = 'warnc'; line = `<b>${L - c}</b> left · next fits at <b>${fmtTime(p.next)}</b>`; }
+    } else line = `<b>${L - c}</b> left today`;
+    const T = info.sc.T, q = quitKey(info.p), toQ = daysBetween(k, q);
+    const stepLine = info.quit ? `At your goal: ${T}/day` : `Step ${info.idx + 1} of ${info.sc.segs.length} · ${toQ === 1 ? `${T ? 'goal' : 'quit day'} tomorrow` : `${toQ} days to ${T ? 'goal' : 'quit'}`}`;
+    const free = h.free > 0 ? ` · ${freeDaysThisWeek(h)} of ${h.free} ${freeWord(h)}` : '';
+    return `<div class="hc${over ? ' over' : ''}"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head(`${c} of ${L} ${uWord(h, L)}`)}
+      <div class="hbar"><i style="width:${(clamp(pct, 0, 1) * 100).toFixed(1)}%;background:${color}"></i></div>
+      <div class="hc-s ${cls}">${line}</div><div class="hc-s">${stepLine}${free}</div></button>${plusBtn(over ? ' over' : '')}</div>${tagChipsHTML(h)}</div>`;
+  }
+  function clockCard(h) {
+    const k = today(), s = clockStatus(h, k), cut = cutoffFor(h, k), m = outMin(h, k);
+    const head = `<div class="hc-t"><span class="ic">${esc(h.icon)}</span><span class="nm">${esc(h.name)}</span></div>`;
+    let body, act = '', cls = '';
+    if (s === 'open') {
+      const late = nowMin() > cut;
+      body = `<div class="hc-s">Clock out by <b>${fmtMin(cut)}</b></div>${late ? `<div class="hc-s warnc">Past your stop time. Wrap up and go.</div>` : `<div class="hc-s">${Math.max(1, Math.round(cut - nowMin()))} min to go</div>`}`;
+      act = `<button class="primary sm" data-act="clockOut" data-h="${h.id}">Clock out</button>`;
+    } else if (s === 'ok' || s === 'late') {
+      cls = s === 'ok' ? ' done' : '';
+      body = `<div class="hc-s">Clocked out at <b>${fmtMin(m)}</b></div><div class="hc-s ${s === 'ok' ? 'okc' : 'warnc'}">${s === 'ok' ? 'On time ✓' : `${Math.round(m - cut)} min past ${fmtMin(cut)}. Tomorrow's a new day.`}</div>`;
+      act = `<button class="ghost sm" data-act="clockUndo" data-h="${h.id}">Undo</button>`;
+    } else if (s === 'off') {
+      cls = ' done';
+      body = `<div class="hc-s">Day off. Enjoy it.</div>`;
+      act = `<button class="ghost sm" data-act="workedOff" data-h="${h.id}">I worked</button>`;
+    } else {
+      body = `<div class="hc-s">Worked on a day off</div>`;
+      act = `<button class="ghost sm" data-act="clockUndo" data-h="${h.id}">Undo</button>`;
+    }
+    let me = '';
+    const mt = h.link && H(h.link);
+    if ((s === 'ok' || s === 'late') && mt && !mt.archived && !hitOn(mt, k)) {
+      const g = goalFor(mt, k);
+      me = timerOn(mt)
+        ? `<div class="tagbox"><b>${esc(mt.icon)} ${esc(mt.name)} running</b> · <span class="tm" data-tm="${mt.id}">${mmss(Date.now() - timerOn(mt))}</span></div>`
+        : `<div class="tagbox"><p style="margin:0 0 8px"><b>${esc(mt.name)} starts now.</b> ${g ? `${g.goal} min, ` : ''}guilt-free. It's part of the plan.</p><button class="primary sm" data-act="timerStart" data-h="${mt.id}">Start ${esc(mt.name.toLowerCase())} timer</button></div>`;
+    }
+    return `<div class="hc${cls}"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head}${body}</button>${act}</div>${me}</div>`;
+  }
+  function buildCard(h) {
+    const k = today(), g = goalFor(h, k);
+    if (!g) return '';
+    const v = valOn(h, k), hit = v >= g.goal, w = weekInfo(h, k), run = timerOn(h);
+    const check = h.type === 'check';
+    const n = check ? `${w.hits} of ${w.perWeek} this week` : `${v} of ${g.goal} ${bUnit(h, g.goal)}`;
+    const plan = ifThenFor(h)[0];
+    let sub;
+    if (missedYesterday(h)) sub = `<span class="warnc">Missed yesterday. Don't miss twice.</span>`;
+    else if (plan && !hit) sub = esc(plan.when);
+    else if (h.note && !hit) sub = esc(h.note);
+    else { const st = buildStreak(h); sub = st.n ? streakText(st) : check ? (w.on ? 'Weekly goal hit ✓' : w.reachable ? `${plural(w.left, 'more day')} to go this week` : 'Fresh start next week') : ''; }
+    let visual = '';
+    if (check || g.perWeek < 7) visual = weekDots(h);
+    else if (h.type === 'count' && g.goal <= 12) visual = `<div class="gdots">${Array.from({ length: g.goal }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('')}</div>`;
+    else visual = `<div class="hbar"><i style="width:${(clamp(v / g.goal, 0, 1) * 100).toFixed(1)}%;background:var(--accent)"></i></div>`;
+    if (!check && g.perWeek < 7) sub = `${w.hits} of ${w.perWeek} days this week${sub ? ` · ${sub}` : ''}`;
+    let act;
+    if (check) act = `<button class="chk${v >= 1 ? ' on' : ''}" data-act="bCheck" data-h="${h.id}" aria-label="${v >= 1 ? 'Mark not done' : 'Mark done'}">✓</button>`;
+    else if (run) act = `<button class="qbtn stop" data-act="timerStop" data-h="${h.id}" aria-label="Stop timer"><span class="tm" data-tm="${h.id}">${mmss(Date.now() - run)}</span> ■</button>`;
+    else act = `<div class="acts"><button class="plus good" data-act="bAdd" data-h="${h.id}" aria-label="Add ${h.quick} ${esc(bUnit(h, h.quick))}">+${h.quick}</button>${h.timer ? `<button class="tbtn" data-act="timerStart" data-h="${h.id}" aria-label="Start timer">▶</button>` : ''}</div>`;
+    return `<div class="hc${hit ? ' done' : ''}"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">
+      <div class="hc-t"><span class="ic">${esc(h.icon)}</span><span class="nm">${esc(h.name)}</span><span class="hc-n">${n}</span>${hit ? '<span class="donechip">Done</span>' : ''}</div>
+      ${visual}${sub ? `<div class="hc-s">${sub}</div>` : ''}</button>${act}</div></div>`;
+  }
+  function yesterdayCard() {
+    const k = today(), y = addDays(k, -1), items = [];
+    let stakes = '';
+    active().forEach(h => {
+      if (h.created > y) return;
+      if (h.kind === 'cut') {
+        const L = limitFor(h, y), c = countOn(h, y);
+        if (L == null) return;
+        const ok = c <= L;
+        items.push(`<span class="ychip ${ok ? 'ok' : 'bad'}">${esc(h.icon)} ${c}/${L} ${ok ? '✓' : '✗'}</span>`);
+        if (!ok && S.stakes && !S.stakesSeen[`${h.id}:${y}`] && !stakes) {
+          stakes = `<p class="small">${esc(h.name)} went over. You promised: <b>${esc(S.stakes)}</b>. Keep your word, then let it go. Today is a fresh start.</p><button class="ghost sm" data-act="stakesDone" data-h="${h.id}" data-k="${y}">Done</button>`;
+        }
+      } else if (h.kind === 'clock') {
+        const s = clockStatus(h, y);
+        if (s === 'pre') return;
+        const label = { ok: 'on time ✓', late: 'late ✗', off: 'day off ✓', worked: 'worked ✗', none: 'not logged' }[s];
+        items.push(`<span class="ychip ${clockHit(s) ? 'ok' : s === 'none' ? '' : 'bad'}">${esc(h.icon)} ${label}</span>`);
+      } else {
+        const g = goalFor(h, y);
+        if (!g) return;
+        const hit = hitOn(h, y);
+        if (g.perWeek >= 7 || hit) items.push(`<span class="ychip ${hit ? 'ok' : 'bad'}">${esc(h.icon)} ${hit ? '✓' : '✗'}</span>`);
+      }
+    });
+    if (!items.length) return '';
+    return `<div class="card"><div class="lbl">Yesterday</div><div class="ychips">${items.join('')}</div>${stakes}</div>`;
+  }
+  function newsCard() {
+    if (S.news >= 2) return '';
+    return `<div class="card news"><div class="lbl">New</div><h2>PuffDown is now Stepwise</h2>
+      <p class="small">Your vape plan and everything you logged are right here. You can now track good habits too.</p>
+      <p class="small">Start with one or two easy ones. Water and walking also help with cravings.</p>
+      <div class="row-btns" style="justify-content:flex-start"><button class="primary sm" data-act="openAdd">Add a habit</button><button class="ghost sm" data-act="newsClose">Not now</button></div></div>`;
   }
   function todayHTML() {
-    const k = today();
-    if (S.phase === 'measure') return measureHTML(k);
-    const L = limitFor(k);
-    if (L == null) return `<div class="empty"><h2>No plan yet</h2><p class="muted">Build your step-down plan to get a daily limit.</p><button class="primary" data-act="editPlan">Build my plan</button></div>`;
-    if (L === 0) return quitHTML(k);
-    const c = countOn(k), info = stepInfo(k), p = pace(L, c);
-    const pct = c / L, over = c > L;
-    const color = over ? 'var(--bad)' : pct >= 0.85 ? 'var(--warn)' : 'var(--accent)';
-    const q = quitKey(info.p), toQuit = daysBetween(k, q);
-    const dayNo = daysBetween(S.plans[0].start, k) + 1;
-    const lp = lastPuff();
-    const lastLine = lp && dayKey(lp) === k ? `<span class="sub">Last puff ${ago(lp)}</span>` : '';
-    let paceLine, cls;
-    if (over) { cls = 'bad'; paceLine = `Over today's limit by <b>${c - L}</b>. Keep logging honestly — every puff you skip still counts.${S.stakes ? `<span class="sub">Your promise: ${esc(S.stakes)}</span>` : ''}`; }
-    else if (c === L) { cls = 'warn'; paceLine = `That's today's limit. Cravings from here? Tap <b>SOS</b> and outlast them.`; }
-    else if (c < p.allowed) { cls = 'ok'; paceLine = `<b>${L - c}</b> left today · on pace`; }
-    else { cls = 'warn'; paceLine = `<b>${L - c}</b> left today · ahead of pace<span class="sub">Next puff fits your schedule at <b>${fmtTime(p.next)}</b></span>`; }
-
-    const sv = savings(), st = streaks();
-    const y = addDays(k, -1), Ly = limitFor(y);
-    let yCard = '';
-    if (Ly != null) {
-      const cy = countOn(y), ok = cy <= Ly;
-      yCard = `<div class="card"><div class="lbl">Yesterday</div><div class="steprow"><div><b class="${ok ? 'okc' : 'badc'}">${cy}</b> of ${Ly} puffs</div><div>${ok ? '✅ Under limit' : '❌ Over limit'}</div></div>
-        ${!ok && S.stakes && !S.stakesSeen[y] ? `<p class="small">You promised: <b>${esc(S.stakes)}</b>. Keep your word, then let it go — today is a fresh start.</p><button class="ghost sm" data-act="stakesDone" data-k="${y}">Done</button>` : ''}</div>`;
+    const k = today(), cuts = active('cut'), clocks = active('clock'), builds = active('build');
+    if (!cuts.length && !clocks.length && !builds.length) {
+      return `${installBanner()}<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div></div>
+        <div class="empty"><h2>No habits yet</h2><p class="muted">Add one habit to cut down and one or two easy ones to build.</p><button class="primary" data-act="openAdd">Add a habit</button></div>`;
     }
+    const counted = builds.filter(h => { const g = goalFor(h, k); return g && (g.perWeek >= 7 || hitOn(h, k) || !weekInfo(h, k).on); });
+    const done = counted.filter(h => hitOn(h, k)).length;
+    const saved = totalSaved();
+    let best = { n: 0, unit: 'day' };
+    builds.forEach(h => { const s = buildStreak(h); if (s.n > best.n) best = s; });
+    cuts.forEach(h => { const s = cutStreak(h); if (s.cur > best.n) best = { n: s.cur, unit: 'day' }; });
+    const tiles = [];
+    if (cuts.length) tiles.push(`<div class="tile"><div class="tv">${money(saved)}</div><div class="tl">saved so far</div></div>`);
+    if (cuts.length || clocks.length) tiles.push(`<div class="tile"><div class="tv">${winsOn(k)}</div><div class="tl">urges beaten today</div></div>`);
+    tiles.push(`<div class="tile"><div class="tv">${best.n}</div><div class="tl">best ${best.unit} streak going</div></div>`);
     return `${installBanner()}
-      <div class="hdr"><div><div class="eyebrow">Day ${dayNo} · Step ${info.idx + 1} of ${info.sc.segs.length}</div><h1>Today</h1></div><span class="chip-s accent">${toQuit === 1 ? 'Quit day tomorrow' : `${toQuit} days to quit`}</span></div>
-      ${tapButton(c, L, color, `of ${L} puffs today`)}
-      <div class="pace ${cls}">${paceLine}${lastLine}</div>
-      ${tagChipsHTML()}
-      <div class="tiles3">
-        <div class="tile"><div class="tv">${money(Math.max(0, sv.money))}</div><div class="tl">saved so far</div></div>
-        <div class="tile"><div class="tv">${st.cur}</div><div class="tl">day streak under limit</div></div>
-        <div class="tile"><div class="tv">${winsOn(k)}</div><div class="tl">cravings beaten today</div></div>
-      </div>
-      <button class="sosbtn" data-act="goSOS">🌊 Craving? Ride it out with SOS</button>
-      <div class="card"><div class="lbl">This step</div>
-        <div class="steprow"><div><b>${L}</b> puffs/day</div><div class="muted">${info.daysLeft === 1 ? 'last day of this step' : `${info.daysLeft} days left`}</div></div>
-        <div class="nextline">Next: ${info.nextLimit > 0 ? `<b>${info.nextLimit}</b>/day from ${fmtDay(info.nextKey)}` : `<b class="okc">Quit day 🎉</b> ${fmtDay(q)}`}</div></div>
-      ${yCard}
+      <div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div>${counted.length ? `<span class="chip-s${done === counted.length ? ' accent' : ''}">${done} of ${counted.length} done</span>` : ''}</div>
+      ${newsCard()}
+      ${cuts.length || clocks.length ? `<div class="sec">Cutting down</div>${cuts.map(cutCard).join('')}${clocks.map(clockCard).join('')}
+        <button class="sosbtn" data-act="goSOS">🌊 Urge? Ride it out with SOS</button>` : ''}
+      ${builds.length ? `<div class="sec">Building</div>${builds.map(buildCard).join('')}` : ''}
+      <button class="ghost block addrow" data-act="openAdd">+ Add a habit</button>
+      <div class="tiles${tiles.length}">${tiles.join('')}</div>
+      ${yesterdayCard()}
       ${checkinCard(k)}
       ${whyCard()}`;
-  }
-  function measureHTML(k) {
-    const start = S.measureStart || k;
-    const dayNo = daysBetween(start, k) + 1;
-    const c = countOn(k);
-    const done = [];
-    for (let d = start; d < k; d = addDays(d, 1)) done.push({ d, c: countOn(d) });
-    const avg = done.length ? Math.round(done.reduce((a, b) => a + b.c, 0) / done.length) : 0;
-    return `${installBanner()}
-      <div class="hdr"><div><div class="eyebrow">Finding your baseline</div><h1>Day ${dayNo}${dayNo <= 3 ? ' of 3' : ''}</h1></div><span class="chip-s">No limit yet</span></div>
-      ${tapButton(c, 0, 'var(--accent)', 'puffs today')}
-      <div class="pace">Vape like you normally would and tap <b>every</b> puff. We need your real number to build a plan you can actually follow.</div>
-      ${tagChipsHTML()}
-      ${done.length ? `<div class="card"><div class="lbl">Baseline so far</div><ul class="pv-list">${done.map(x => `<li><span>${fmtDay(x.d)}</span><b>${x.c} puffs</b></li>`).join('')}</ul><p>Average: <b>${avg}</b> puffs/day</p></div>` : ''}
-      ${done.length >= 3 && avg > 0 ? `<button class="primary block" data-act="buildFromBaseline">Build my plan from ${avg} puffs/day</button>`
-        : done.length >= 1 && avg > 0 ? `<button class="ghost block" data-act="buildFromBaseline">Build my plan now (${plural(done.length, 'day')} of data)</button>`
-        : `<p class="muted small center">Your plan unlocks after your first full day of counting.</p>`}
-      <button class="sosbtn" data-act="goSOS">🌊 Craving? Try SOS anyway</button>
-      ${whyCard()}`;
-  }
-  function quitHTML(k) {
-    const p = currentPlan(), q = quitKey(p), qs = dayStartTs(q), lp = lastPuff();
-    const since = lp != null && lp > qs - DAY ? lp : qs;
-    const ms = Math.max(0, Date.now() - since), hrs = ms / 36e5;
-    const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / 36e5), m = Math.floor((ms % 36e5) / 6e4);
-    const sv = savings();
-    const ni = MILESTONES.findIndex(x => hrs < x[0]);
-    const prevH = ni > 0 ? MILESTONES[ni - 1][0] : 0;
-    let recent = 0;
-    for (let i = 0; i < 3; i++) recent += countOn(addDays(k, -i));
-    return `${installBanner()}
-      <div class="hdr"><div><div class="eyebrow">Quit day was ${fmtDate(q)}</div><h1>Nicotine-free</h1></div><span class="chip-s accent">🎉 Quit mode</span></div>
-      <div class="card center"><div class="freebig">${d}<small>d</small> ${h}<small>h</small> ${m}<small>m</small></div><div class="muted">since your last puff</div>
-        ${ni >= 0 ? `<div class="bar" style="margin-top:14px"><i style="width:${(((hrs - prevH) / (MILESTONES[ni][0] - prevH)) * 100).toFixed(1)}%"></i></div><div class="small muted" style="margin-top:6px">Next milestone: <b>${MILESTONES[ni][1]}</b></div>` : ''}</div>
-      ${tagChipsHTML()}
-      <div class="tiles3">
-        <div class="tile"><div class="tv">${money(Math.max(0, sv.money))}</div><div class="tl">saved so far</div></div>
-        <div class="tile"><div class="tv">${S.wins.length}</div><div class="tl">cravings beaten</div></div>
-        <div class="tile"><div class="tv">${countOn(k)}</div><div class="tl">slips today</div></div>
-      </div>
-      <button class="sosbtn" data-act="goSOS">🌊 Craving? Ride it out with SOS</button>
-      ${recent > 15 ? `<div class="card"><div class="lbl">Back to a taper?</div><p class="small">You've logged ${recent} puffs in the last 3 days. No shame — a short new step-down plan can get you back to zero.</p><button class="ghost sm" data-act="editPlan">Start a short taper</button></div>` : ''}
-      ${checkinCard(k)}
-      <div class="card"><div class="lbl">Milestones</div>${MILESTONES.map(([hh, t, txt]) => `<div class="ms ${hrs >= hh ? 'done' : ''}"><span class="ic">${hrs >= hh ? '✓' : ''}</span><div><b>${t}</b>${esc(txt)}${hh === 8760 ? ` About ${money(costs().yearly)} kept in your pocket.` : ''}</div></div>`).join('')}</div>
-      <div class="card"><div class="lbl">Normal withdrawal</div><p class="small">Irritability, restlessness, trouble focusing, poor sleep and a bigger appetite are common in the first few weeks and fade with time. They mean your brain is recalibrating.</p></div>
-      ${whyCard()}
-      <button class="ghost block" data-act="slip">Log a slip</button>`;
   }
 
-  /* ---------- Plan ---------- */
-  function stairSVG(p, withActual) {
+  /* ---------- Habits list ---------- */
+  function habitStatus(h) {
+    const k = today();
+    if (h.kind === 'cut') {
+      if (h.phase === 'measure') return 'Counting your normal amount';
+      const L = limitFor(h, k);
+      if (L == null) return 'No plan yet';
+      const p = curPlan(h), q = quitKey(p);
+      if (L === 0) return `Free since ${fmtDate(q)}`;
+      return `${countOn(h, k)}/${L} today · ${sched(p).T ? 'goal' : 'quit'} ${fmtDate(q)}`;
+    }
+    if (h.kind === 'clock') return `Clock out by ${fmtMin(cutoffFor(h, k))}`;
+    const g = goalFor(h, k);
+    if (!g) return '';
+    const w = weekInfo(h, k);
+    return h.type === 'check' ? `${w.hits} of ${w.perWeek} days this week` : `${amtText(h, valOn(h, k))} of ${g.goal} today${g.perWeek < 7 ? ` · ${w.hits}/${w.perWeek} days` : ''}`;
+  }
+  function habitsHTML() {
+    const list = active(), arch = S.habits.filter(h => h.archived);
+    const groups = [['cut', 'Cutting down'], ['clock', 'Limiting'], ['build', 'Building']];
+    return `<div class="hdr"><div><div class="eyebrow">Your habits</div><h1>Habits</h1></div><span class="chip-s">${list.length} active</span></div>
+      ${groups.map(([kd, label]) => { const g = list.filter(h => h.kind === kd); return g.length ? `<div class="sec">${label}</div><div class="card list-card">${g.map(h => `<button class="hrow" data-act="openHabit" data-h="${h.id}"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>${esc(habitStatus(h))}</small></span><span class="chev">›</span></button>`).join('')}</div>` : ''; }).join('')}
+      ${list.length ? '' : '<div class="empty"><h2>No habits yet</h2></div>'}
+      <button class="primary block" data-act="openAdd">+ Add a habit</button>
+      <div class="card"><div class="lbl">One at a time</div><p class="small">Trying to change everything at once is the most common way people stall. Add a new habit once your current ones have felt steady for about two weeks.</p></div>
+      ${arch.length ? `<div class="sec">Archived</div><div class="card list-card">${arch.map(h => `<div class="hrow"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>History kept</small></span><button class="ghost sm" data-act="unarchive" data-h="${h.id}">Restore</button><button class="x" data-act="delHabit" data-h="${h.id}" aria-label="Delete ${esc(h.name)} permanently">🗑</button></div>`).join('')}</div>` : ''}`;
+  }
+  function libraryHTML(mode) {
+    const groups = [['To cut down', ['vape', 'drinks', 'cutOther']], ['To limit', ['work']], ['To build', TPL_ORDER.filter(t => TPL[t].kind === 'build')]];
+    const has = tid => !CUSTOM[tid] && S.habits.some(h => h.tpl === tid && !h.archived);
+    return groups.map(([label, ids]) => `<div class="lbl" style="margin-top:14px">${label}</div><div class="lib">${ids.map(tid => {
+      const t = TPL[tid], name = t.name || (tid === 'cutOther' ? 'Something else' : 'Something else');
+      if (mode === 'pick') return `<button class="${setup.picks.includes(tid) ? 'on' : ''}" data-act="pickT" data-t="${tid}"><span class="ic">${t.icon}</span><span><b>${esc(name)}</b><small>${esc(t.desc)}</small></span></button>`;
+      const added = has(tid);
+      return `<button class="${added ? 'added' : ''}" ${added ? 'disabled' : `data-act="addTpl" data-t="${tid}"`}><span class="ic">${t.icon}</span><span><b>${esc(name)}</b><small>${added ? 'Already added' : esc(t.desc)}</small></span></button>`;
+    }).join('')}</div>`).join('');
+  }
+  function openAdd() {
+    const n = active().length;
+    modal(`<h2>Add a habit</h2>
+      ${n >= 5 ? `<p class="warnmsg">You already have ${n} habits going. You'll do better adding one at a time, once the others feel steady.</p>` : '<p class="muted small">Pick one. You can always add more later.</p>'}
+      ${libraryHTML('add')}
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Close</button></div>`);
+  }
+  function openDraftModal(title, sub, saveAct, extra) {
+    modal(`<h2>${title}</h2>${sub ? `<p class="muted small">${sub}</p>` : ''}<div id="pe-wrap">${editorHTML(draft)}</div>
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" data-act="${saveAct}">Save</button></div>${extra || ''}`);
+  }
+
+  /* ---------- habit pages ---------- */
+  function pageHead(h, eyebrow, chip) {
+    return `<button class="back" data-act="tab" data-tab="habits">‹ Habits</button>
+      <div class="hdr"><div><div class="eyebrow">${eyebrow}</div><h1>${esc(h.icon)} ${esc(h.name)}</h1></div>${chip || ''}</div>`;
+  }
+  function stairSVG(h, p, withActual) {
     const sc = sched(p);
-    const W = 340, H = 160, pl = 30, pb = 22, pt = 12, pr = 8;
+    const W = 340, H2 = 160, pl = 30, pb = 22, pt = 12, pr = 8;
     const total = Math.max(sc.quitIdx + Math.max(2, Math.round(sc.quitIdx * 0.08)), 7);
     const ti = daysBetween(p.start, today());
     let maxY = p.level;
     const acts = [];
-    if (withActual) {
+    if (withActual && h) {
       for (let i = 0; i <= Math.min(ti, total - 1); i++) {
-        const k = addDays(p.start, i), c = countOn(k);
-        acts.push({ i, c, L: limitFor(k) });
+        const k = addDays(p.start, i), c = countOn(h, k);
+        acts.push({ i, c, L: limitFor(h, k) });
         if (c > maxY) maxY = c;
       }
     }
     maxY = Math.max(1, maxY) * 1.08;
     const x = i => pl + (i / total) * (W - pl - pr);
-    const y = v => pt + (1 - v / maxY) * (H - pt - pb);
+    const y = v => pt + (1 - v / maxY) * (H2 - pt - pb);
     const f = v => v.toFixed(1);
-    let d = sc.segs.length ? `M${f(x(0))},${f(y(sc.segs[0].limit))}` : `M${f(x(0))},${f(y(0))}`;
+    let d = `M${f(x(0))},${f(y(sc.segs.length ? sc.segs[0].limit : sc.T))}`;
     sc.segs.forEach(s => { d += ` L${f(x(s.start))},${f(y(s.limit))} L${f(x(s.end))},${f(y(s.limit))}`; });
-    d += ` L${f(x(sc.quitIdx))},${f(y(0))} L${f(x(total))},${f(y(0))}`;
-    const area = `${d} L${f(x(0))},${f(y(0))} Z`;
+    d += ` L${f(x(sc.quitIdx))},${f(y(sc.T))} L${f(x(total))},${f(y(sc.T))}`;
+    const area = `${d} L${f(x(total))},${f(y(0))} L${f(x(0))},${f(y(0))} Z`;
     const slot = (W - pl - pr) / total, bw = Math.max(1.5, slot * 0.62);
     let bars = '';
     acts.forEach(a => {
@@ -514,123 +1144,292 @@
       const cls = a.L == null ? 'b-n' : a.c <= a.L ? 'b-ok' : 'b-bad';
       bars += `<rect class="${cls}${a.i === ti ? ' b-today' : ''}" x="${f(x(a.i) + (slot - bw) / 2)}" y="${f(y(a.c))}" width="${f(bw)}" height="${f(y(0) - y(a.c))}" rx="1"/>`;
     });
-    const top = Math.round(maxY / 1.08);
-    const qx = x(sc.quitIdx);
-    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Step-down schedule">
+    const top = Math.round(maxY / 1.08), qx = x(sc.quitIdx);
+    return `<svg class="chart" viewBox="0 0 ${W} ${H2}" role="img" aria-label="Step-down schedule">
       <line class="base" x1="${pl}" x2="${W - pr}" y1="${f(y(0))}" y2="${f(y(0))}"/>
       <path class="stair-area" d="${area}"/>${bars}<path class="stair" d="${d}"/>
       ${withActual && ti >= 0 && ti < total ? `<line class="todayline" x1="${f(x(ti + 0.5))}" x2="${f(x(ti + 0.5))}" y1="${pt}" y2="${f(y(0))}"/>` : ''}
       <text class="ax" x="${pl - 5}" y="${f(y(top) + 3)}" text-anchor="end">${top}</text>
       <text class="ax" x="${pl - 5}" y="${f(y(0) + 3)}" text-anchor="end">0</text>
-      <text class="ax" x="${pl}" y="${H - 5}">${esc(fmtDate(p.start))}</text>
-      <text class="ax" x="${f(Math.min(qx, W - pr - 20))}" y="${H - 5}" text-anchor="${qx > W - 60 ? 'end' : 'middle'}">Quit ${esc(fmtDate(quitKey(p)))}</text>
+      <text class="ax" x="${pl}" y="${H2 - 5}">${esc(fmtDate(p.start))}</text>
+      <text class="ax" x="${f(Math.min(qx, W - pr - 20))}" y="${H2 - 5}" text-anchor="${qx > W - 60 ? 'end' : 'middle'}">${sc.T ? 'Goal' : 'Quit'} ${esc(fmtDate(quitKey(p)))}</text>
     </svg>`;
   }
-  function planHTML() {
-    const k = today();
-    if (S.phase === 'measure') {
-      return `<div class="hdr"><div><div class="eyebrow">Plan</div><h1>Measuring first</h1></div></div>
-        <div class="card"><p>You're counting your normal puffs for a few days. Once you have at least one full day, you can build your step-down plan from your real average on the Today screen.</p></div>`;
+  function barsSVG(days, more) {
+    const W = 340, H2 = 150, pl = 30, pb = 20, pt = 10, pr = 4, n = days.length;
+    const maxY = Math.max(more ? 1 : 10, ...days.map(d => Math.max(d.c, d.L || 0))) * 1.1;
+    const slot = (W - pl - pr) / n, bw = Math.min(22, Math.max(4, slot * 0.62));
+    const y = v => pt + (1 - v / maxY) * (H2 - pt - pb);
+    const f = v => v.toFixed(1), t = today();
+    let g = `<line class="base" x1="${pl}" x2="${W - pr}" y1="${f(y(0))}" y2="${f(y(0))}"/>`;
+    days.forEach((d, j) => {
+      const x = pl + j * slot + (slot - bw) / 2;
+      const ok = more ? d.c >= d.L : d.c <= d.L;
+      const cls = d.L == null ? 'b-n' : ok ? 'b-ok' : more ? 'b-n' : 'b-bad';
+      if (d.c) g += `<rect class="${cls}${d.k === t ? ' b-today' : ''}" x="${f(x)}" y="${f(y(d.c))}" width="${f(bw)}" height="${f(y(0) - y(d.c))}" rx="2"/>`;
+      if (d.L != null) g += `<line class="lim" x1="${f(x - 2)}" x2="${f(x + bw + 2)}" y1="${f(y(d.L))}" y2="${f(y(d.L))}"/>`;
+      if (n <= 14 || j % 2 === 0) g += `<text class="ax" x="${f(x + bw / 2)}" y="${H2 - 5}" text-anchor="middle">${parseKey(d.k).getDate()}</text>`;
+    });
+    const top = Math.round(maxY / 1.1);
+    g += `<text class="ax" x="${pl - 5}" y="${f(y(top) + 3)}" text-anchor="end">${top}</text><text class="ax" x="${pl - 5}" y="${f(y(0) + 3)}" text-anchor="end">0</text>`;
+    return `<svg viewBox="0 0 ${W} ${H2}" class="chart" role="img" aria-label="Last ${n} days">${g}</svg>`;
+  }
+  function calendarHTML(h) {
+    const k = today(), ts = h.created;
+    const s0 = addDays(weekStart(k), -28);
+    let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="h">${d}</div>`).join('');
+    for (let i = 0; i < 35; i++) {
+      const d = addDays(s0, i);
+      let cls = 'none', label = '';
+      if (d > k) cls = 'fut';
+      else if (d >= ts) {
+        if (h.kind === 'cut') { const L = limitFor(h, d), c = countOn(h, d); cls = L == null ? 'meas' : c <= L ? 'ok' : 'bad'; label = `${c} ${uWord(h, c)}`; }
+        else if (h.kind === 'clock') { const s = clockStatus(h, d); cls = { ok: 'ok', off: 'off', late: 'bad', worked: 'bad', none: 'zero', open: 'zero', pre: 'none' }[s]; label = s; }
+        else { const v = valOn(h, d); cls = hitOn(h, d) ? 'ok' : v > 0 ? 'part' : 'zero'; label = amtText(h, v); }
+      }
+      if (d === k) cls += ' today';
+      const click = d <= k && d >= ts;
+      cells += `<${click ? 'button' : 'div'} class="c ${cls}" ${click ? `data-act="fixDay" data-h="${h.id}" data-k="${d}" aria-label="${esc(fmtDay(d))}: ${esc(label)}"` : ''}>${parseKey(d).getDate()}</${click ? 'button' : 'div'}>`;
     }
-    const p = currentPlan();
-    if (!p) return `<div class="empty"><h2>No plan yet</h2><button class="primary" data-act="editPlan">Build my plan</button></div>`;
-    const sc = sched(p), q = quitKey(p), i = daysBetween(p.start, k), toQuit = daysBetween(k, q);
+    return `<div class="cal">${cells}</div>`;
+  }
+  function triggerStats(h, days) {
+    const since = dayStartTs(addDays(today(), -(days - 1)));
+    const m = {};
+    let tagged = 0, total = 0;
+    for (let j = h.ts.length - 1; j >= 0; j--) {
+      const t = h.ts[j];
+      if (t < since) break;
+      total++;
+      const g = h.tags[t];
+      if (g) { m[g] = (m[g] || 0) + 1; tagged++; }
+    }
+    return { list: Object.entries(m).sort((a, b) => b[1] - a[1]), tagged, total };
+  }
+  function hoursSVG(h) {
+    const since = dayStartTs(addDays(today(), -6));
+    const hr = new Array(24).fill(0);
+    for (let j = h.ts.length - 1; j >= 0 && h.ts[j] >= since; j--) hr[new Date(h.ts[j]).getHours()]++;
+    const max = Math.max(1, ...hr), W = 340, H2 = 90, pb = 16, slot = W / 24;
+    let g = '';
+    hr.forEach((v, i) => {
+      const bh = (v / max) * (H2 - pb - 4);
+      if (v) g += `<rect class="b-ok" x="${(i * slot + 1.5).toFixed(1)}" y="${(H2 - pb - bh).toFixed(1)}" width="${(slot - 3).toFixed(1)}" height="${bh.toFixed(1)}" rx="2"/>`;
+    });
+    [[0, '12a'], [6, '6a'], [12, '12p'], [18, '6p']].forEach(([i, l]) => { g += `<text class="ax" x="${(i * slot + 2).toFixed(1)}" y="${H2 - 3}">${l}</text>`; });
+    return `<svg viewBox="0 0 ${W} ${H2}" class="chart" role="img" aria-label="By hour, last 7 days"><line class="base" x1="0" x2="${W}" y1="${H2 - pb}" y2="${H2 - pb}"/>${g}</svg>`;
+  }
+  function ifThenCard(h) {
+    const list = ifThenFor(h), cut = h.kind === 'cut';
+    return `<div class="card"><div class="lbl">${cut ? 'If-then plans' : 'When and where'}</div>
+      <p class="muted small">${cut ? 'Decide now what you\'ll do in your riskiest moments.' : 'Tie it to something you already do every day.'}</p>
+      ${list.length ? list.map(x => `<div class="it"><div>${cut ? `<b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.` : `<b>${esc(x.when)}</b>, I will ${esc(x.action)}.`}</div><button class="x" data-act="delIfThen" data-i="${S.ifThen.indexOf(x)}" aria-label="Delete plan">✕</button></div>`).join('') : ''}
+      <button class="ghost block" style="margin-top:8px" data-act="addIfThen" data-h="${h.id}">+ Add a plan</button></div>`;
+  }
+  function settingsCard(h) {
+    const f = (label, path, val, attrs) => `<label class="fld"><span>${label}</span><input data-hb="${path}" data-h="${h.id}" value="${esc(val)}" ${attrs || ''}></label>`;
+    let extra = '';
+    if (h.kind === 'cut') {
+      const m = h.money;
+      extra = `<div class="grid2">${f('One is called', 'unit', h.unit)}${f('Many are called', 'units', h.units)}</div>
+        <div class="fld"><span>Pacing (spread across your waking hours)</span><div class="seg"><button class="${h.pace ? 'on' : ''}" data-act="hset" data-h="${h.id}" data-f="pace" data-v="1">On</button><button class="${h.pace ? '' : 'on'}" data-act="hset" data-h="${h.id}" data-f="pace" data-v="0">Off</button></div></div>
+        ${m.kind === 'pack' ? `<div class="grid2">${f('Price per vape ($)', 'money.price', m.price, 'type="number" inputmode="decimal" step="0.01"')}${f('Sales tax (%)', 'money.tax', m.tax, 'type="number" inputmode="decimal" step="0.1"')}
+          ${f('Vapes per week', 'money.perWeek', m.perWeek, 'type="number" inputmode="decimal" step="0.5"')}${f(`Baseline ${esc(h.units)}/day`, 'baseline', h.baseline || '', 'type="number" inputmode="numeric"')}</div>`
+          : `<div class="grid2">${f(`Cost per ${esc(h.unit)} ($)`, 'money.price', m.price || '', 'type="number" inputmode="decimal" step="0.01"')}${f(`Baseline ${esc(h.units)}/day`, 'baseline', h.baseline || '', 'type="number" inputmode="numeric"')}</div>`}
+        <label class="fld"><span>${isAlcohol(h) ? 'Dry days' : 'Days with none'} each week (goal)</span><select data-hb="free" data-h="${h.id}" data-num="1">${optsHTML([0, 1, 2, 3, 4, 5, 6, 7], h.free, n => (n === 0 ? 'No goal' : n))}</select></label>
+        <p class="small muted" data-live="cost:${h.id}">${costText(h)}</p>`;
+    } else if (h.kind === 'clock') {
+      const opts = active('build').filter(b => b.type === 'min');
+      extra = `<div class="fld"><span>Work days</span><div class="daypick">${WD.map(([v, l]) => `<button class="${h.workdays.includes(v) ? 'on' : ''}" data-act="hday" data-h="${h.id}" data-v="${v}" aria-label="${WDN[v]}">${l}</button>`).join('')}</div></div>
+        <label class="fld"><span>After I clock out, start</span><select data-hb="link" data-h="${h.id}"><option value="">Nothing</option>${opts.map(b => `<option value="${b.id}" ${h.link === b.id ? 'selected' : ''}>${esc(b.icon)} ${esc(b.name)}</option>`).join('')}</select></label>`;
+    } else {
+      extra = `${h.type !== 'check' ? `<label class="fld"><span>Quick add button</span><input data-hb="quick" data-h="${h.id}" type="number" inputmode="numeric" min="1" value="${h.quick}"></label>` : ''}
+        ${h.type === 'min' ? `<div class="fld"><span>Timer button</span><div class="seg"><button class="${h.timer ? 'on' : ''}" data-act="hset" data-h="${h.id}" data-f="timer" data-v="1">On</button><button class="${h.timer ? '' : 'on'}" data-act="hset" data-h="${h.id}" data-f="timer" data-v="0">Off</button></div></div>` : ''}
+        ${f('Swap to suggest during an urge (optional)', 'swap', h.swap, 'placeholder="Walk for 5 minutes"')}`;
+    }
+    return `<div class="card"><h2>Settings</h2><div class="grid2">${f('Name', 'name', h.name)}${f('Icon', 'icon', h.icon, 'maxlength="4"')}</div>${extra}</div>
+      <button class="ghost block danger" data-act="archive" data-h="${h.id}">Archive this habit</button>`;
+  }
+  function costText(h) {
+    const pu = perUnit(h), w = weeklySpend(h);
+    if (!(pu > 0)) return 'Add a cost to see money saved.';
+    return `About <b>${money(w)}</b> a week at your baseline · <b>${money(w / 7 * 365)}</b> a year · <b>$${pu < 0.1 ? pu.toFixed(3) : pu.toFixed(2)}</b> per ${esc(h.unit)}`;
+  }
+  function cutPageHTML(h) {
+    const k = today();
+    if (h.phase === 'measure') {
+      const start = h.measureStart || k, done = [];
+      for (let d = start; d < k; d = addDays(d, 1)) done.push({ d, c: countOn(h, d) });
+      const avg = done.length ? Math.round(done.reduce((a, b) => a + b.c, 0) / done.length) : 0;
+      return `${pageHead(h, 'Finding your baseline', '<span class="chip-s">No limit yet</span>')}
+        <div class="card"><p>Use it like you normally would and log <b>every</b> one on the Today screen. Your real number makes a plan you can actually follow.</p>
+        <p class="small muted">Today so far: <b>${countOn(h, k)}</b> ${esc(h.units)}</p></div>
+        ${done.length ? `<div class="card"><div class="lbl">Baseline so far</div><ul class="pv-list">${done.map(x => `<li><span>${fmtDay(x.d)}</span><b>${x.c} ${esc(uWord(h, x.c))}</b></li>`).join('')}</ul><p>Average: <b>${avg}</b> a day</p></div>` : ''}
+        ${done.length >= 3 && avg > 0 ? `<button class="primary block" data-act="buildFromBaseline" data-h="${h.id}">Build my plan from ${avg} a day</button>`
+          : done.length >= 1 && avg > 0 ? `<button class="ghost block" data-act="buildFromBaseline" data-h="${h.id}">Build my plan now (${plural(done.length, 'day')} of data)</button>`
+            : '<p class="muted small center">Your plan unlocks after your first full day of counting.</p>'}
+        <div class="row-btns"><button class="ghost sm" data-act="undoCut" data-h="${h.id}">↶ Undo last</button><button class="ghost sm" data-act="addSeveral" data-h="${h.id}">+ Add several</button></div>
+        ${settingsCard(h)}`;
+    }
+    const p = curPlan(h);
+    if (!p) return `${pageHead(h, 'Cutting down')}<div class="empty"><h2>No plan yet</h2><button class="primary" data-act="editPlan" data-h="${h.id}">Make a plan</button></div>${settingsCard(h)}`;
+    const sc = sched(p), q = quitKey(p), i = daysBetween(p.start, k), toQ = daysBetween(k, q), T = sc.T;
     const curIdx = sc.segs.findIndex(s => i >= s.start && i < s.end);
+    const L = limitFor(h, k), c = countOn(h, k), sv = savings(h), st = cutStreak(h);
     const rows = sc.segs.map((s, j) => {
       const from = addDays(p.start, s.start), to = addDays(p.start, s.end - 1);
       const status = i >= s.end ? 'done' : j === curIdx ? 'now' : 'next';
       let res = '';
       if (status !== 'next') {
         let under = 0, n = 0, sum = 0;
-        for (let dd = s.start; dd <= Math.min(s.end - 1, i - 1); dd++) { const c = countOn(addDays(p.start, dd)); n++; sum += c; if (c <= s.limit) under++; }
+        for (let dd = s.start; dd <= Math.min(s.end - 1, i - 1); dd++) { const cc = countOn(h, addDays(p.start, dd)); n++; sum += cc; if (cc <= s.limit) under++; }
         res = n ? `${under}/${n} days under · avg ${Math.round(sum / n)}` : 'starts today';
       } else res = plural(s.end - s.start, 'day');
       return `<li class="${status}"><span class="sl">${s.limit}</span><span>${fmtRange(from, to)}${status === 'now' ? ' · <b>now</b>' : ''}</span><span class="sr">${res}</span></li>`;
     }).join('');
     const holds = (p.holds || []).length;
-    const modeTxt = p.mode === 'date' ? `evenly down to your quit date, cutting every ${plural(p.every, 'day')}`
-      : p.mode === 'amount' ? `down by ${p.amount} puffs every ${plural(p.every, 'day')}`
-        : `down by ${p.percent}% every ${plural(p.every, 'day')}`;
-    return `<div class="hdr"><div><div class="eyebrow">Quit date</div><h1>${esc(fmtDay(q))}</h1></div><span class="chip-s accent">${toQuit > 0 ? `${toQuit} days to go` : 'Reached 🎉'}</span></div>
-      <div class="card">${stairSVG(p, true)}
+    const modeTxt = p.mode === 'date' ? `evenly down to your ${T ? 'goal' : 'quit'} date, cutting every ${plural(p.every, 'day')}`
+      : p.mode === 'amount' ? `down by ${p.amount} every ${plural(p.every, 'day')}` : `down by ${p.percent}% every ${plural(p.every, 'day')}`;
+    const days = [];
+    for (let d = addDays(k, -13); d <= k; d = addDays(d, 1)) if (d >= h.created) days.push({ k: d, c: countOn(h, d), L: limitFor(h, d) });
+    const tr = triggerStats(h, 14), trMax = tr.list.length ? tr.list[0][1] : 1;
+    const hrs = L === 0 ? (Date.now() - quitSince(h)) / 36e5 : 0;
+    return `${pageHead(h, L === 0 ? `Quit day was ${fmtDate(q)}` : `${T ? 'Goal' : 'Quit'} date: ${fmtDay(q)}`, `<span class="chip-s accent">${toQ > 0 ? `${toQ} days to go` : 'Reached 🎉'}</span>`)}
+      <div class="tiles2">
+        ${perUnit(h) > 0 ? `<div class="tile"><div class="tv okc">${money(Math.max(0, sv.money))}</div><div class="tl">money saved</div></div>` : ''}
+        <div class="tile"><div class="tv">${Math.max(0, sv.avoided).toLocaleString()}</div><div class="tl">${esc(h.units)} avoided</div></div>
+        <div class="tile"><div class="tv">${st.ok}<span class="muted" style="font-size:15px">/${st.total}</span></div><div class="tl">days under limit</div></div>
+        <div class="tile"><div class="tv">${st.cur} <span class="muted" style="font-size:15px">best ${st.best}</span></div><div class="tl">current streak</div></div>
+        <div class="tile"><div class="tv">${winsFor(h)}</div><div class="tl">urges beaten</div></div>
+        ${h.free > 0 ? `<div class="tile"><div class="tv">${freeDaysThisWeek(h)}<span class="muted" style="font-size:15px">/${h.free}</span></div><div class="tl">${freeWord(h)} this week</div></div>` : ''}
+      </div>
+      <div class="card"><div class="steprow"><div>${L === 0 ? `Slips today: <b>${c}</b>` : `Today: <b>${c}</b> of ${L} ${esc(uWord(h, L))}`}</div></div>
+        <div class="row-btns" style="justify-content:flex-start"><button class="ghost sm" data-act="undoCut" data-h="${h.id}">↶ Undo last</button><button class="ghost sm" data-act="addSeveral" data-h="${h.id}">+ Add several</button></div></div>
+      <div class="card">${stairSVG(h, p, true)}
         <div class="legend"><span><i style="background:var(--accent)"></i>Under limit</span><span><i style="background:var(--bad)"></i>Over limit</span><span><i style="background:transparent;border:2px solid var(--accent);height:3px;border-width:2px 0 0;border-radius:0"></i>Daily limit</span></div></div>
-      ${curIdx >= 0 ? `<div class="row-btns"><button class="ghost" data-act="hold">⏸ Hold this step</button><button class="ghost" data-act="editPlan">✎ Change plan</button></div>`
-        : `<div class="row-btns"><button class="ghost" data-act="editPlan">Start a new taper</button></div>`}
-      ${holds ? `<p class="muted small center">You've held ${plural(holds, 'step')} — your quit date moved back ${plural(holds * sc.n, 'day')}.</p>` : ''}
+      ${curIdx >= 0 ? `<div class="row-btns"><button class="ghost" data-act="hold" data-h="${h.id}">⏸ Hold this step</button><button class="ghost" data-act="editPlan" data-h="${h.id}">✎ Change plan</button></div>`
+        : `<div class="row-btns"><button class="ghost" data-act="editPlan" data-h="${h.id}">${T ? 'Change my goal' : 'Start a new taper'}</button></div>`}
+      ${holds ? `<p class="muted small center">You've held ${plural(holds, 'step')}. Your ${T ? 'goal' : 'quit'} date moved back ${plural(holds * sc.n, 'day')}.</p>` : ''}
       <div class="card"><div class="lbl">Steps · started at ${p.level}/day</div><ul class="steps">${rows}
-        <li class="quit ${i >= sc.quitIdx ? 'now' : ''}"><span class="sl">0</span><span>${fmtDate(q)} onward</span><span class="sr">Quit day 🎉</span></li></ul></div>
-      <div class="card"><div class="lbl">How this works</div><p class="small">Your limit steps ${modeTxt}. Stay at or under the limit each day. If a step feels truly impossible, <b>hold</b> it once rather than giving up — the quit date moves, but it never goes away.</p>
-        <p class="small muted">Studies of cutting down to quit find it works about as well as stopping all at once, as long as it ends on a firm quit day. Pairing it with nicotine replacement or medication makes it work better.</p></div>`;
+        <li class="quit ${i >= sc.quitIdx ? 'now' : ''}"><span class="sl">${T}</span><span>${fmtDate(q)} onward</span><span class="sr">${T ? 'Goal 🎉' : 'Quit day 🎉'}</span></li></ul></div>
+      ${L === 0 && isNicotine(h) ? `<div class="card"><div class="lbl">Milestones</div>${MILESTONES.map(([hh, t, txt]) => `<div class="ms ${hrs >= hh ? 'done' : ''}"><span class="ic">${hrs >= hh ? '✓' : ''}</span><div><b>${t}</b>${esc(txt)}</div></div>`).join('')}</div>
+        <div class="card"><div class="lbl">Normal withdrawal</div><p class="small">Irritability, restlessness, trouble focusing, poor sleep and a bigger appetite are common in the first few weeks and fade with time.</p></div>` : ''}
+      <div class="card"><div class="lbl">Last ${plural(days.length, 'day')}</div>${days.length ? barsSVG(days) : '<p class="muted">No data yet.</p>'}
+        <div class="legend"><span><i style="background:var(--accent)"></i>Under</span><span><i style="background:var(--bad)"></i>Over</span><span><i style="background:var(--text);height:2px"></i>Limit</span></div></div>
+      <div class="card"><div class="lbl">Calendar · tap a day to fix its count</div>${calendarHTML(h)}</div>
+      <div class="card"><div class="lbl">Top triggers · last 14 days</div>
+        ${tr.list.length ? tr.list.slice(0, 6).map(([t, n]) => `<div class="hb"><span>${esc(t)}</span><span class="trk"><i style="width:${((n / trMax) * 100).toFixed(0)}%"></i></span><span class="n">${n}</span></div>`).join('') + `<p class="muted small">${tr.tagged} of ${tr.total} tagged.</p>`
+          : '<p class="muted small">After you log one, tap what triggered it. Patterns show up here.</p>'}</div>
+      ${ifThenCard(h)}
+      <div class="card"><div class="lbl">By hour · last 7 days</div>${hoursSVG(h)}</div>
+      <div class="card"><div class="lbl">How this works</div><p class="small">Your limit steps ${modeTxt}. Stay at or under the limit each day. If a step feels truly impossible, <b>hold</b> it once rather than giving up. The date moves, but it never goes away.</p>
+        ${isNicotine(h) ? '<p class="small muted">Studies of cutting down to quit find it works about as well as stopping all at once, as long as it ends on a firm quit day. Pairing it with nicotine replacement or medication makes it work better.</p>' : ''}
+        ${isAlcohol(h) ? '<p class="small muted">If you drink heavily or every day, talk to a doctor. Stopping suddenly can cause dangerous withdrawal.</p>' : ''}</div>
+      ${settingsCard(h)}`;
   }
-  function planEditorHTML(d) {
-    const ev = [1, 2, 3, 4, 5, 7, 10, 14];
-    const evLabel = n => n === 1 ? 'Every day' : n === 7 ? 'Every week' : n === 14 ? 'Every 2 weeks' : `Every ${n} days`;
-    return `<label class="fld"><span>Starting from (puffs per day)</span><input type="number" inputmode="numeric" min="1" data-plan="level" value="${esc(d.level)}"></label>
-      <div class="seg">${[['date', 'Pick quit date'], ['amount', 'Drop by puffs'], ['percent', 'Drop by %']].map(([m, l]) => `<button class="${d.mode === m ? 'on' : ''}" data-act="planMode" data-m="${m}">${l}</button>`).join('')}</div>
-      ${d.mode === 'date' ? `<label class="fld"><span>Quit date</span><input type="date" data-plan="quitDate" min="${addDays(today(), 1)}" value="${esc(d.quitDate)}"></label>` : ''}
-      ${d.mode === 'amount' ? `<label class="fld"><span>Puffs to drop each step</span><input type="number" inputmode="numeric" min="1" data-plan="amount" value="${esc(d.amount)}"></label>` : ''}
-      ${d.mode === 'percent' ? `<label class="fld"><span>Percent to drop each step (gets gentler near the end)</span><input type="number" inputmode="numeric" min="1" max="90" data-plan="percent" value="${esc(d.percent)}"></label>` : ''}
-      <label class="fld"><span>How often the limit drops</span><select data-plan="every">${ev.map(n => `<option value="${n}" ${+d.every === n ? 'selected' : ''}>${evLabel(n)}</option>`).join('')}</select></label>
-      <div class="preview" id="pe-preview">${planPreviewHTML(d)}</div>`;
-  }
-  function planPreviewHTML(d) {
-    const err = planErrors(d);
-    if (err) return `<p class="warnmsg">${err}</p>`;
-    const p = draftToPlan(d, today()), sc = sched(p), q = quitKey(p);
-    const list = sc.segs.slice(0, 6).map(s => `<li><span>${fmtDay(addDays(p.start, s.start))}</span><b>${s.limit}/day</b></li>`).join('')
-      + (sc.segs.length > 6 ? `<li class="muted"><span>… ${plural(sc.segs.length - 6, 'more step')}</span><span></span></li>` : '')
-      + `<li class="quitli"><span>${fmtDay(q)}</span><b>Quit day 🎉</b></li>`;
-    const warns = [];
-    if (!sc.segs.length) warns.push('This plan means quitting today — cold turkey.');
-    else if (sc.segs[0].limit < p.level * 0.6) warns.push('Big first cut. Doable, but expect a rough few days.');
-    if (sc.quitIdx > 90) warns.push("That's a long runway. Steady plans that land within a couple of months tend to keep their momentum.");
-    return `<div class="pv-sum"><b>${plural(sc.segs.length, 'step')}</b> · quit in <b>${plural(sc.quitIdx, 'day')}</b></div>${stairSVG(p, false)}<ul class="pv-list">${list}</ul>${warns.map(w => `<p class="warnmsg">${w}</p>`).join('')}`;
-  }
-  function openPlanEditor(level, fromBaseline) {
-    draft = newDraft(level);
-    const cur = currentPlan();
-    if (cur && !fromBaseline) {
-      Object.assign(draft, { mode: cur.mode, every: cur.every, amount: cur.amount, percent: cur.percent });
-      const q = quitKey(cur);
-      if (q > today()) draft.quitDate = q;
+  function buildPageHTML(h) {
+    const k = today(), g = goalFor(h, k), p = curPlan(h);
+    if (!g) return `${pageHead(h, 'Building')}<button class="primary block" data-act="editPlan" data-h="${h.id}">Set a goal</button>${settingsCard(h)}`;
+    const v = valOn(h, k), w = weekInfo(h, k), st = buildStreak(h), check = h.type === 'check';
+    const total = Object.values(h.days).reduce((a, b) => a + num(b), 0);
+    const totalTxt = check ? plural(total, 'day') : h.type === 'min' ? (total >= 120 ? `${(total / 60).toFixed(1)} hours` : `${total} min`) : `${total} ${esc(bUnit(h, total))}`;
+    const word = val => (check ? `${plural(val, 'day')} a week` : `${val} ${bUnit(h, val)} a day`);
+    let steps = '';
+    if (p && p.step > 0) {
+      const rows = [];
+      const i0 = Math.floor(daysBetween(p.start, k) / p.every);
+      for (let i = Math.max(0, i0 - 1); rows.length < 8; i++) {
+        const val = Math.min(p.to, p.from + p.step * i), kk = addDays(p.start, i * p.every);
+        rows.push(`<li class="${i === i0 ? 'now' : i < i0 ? 'done' : ''}"><span class="sl">${val}</span><span>${i === i0 ? 'Now' : `From ${fmtDate(kk)}`}</span><span class="sr">${esc(word(val))}</span></li>`);
+        if (val >= p.to) break;
+      }
+      steps = `<ul class="steps">${rows.join('')}</ul>`;
     }
-    draftFromBaseline = !!fromBaseline;
-    modal(`<h2>${fromBaseline ? 'Build your plan' : 'Change your plan'}</h2>
-      <p class="muted small">${fromBaseline ? `Your baseline is <b>${level}</b> puffs a day.` : 'The new plan starts today. Past days keep the limits they had.'}</p>
-      <div id="pe-wrap">${planEditorHTML(draft)}</div>
-      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" data-act="savePlan">Save plan</button></div>`);
+    const days = [];
+    if (!check) for (let d = addDays(k, -13); d <= k; d = addDays(d, 1)) if (d >= h.created) { const gg = goalFor(h, d); days.push({ k: d, c: valOn(h, d), L: gg ? gg.goal : null }); }
+    return `${pageHead(h, 'Building', `<span class="chip-s accent">${streakText(st)}</span>`)}
+      <div class="tiles2">
+        <div class="tile"><div class="tv">${check ? (v ? '✓' : '—') : v}<span class="muted" style="font-size:15px">${check ? '' : `/${g.goal}`}</span></div><div class="tl">today${check ? '' : ` (${esc(bUnit(h, g.goal))})`}</div></div>
+        <div class="tile"><div class="tv">${w.hits}<span class="muted" style="font-size:15px">/${w.perWeek}</span></div><div class="tl">days this week</div></div>
+        <div class="tile"><div class="tv">${st.n}</div><div class="tl">${st.unit} streak${g.perWeek >= 7 ? ' (one day off allowed)' : ''}</div></div>
+        <div class="tile"><div class="tv">${totalTxt}</div><div class="tl">total so far</div></div>
+      </div>
+      <div class="card"><div class="lbl">This week</div>${weekDots(h)}<p class="small">${w.on ? 'Weekly goal hit ✓ Anything more is a bonus.' : w.reachable ? `${plural(w.left, 'more day')} to hit this week's goal${w.perWeek < w.full ? ` (${w.perWeek} this first week)` : ''}.` : "This week's goal is out of reach. Next week is a fresh start."}</p></div>
+      <div class="card"><div class="lbl">Your goal</div><p><b>${esc(check ? word(g.perWeek) : word(g.goal))}</b>${!check && g.perWeek < 7 ? `, ${g.perWeek} days a week` : ''}${p && p.step > 0 && p.to > (check ? g.perWeek : g.goal) ? `, growing to ${esc(word(p.to))}` : ''}.</p>${steps}
+        <button class="ghost block" data-act="editPlan" data-h="${h.id}">✎ Change goal</button></div>
+      ${days.length ? `<div class="card"><div class="lbl">Last ${plural(days.length, 'day')}</div>${barsSVG(days, true)}<div class="legend"><span><i style="background:var(--accent)"></i>Goal hit</span><span><i style="background:var(--muted)"></i>Under goal</span><span><i style="background:var(--text);height:2px"></i>Goal</span></div></div>` : ''}
+      <div class="card"><div class="lbl">Calendar · tap a day to fix it</div>${calendarHTML(h)}</div>
+      ${ifThenCard(h)}
+      ${settingsCard(h)}`;
+  }
+  function clockPageHTML(h) {
+    const k = today(), cut = cutoffFor(h, k), p = curPlan(h), cs = clockStats(h);
+    let steps = '';
+    if (p && p.step > 0 && p.to < cut) {
+      const rows = [];
+      const i0 = Math.floor(daysBetween(p.start, k) / p.every);
+      for (let i = i0; rows.length < 8; i++) {
+        const m = Math.max(p.to, p.from - p.step * i);
+        rows.push(`<li class="${i === i0 ? 'now' : ''}"><span class="sl" style="font-size:15px">${fmtMin(m)}</span><span>${i === i0 ? 'Now' : `From ${fmtDate(addDays(p.start, i * p.every))}`}</span><span class="sr"></span></li>`);
+        if (m <= p.to) break;
+      }
+      steps = `<ul class="steps">${rows.join('')}</ul>`;
+    }
+    return `${pageHead(h, 'Limiting', `<span class="chip-s accent">${cs.run}-day streak</span>`)}
+      <div class="tiles2">
+        <div class="tile"><div class="tv">${cs.ok}<span class="muted" style="font-size:15px">/${cs.wd}</span></div><div class="tl">work days on time (2 weeks)</div></div>
+        <div class="tile"><div class="tv">${cs.avg != null ? fmtMin(cs.avg) : '—'}</div><div class="tl">average clock-out</div></div>
+      </div>
+      <div class="card"><div class="lbl">Your stop time</div><p>Clock out by <b>${fmtMin(cut)}</b> on ${h.workdays.length === 5 && !h.workdays.includes(0) && !h.workdays.includes(6) ? 'weekdays' : 'work days'}.</p>${steps}
+        <p class="small muted">Days off count as wins when you don't work. Working on a day off counts against you.</p>
+        <button class="ghost block" data-act="editPlan" data-h="${h.id}">✎ Change stop time</button></div>
+      <div class="card"><div class="lbl">Calendar · tap a day to fix it</div>${calendarHTML(h)}</div>
+      ${ifThenCard(h)}
+      ${settingsCard(h)}`;
+  }
+  function habitHTML() {
+    const h = H(curH);
+    if (!h) { view = 'habits'; return habitsHTML(); }
+    return h.kind === 'cut' ? cutPageHTML(h) : h.kind === 'clock' ? clockPageHTML(h) : buildPageHTML(h);
   }
 
   /* ---------- SOS ---------- */
   function sosHTML() {
+    const cuts = active('cut'), clocks = active('clock'), builds = active('build').filter(b => b.swap);
+    if (urge.h === null) urge.h = cuts[0] ? cuts[0].id : '';
+    const uh = urge.h ? H(urge.h) : null;
     const running = sos && !sos.done;
-    const reasons = S.reasons.filter(x => x && String(x).trim());
-    const partner = S.partnerPhone ? `<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="${esc(smsLink(S.partnerPhone, "I'm fighting a craving right now. Can you text or call me for a few minutes?"))}">💬 Text ${esc(S.partnerName || 'my partner')} for backup</a>` : '';
-    return `<div class="hdr"><div><div class="eyebrow">Craving SOS</div><h1>Ride the wave</h1></div><span class="chip-s">${S.wins.length} beaten</span></div>
-      <p class="muted">A craving builds, peaks and fades — usually within minutes. You don't have to win an argument with it. Just outlast it.</p>
+    const opts = [...cuts.map(h => [h.id, `${h.icon} ${h.name}`]), ...clocks.map(h => [h.id, `${h.icon} Work late`]), ['', 'Something else']];
+    const partner = S.partnerPhone ? `<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="${esc(smsLink(S.partnerPhone, "I'm fighting an urge right now. Can you text or call me for a few minutes?"))}">💬 Text ${esc(S.partnerName || 'my partner')} for backup</a>` : '';
+    const gave = uh && uh.kind === 'cut' ? `I gave in · log 1 ${esc(uh.unit)}` : 'I gave in';
+    const plans = uh ? ifThenFor(uh) : [];
+    return `<div class="hdr"><div><div class="eyebrow">Urge SOS</div><h1>Ride it out</h1></div><span class="chip-s">${S.wins.length} beaten</span></div>
+      ${opts.length > 1 ? `<div class="lbl">What's the urge?</div><div class="chips" style="margin-bottom:6px">${opts.map(([id, l]) => `<button class="chip${urge.h === id ? ' on' : ''}" data-act="urgeH" data-h="${id}">${esc(l)}</button>`).join('')}</div>` : ''}
+      <p class="muted small">An urge builds, peaks and fades, usually within minutes. You don't have to win an argument with it. Just outlast it.</p>
       <div class="sos-wrap">${ringSVG(running ? 1 : 0, 'var(--accent)', 'sos-ring')}
         <div class="breath" id="breath"><div class="breath-circle"></div><div class="breath-txt"><div id="breath-txt">${running ? 'Breathe in' : sos && sos.done ? 'You made it' : 'Pick a timer'}</div><div class="sos-time" id="sos-time">${running ? '' : 'Breathe with the circle'}</div></div></div></div>
-      ${sos && sos.done ? `<div class="card center"><h2>Time's up. Did the craving pass?</h2><div class="row-btns"><button class="primary" data-act="sosWin">Yes — log the win</button><button class="ghost" data-act="sosStart" data-m="5">Still there, 5 more</button></div></div>`
-        : running ? `<div class="row-btns"><button class="ghost" data-act="sosStop">Stop</button><button class="primary" data-act="sosWin">It passed — I won</button></div>`
+      ${sos && sos.done ? `<div class="card center"><h2>Time's up. Did the urge pass?</h2><div class="row-btns"><button class="primary" data-act="sosWin">Yes, log the win</button><button class="ghost" data-act="sosStart" data-m="5">Still there, 5 more</button></div></div>`
+        : running ? `<div class="row-btns"><button class="ghost" data-act="sosStop">Stop</button><button class="primary" data-act="sosWin">It passed. I won</button></div>`
           : `<div class="row-btns">${[3, 5, 10].map(m => `<button class="${m === 5 ? 'primary' : 'ghost'}" data-act="sosStart" data-m="${m}">${m} min</button>`).join('')}</div>
-             <div class="center"><button class="ghost sm" data-act="sosWin">I already beat one — log it</button></div>`}
+             <div class="center"><button class="ghost sm" data-act="sosWin">I already beat one, log it</button></div>`}
+      ${builds.length ? `<div class="card"><div class="lbl">Try a swap instead</div><p class="muted small">Pick one or more. They count toward those habits when you log the win.</p>
+        ${builds.map(b => `<button class="swap${urge.sw.includes(b.id) ? ' on' : ''}" data-act="swapT" data-h="${b.id}"><span class="ic">${esc(b.icon)}</span><span class="grow"><b>${esc(b.swap)}</b><small>${b.swapAmt > 0 ? `Counts toward ${esc(b.name)}` : 'A quick healthy swap'}</small></span><span class="ck">${urge.sw.includes(b.id) ? '✓' : ''}</span></button>`).join('')}</div>` : ''}
+      <div class="center"><button class="ghost sm" data-act="gaveIn">${gave}</button></div>
       <div class="card"><div class="lbl">The 4 D's</div><div class="dees">
         <div><b>Delay</b>Wait out the timer before you decide anything.</div>
         <div><b>Deep breathe</b>In 4, hold 4, out 4, hold 4.</div>
         <div><b>Drink water</b>A full glass, slowly. Cold is better.</div>
         <div><b>Do something else</b>Move, change rooms, use your hands.</div></div></div>
-      ${reasons.length || S.pledge ? whyCard() : ''}
-      ${S.ifThen.length ? `<div class="card"><div class="lbl">Your if-then plans</div>${S.ifThen.map(x => `<div class="it"><div><b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.</div></div>`).join('')}</div>` : ''}
-      <div class="card"><div class="lbl">Quick distractions</div><ul class="list">
-        <li>Walk around the block or up and down the stairs</li><li>10 push-ups or squats</li><li>Brush your teeth</li>
-        <li>Chew gum, a toothpick or a straw</li><li>Splash cold water on your face</li><li>Text someone — anyone</li></ul></div>
+      ${whyCard()}
+      ${plans.length ? `<div class="card"><div class="lbl">Your if-then plans</div>${plans.map(x => `<div class="it"><div><b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.</div></div>`).join('')}</div>` : ''}
       <details class="card learn"><summary>Urge surfing, step by step</summary><ol class="list small">
-        <li>Notice where you feel the craving — mouth, chest, hands, stomach.</li>
+        <li>Notice where you feel the urge: mouth, chest, hands, stomach.</li>
         <li>Rate it from 1 to 10. Breathe slowly and just watch it.</li>
         <li>Picture it as a wave: it builds, crests and breaks. You're riding it, not fighting it.</li>
         <li>Re-rate it every minute. Notice it shrinking.</li></ol></details>
       ${partner}
-      <a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18007848669">📞 Call 1-800-QUIT-NOW (free coaching)</a>`;
+      ${uh && isNicotine(uh) ? '<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18007848669">📞 Call 1-800-QUIT-NOW (free coaching)</a>' : ''}
+      ${uh && isAlcohol(uh) ? '<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18006624357">📞 SAMHSA Helpline 1-800-662-4357 (free, 24/7)</a>' : ''}`;
   }
   function sosTick() {
     if (!sos || sos.done || view !== 'sos') return;
@@ -648,111 +1447,53 @@
   }
 
   /* ---------- Progress ---------- */
-  function barsSVG(days) {
-    const W = 340, H = 150, pl = 30, pb = 20, pt = 10, pr = 4, n = days.length;
-    const maxY = Math.max(10, ...days.map(d => Math.max(d.c, d.L || 0))) * 1.1;
-    const slot = (W - pl - pr) / n, bw = Math.max(4, slot * 0.62);
-    const y = v => pt + (1 - v / maxY) * (H - pt - pb);
-    const f = v => v.toFixed(1);
-    const t = today();
-    let g = `<line class="base" x1="${pl}" x2="${W - pr}" y1="${f(y(0))}" y2="${f(y(0))}"/>`;
-    days.forEach((d, j) => {
-      const x = pl + j * slot + (slot - bw) / 2;
-      const cls = d.L == null ? 'b-n' : d.c <= d.L ? 'b-ok' : 'b-bad';
-      if (d.c) g += `<rect class="${cls}${d.k === t ? ' b-today' : ''}" x="${f(x)}" y="${f(y(d.c))}" width="${f(bw)}" height="${f(y(0) - y(d.c))}" rx="2"/>`;
-      if (d.L != null) g += `<line class="lim" x1="${f(x - 2)}" x2="${f(x + bw + 2)}" y1="${f(y(d.L))}" y2="${f(y(d.L))}"/>`;
-      if (n <= 14 || j % 2 === 0) g += `<text class="ax" x="${f(x + bw / 2)}" y="${H - 5}" text-anchor="middle">${parseKey(d.k).getDate()}</text>`;
-    });
-    const top = Math.round(maxY / 1.1);
-    g += `<text class="ax" x="${pl - 5}" y="${f(y(top) + 3)}" text-anchor="end">${top}</text><text class="ax" x="${pl - 5}" y="${f(y(0) + 3)}" text-anchor="end">0</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Puffs per day, last ${n} days">${g}</svg>`;
-  }
-  function calendarHTML() {
-    const k = today(), ts = trackStart();
-    const s0 = addDays(k, -28 - parseKey(k).getDay());
-    let cells = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<div class="h">${d}</div>`).join('');
-    for (let i = 0; i < 35; i++) {
-      const d = addDays(s0, i), L = limitFor(d), c = countOn(d);
-      let cls = 'none';
-      if (d > k) cls = 'fut';
-      else if (d >= ts) cls = L == null ? 'meas' : c <= L ? 'ok' : 'bad';
-      if (d === k) cls += ' today';
-      const click = d <= k && d >= ts;
-      cells += `<${click ? 'button' : 'div'} class="c ${cls}" ${click ? `data-act="fixDay" data-k="${d}" aria-label="${esc(fmtDay(d))}: ${c} puffs"` : ''}>${parseKey(d).getDate()}</${click ? 'button' : 'div'}>`;
-    }
-    return `<div class="cal">${cells}</div>`;
-  }
-  function triggerStats(days) {
-    const since = dayStartTs(addDays(today(), -(days - 1)));
-    const m = {};
-    let tagged = 0, total = 0;
-    for (let j = S.puffs.length - 1; j >= 0; j--) {
-      const t = S.puffs[j];
-      if (t < since) break;
-      total++;
-      const g = S.tags[t];
-      if (g) { m[g] = (m[g] || 0) + 1; tagged++; }
-    }
-    return { list: Object.entries(m).sort((a, b) => b[1] - a[1]), tagged, total };
-  }
-  function hoursSVG() {
-    const since = dayStartTs(addDays(today(), -6));
-    const h = new Array(24).fill(0);
-    for (let j = S.puffs.length - 1; j >= 0 && S.puffs[j] >= since; j--) h[new Date(S.puffs[j]).getHours()]++;
-    const max = Math.max(1, ...h), W = 340, H = 90, pb = 16, slot = W / 24;
-    let g = '';
-    h.forEach((v, i) => {
-      const bh = (v / max) * (H - pb - 4);
-      if (v) g += `<rect class="b-ok" x="${(i * slot + 1.5).toFixed(1)}" y="${(H - pb - bh).toFixed(1)}" width="${(slot - 3).toFixed(1)}" height="${bh.toFixed(1)}" rx="2"/>`;
-    });
-    [[0, '12a'], [6, '6a'], [12, '12p'], [18, '6p']].forEach(([i, l]) => { g += `<text class="ax" x="${(i * slot + 2).toFixed(1)}" y="${H - 3}">${l}</text>`; });
-    return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Puffs by hour, last 7 days"><line class="base" x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}"/>${g}</svg>`;
-  }
   function reportText() {
-    const k = today(), lines = [`PuffDown check-in — ${fmtDay(k)}`];
-    if (S.phase === 'measure') {
-      lines.push(`Counting my baseline: ${countOn(k)} puffs so far today.`);
-    } else {
-      const L = limitFor(k), y = addDays(k, -1), Ly = limitFor(y), st = streaks(), p = currentPlan();
-      if (L === 0) {
-        const lp = lastPuff(), q = p ? dayStartTs(quitKey(p)) : Date.now();
-        const since = lp != null && lp > q - DAY ? lp : q;
-        lines.push(`Nicotine-free for ${Math.floor((Date.now() - since) / DAY)} days. Slips today: ${countOn(k)}.`);
-      } else if (L != null) lines.push(`Today so far: ${countOn(k)} of ${L} puffs`);
-      if (Ly != null) lines.push(`Yesterday: ${countOn(y)} of ${Ly} ${countOn(y) <= Ly ? '✅' : '❌'}`);
-      lines.push(`Days under my limit: ${st.ok} of ${st.total} (streak: ${st.cur})`);
-      lines.push(`Cravings beaten: ${S.wins.length}`);
-      lines.push(`Money saved: ${money(Math.max(0, savings().money))}`);
-      if (p) lines.push(`Quit date: ${fmtDay(quitKey(p))}`);
-    }
+    const k = today(), y = addDays(k, -1), lines = [`Stepwise check-in — ${fmtDay(k)}`];
+    active().forEach(h => {
+      if (h.kind === 'cut') {
+        if (h.phase === 'measure') { lines.push(`${h.icon} ${h.name}: counting my baseline, ${countOn(h, k)} today`); return; }
+        const L = limitFor(h, k);
+        if (L == null) return;
+        if (L === 0) { lines.push(`${h.icon} ${h.name}: free for ${Math.floor((Date.now() - quitSince(h)) / DAY)} days${countOn(h, k) ? `, ${plural(countOn(h, k), 'slip')} today` : ''}`); return; }
+        const Ly = h.created <= y ? limitFor(h, y) : null, st = cutStreak(h);
+        lines.push(`${h.icon} ${h.name}: ${countOn(h, k)} of ${L} today${Ly != null ? ` · yesterday ${countOn(h, y)}/${Ly} ${countOn(h, y) <= Ly ? '✅' : '❌'}` : ''} · under limit ${st.ok}/${st.total} days`);
+      } else if (h.kind === 'clock') {
+        const s = clockStatus(h, k), m = outMin(h, k);
+        lines.push(`${h.icon} ${h.name}: ${s === 'open' ? `stop time ${fmtMin(cutoffFor(h, k))}` : s === 'off' ? 'day off ✅' : s === 'worked' ? 'worked on a day off ❌' : `clocked out ${fmtMin(m)} ${s === 'ok' ? '✅' : '❌'}`}`);
+      } else {
+        const g = goalFor(h, k);
+        if (!g) return;
+        const w = weekInfo(h, k);
+        lines.push(`${h.icon} ${h.name}: ${h.type === 'check' ? (valOn(h, k) ? 'done today ✅' : 'not yet today') : `${valOn(h, k)}/${g.goal} ${bUnit(h, g.goal)} today`} · ${w.hits}/${w.perWeek} days this week`);
+      }
+    });
+    lines.push(`Urges beaten: ${S.wins.length}`);
+    if (active('cut').some(h => perUnit(h) > 0)) lines.push(`Money saved: ${money(totalSaved())}`);
     return lines.join('\n');
   }
   function statsHTML() {
-    const k = today(), sv = savings(), st = streaks(), ts = trackStart();
-    const days = [];
-    for (let d = addDays(k, -13); d <= k; d = addDays(d, 1)) if (d >= ts) days.push({ k: d, c: countOn(d), L: limitFor(d) });
-    const tr = triggerStats(14), trMax = tr.list.length ? tr.list[0][1] : 1;
-    const reward = S.rewardName && S.rewardCost > 0 ? Math.max(0, sv.money) / S.rewardCost : null;
+    const k = today(), saved = totalSaved(), list = active();
+    let hits = 0, targets = 0;
+    active('build').forEach(h => { const w = weekInfo(h, k); hits += Math.min(w.hits, w.perWeek); targets += w.perWeek; });
+    const reward = S.rewardName && S.rewardCost > 0 ? saved / S.rewardCost : null;
     const partnerBtn = S.partnerPhone ? `<a class="primary block center" style="text-decoration:none" href="${esc(smsLink(S.partnerPhone, reportText()))}">💬 Text my report to ${esc(S.partnerName || 'my partner')}</a>` : '';
-    return `<div class="hdr"><div><div class="eyebrow">Since ${esc(fmtDate(ts))}</div><h1>Progress</h1></div></div>
+    const row = h => {
+      let s;
+      if (h.kind === 'cut') { const st = cutStreak(h); s = h.phase === 'measure' ? 'Counting baseline' : `${st.ok}/${st.total} days under limit · ${st.cur}-day streak`; }
+      else if (h.kind === 'clock') { const cs = clockStats(h); s = `${cs.ok}/${cs.wd} work days on time · ${cs.run}-day streak`; }
+      else { const w = weekInfo(h, k); s = `${w.hits}/${w.perWeek} days this week · ${streakText(buildStreak(h)).toLowerCase()}`; }
+      return `<button class="hrow" data-act="openHabit" data-h="${h.id}"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>${esc(s)}</small></span><span class="chev">›</span></button>`;
+    };
+    return `<div class="hdr"><div><div class="eyebrow">Since ${esc(fmtDate(trackStart()))}</div><h1>Progress</h1></div></div>
       <div class="tiles2">
-        <div class="tile"><div class="tv okc">${money(Math.max(0, sv.money))}</div><div class="tl">money saved</div></div>
-        <div class="tile"><div class="tv">${Math.max(0, sv.avoided).toLocaleString()}</div><div class="tl">puffs avoided</div></div>
-        <div class="tile"><div class="tv">${st.ok}<span class="muted" style="font-size:15px">/${st.total}</span></div><div class="tl">days under limit</div></div>
-        <div class="tile"><div class="tv">${st.cur} <span class="muted" style="font-size:15px">best ${st.best}</span></div><div class="tl">current streak</div></div>
-        <div class="tile"><div class="tv">${S.wins.length}</div><div class="tl">cravings beaten</div></div>
-        <div class="tile"><div class="tv">${Math.max(0, sv.devices).toFixed(1)}</div><div class="tl">vapes you didn't buy</div></div>
+        ${active('cut').length ? `<div class="tile"><div class="tv okc">${money(saved)}</div><div class="tl">money saved</div></div>` : ''}
+        <div class="tile"><div class="tv">${S.wins.length}</div><div class="tl">urges beaten</div></div>
+        ${targets ? `<div class="tile"><div class="tv">${hits}<span class="muted" style="font-size:15px">/${targets}</span></div><div class="tl">good-habit goals this week</div></div>` : ''}
+        <div class="tile"><div class="tv">${list.length}</div><div class="tl">habits going</div></div>
       </div>
       ${reward != null ? `<div class="card"><div class="lbl">Saving for: ${esc(S.rewardName)}</div><div class="bar"><i style="width:${(clamp(reward, 0, 1) * 100).toFixed(1)}%"></i></div>
-        <p class="small">${money(Math.max(0, sv.money))} of ${money(S.rewardCost)}${reward >= 1 ? ' — <b class="okc">you earned it! 🎉</b>' : ''}</p></div>` : ''}
-      <div class="card"><div class="lbl">Last ${plural(days.length, 'day')}</div>${days.length ? barsSVG(days) : '<p class="muted">No data yet.</p>'}
-        <div class="legend"><span><i style="background:var(--accent)"></i>Under</span><span><i style="background:var(--bad)"></i>Over</span><span><i style="background:var(--text);height:2px"></i>Limit</span></div></div>
-      <div class="card"><div class="lbl">Calendar · tap a day to fix its count</div>${calendarHTML()}</div>
-      <div class="card"><div class="lbl">Top triggers · last 14 days</div>
-        ${tr.list.length ? tr.list.slice(0, 6).map(([t, n]) => `<div class="hb"><span>${esc(t)}</span><span class="trk"><i style="width:${((n / trMax) * 100).toFixed(0)}%"></i></span><span class="n">${n}</span></div>`).join('')
-          + `<p class="muted small">${tr.tagged} of ${tr.total} puffs tagged. ${S.ifThen.length ? '' : 'Make if-then plans for your top triggers in More.'}</p>`
-          : '<p class="muted small">After you log a puff, tap what triggered it. Patterns show up here.</p>'}</div>
-      <div class="card"><div class="lbl">When you vape · last 7 days</div>${hoursSVG()}</div>
+        <p class="small">${money(saved)} of ${money(S.rewardCost)}${reward >= 1 ? ' — <b class="okc">you earned it! 🎉</b>' : ''}</p></div>` : ''}
+      ${list.length ? `<div class="card list-card"><div class="lbl" style="padding-top:4px">Each habit · tap for details</div>${list.map(row).join('')}</div>` : ''}
       <div class="card"><div class="lbl">Accountability</div>
         <p class="small">A daily check-in with someone you trust keeps you honest. Send it every evening.</p>
         ${partnerBtn}
@@ -761,118 +1502,125 @@
   }
 
   /* ---------- More ---------- */
-  function costsText() {
-    const c = costs();
-    return `Per vape with tax: <b>${money(c.dev)}</b> · per week: <b>${money(c.weekly)}</b> · per year: <b>${money(c.yearly)}</b>${c.perPuff ? ` · per puff: <b>$${c.perPuff.toFixed(3)}</b>` : ''}`;
-  }
-  function spendText() {
-    const c = costs();
-    return `That's about <b>${money(c.weekly)}</b> a week, <b>${money(c.yearly / 12)}</b> a month and <b>${money(c.yearly)}</b> a year on vapes.`;
-  }
-  const LIVE = { spend: spendText, costs: costsText };
   function moreHTML() {
-    const ph = ['e.g. Breathe without coughing', 'e.g. Stop spending money on vapes', 'e.g. My kids'];
-    return `<div class="hdr"><div><div class="eyebrow">Settings & help</div><h1>More</h1></div></div>
+    const ph = ['My health', 'More energy for my family', 'Feel in control of my days'];
+    const groups = LEARN_GROUPS.filter(([g]) => g === 'build' || (g === 'vape' && S.habits.some(h => h.tpl === 'vape')) || (g === 'drink' && S.habits.some(h => h.tpl === 'drinks')));
+    const hasVape = S.habits.some(h => h.tpl === 'vape' && !h.archived), hasDrink = S.habits.some(h => h.tpl === 'drinks' && !h.archived);
+    return `<div class="hdr"><div><div class="eyebrow">Settings and help</div><h1>More</h1></div></div>
       ${isStandalone() ? '' : `<div class="card"><h2>Install on your home screen</h2>${installCardHTML()}</div>`}
       <div class="card"><h2>Your why</h2>
         ${[0, 1, 2].map(i => `<label class="fld"><span>Reason ${i + 1}</span><input data-bind="reasons.${i}" value="${esc(S.reasons[i] || '')}" placeholder="${esc(ph[i])}"></label>`).join('')}
-        <label class="fld"><span>My pledge</span><textarea data-bind="pledge" rows="3" placeholder="I'm done with nicotine. I'll be vape-free by my quit date.">${esc(S.pledge)}</textarea></label></div>
+        <label class="fld"><span>My pledge</span><textarea data-bind="pledge" rows="3" placeholder="I'm becoming someone who takes care of myself.">${esc(S.pledge)}</textarea></label></div>
       <div class="card"><h2>Accountability</h2>
         <div class="grid2"><label class="fld"><span>Partner's name</span><input data-bind="partnerName" value="${esc(S.partnerName)}" placeholder="Name"></label>
         <label class="fld"><span>Partner's phone</span><input data-bind="partnerPhone" type="tel" inputmode="tel" value="${esc(S.partnerPhone)}" placeholder="Mobile number"></label></div>
-        <label class="fld"><span>If I go over my limit, I will…</span><input data-bind="stakes" value="${esc(S.stakes)}" placeholder="e.g. pay my partner $5"></label>
-        <div class="grid2"><label class="fld"><span>Reward I'm saving for</span><input data-bind="rewardName" value="${esc(S.rewardName)}" placeholder="e.g. New headphones"></label>
+        <label class="fld"><span>If I go over a limit, I will…</span><input data-bind="stakes" value="${esc(S.stakes)}" placeholder="Pay my partner $5"></label>
+        <div class="grid2"><label class="fld"><span>Reward I'm saving for</span><input data-bind="rewardName" value="${esc(S.rewardName)}" placeholder="New headphones"></label>
         <label class="fld"><span>Its cost ($)</span><input data-bind="rewardCost" type="number" inputmode="decimal" step="1" value="${S.rewardCost || ''}" placeholder="250"></label></div></div>
-      <div class="card"><h2>If-then plans</h2><p class="muted small">Decide now what you'll do in your riskiest moments.</p>
-        ${S.ifThen.length ? S.ifThen.map((x, i) => `<div class="it"><div><b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.</div><button class="x" data-act="delIfThen" data-i="${i}" aria-label="Delete plan">✕</button></div>`).join('') : '<p class="muted small">No plans yet.</p>'}
-        <button class="ghost block" style="margin-top:8px" data-act="addIfThen">+ Add a plan</button></div>
       <div class="card"><h2>Your day</h2><p class="muted small">Used to pace your puffs across your waking hours.</p>
         <div class="grid2"><label class="fld"><span>Wake up</span><input type="time" data-bind="wake" value="${esc(S.wake)}"></label>
         <label class="fld"><span>Bedtime</span><input type="time" data-bind="sleep" value="${esc(S.sleep)}"></label></div>
         <label class="fld"><span>New day starts at</span><select data-bind="resetHour" data-type="num">${[0, 1, 2, 3, 4, 5, 6].map(h => `<option value="${h}" ${S.resetHour === h ? 'selected' : ''}>${h === 0 ? 'Midnight' : `${h}:00 AM`}</option>`).join('')}</select></label>
-        <p class="muted small">Puffs before this time count toward the day before — handy for late nights.</p></div>
-      <div class="card"><h2>Habit & cost</h2>
-        <div class="grid2"><label class="fld"><span>Price per vape ($)</span><input type="number" inputmode="decimal" step="0.01" data-bind="price" value="${S.price}"></label>
-        <label class="fld"><span>Sales tax (%)</span><input type="number" inputmode="decimal" step="0.1" data-bind="tax" value="${S.tax}"></label>
-        <label class="fld"><span>Vapes per week</span><input type="number" inputmode="decimal" step="0.5" data-bind="perWeek" value="${S.perWeek}"></label>
-        <label class="fld"><span>Baseline puffs/day</span><input type="number" inputmode="numeric" data-bind="baseline" value="${S.baseline || ''}"></label></div>
-        <p class="small muted" data-live="costs">${costsText()}</p></div>
-      <div class="card"><h2>What the research says</h2>${LEARN.map(l => `<details class="learn"><summary>${esc(l.t)}</summary><p>${esc(l.b)}</p>${l.app ? `<p class="inapp small">In PuffDown: ${esc(l.app)}</p>` : ''}${l.src.length ? `<p class="src">${l.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>` : ''}</details>`).join('')}</div>
+        <p class="muted small">Anything logged before this time counts toward the day before. Handy for late nights.</p></div>
+      <div class="card"><h2>What the research says</h2>${groups.map(([g, label]) => `<div class="lbl" style="margin-top:12px">${label}</div>${LEARN.filter(l => l.g === g).map(l => `<details class="learn"><summary>${esc(l.t)}</summary><p>${esc(l.b)}</p>${l.app ? `<p class="inapp small">In Stepwise: ${esc(l.app)}</p>` : ''}${l.src.length ? `<p class="src">${l.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>` : ''}</details>`).join('')}`).join('')}</div>
       <div class="card"><h2>Free help</h2>
-        <a class="res" href="tel:18007848669"><span class="ic">📞</span><span><b>1-800-QUIT-NOW</b><small>Free quit coaching in every US state. Many states also send free patches or gum.</small></span></a>
+        ${hasVape ? `<a class="res" href="tel:18007848669"><span class="ic">📞</span><span><b>1-800-QUIT-NOW</b><small>Free quit coaching in every US state. Many states also send free patches or gum.</small></span></a>
         <a class="res" href="${esc(smsLink('88709', 'EXPROGRAM'))}"><span class="ic">💬</span><span><b>Text EXPROGRAM to 88709</b><small>Truth Initiative's free text program for quitting vaping.</small></span></a>
-        <a class="res" href="https://smokefree.gov" target="_blank" rel="noopener"><span class="ic">🌐</span><span><b>smokefree.gov</b><small>US National Cancer Institute quit guides and tools.</small></span></a></div>
-      <div class="card"><h2>Your data</h2><p class="muted small">Everything is stored only on this phone — nothing is uploaded anywhere. Back it up once in a while.</p>
+        <a class="res" href="https://smokefree.gov" target="_blank" rel="noopener"><span class="ic">🌐</span><span><b>smokefree.gov</b><small>US National Cancer Institute quit guides and tools.</small></span></a>` : ''}
+        ${hasDrink ? `<a class="res" href="tel:18006624357"><span class="ic">📞</span><span><b>SAMHSA Helpline 1-800-662-4357</b><small>Free, confidential, 24/7 treatment referral and information.</small></span></a>
+        <a class="res" href="https://rethinkingdrinking.niaaa.nih.gov/" target="_blank" rel="noopener"><span class="ic">🌐</span><span><b>Rethinking Drinking</b><small>NIH tools for cutting back or quitting.</small></span></a>` : ''}
+        <a class="res" href="tel:988"><span class="ic">💚</span><span><b>988 Suicide and Crisis Lifeline</b><small>Call or text 988 any time you're struggling.</small></span></a></div>
+      <div class="card"><h2>Your data</h2><p class="muted small">Everything is stored only on this phone. Nothing is uploaded anywhere. Back it up once in a while.</p>
         <div class="row-btns"><button class="ghost sm" data-act="export">Back up</button><button class="ghost sm" data-act="import">Restore</button><button class="ghost sm danger" data-act="reset">Reset everything</button></div>
         <input type="file" id="importFile" accept="application/json,.json" hidden></div>
-      <p class="muted small center" style="margin:20px 8px">PuffDown is a self-help tracker, not medical advice. If you are pregnant or have heart disease or another health condition, talk with a doctor about the safest way to quit.</p>`;
+      <p class="muted small center" style="margin:20px 8px">Stepwise (formerly PuffDown) is a self-help tracker, not medical advice. If you are pregnant or have a health condition, talk with a doctor about the safest way to change.</p>`;
   }
-  function ifThenModal(trigger) {
-    const t = TRIGGERS.includes(trigger) ? trigger : TRIGGERS[0];
-    modal(`<h2>New if-then plan</h2><p class="muted small">Specific beats vague. Name the moment, then the exact thing you'll do instead.</p>
-      <label class="fld"><span>Trigger</span><select id="it-t">${TRIGGERS.map(x => `<option ${x === t ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <label class="fld"><span>If…</span><input id="it-w" value="${esc(PHRASE[t])}"></label>
-      <label class="fld"><span>…then I will</span><textarea id="it-a" rows="2">${esc(IDEAS[t])}</textarea></label>
-      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="it-ok">Save plan</button></div>`);
-    $('#it-t').onchange = e => { const v = e.target.value; $('#it-w').value = PHRASE[v] || ''; $('#it-a').value = IDEAS[v] || ''; };
+  function ifThenModal(hid, trigger) {
+    const h = H(hid);
+    if (!h) return;
+    if (h.kind === 'cut') {
+      const tg = TRIG[h.trig] || TRIG.generic, t = tg.list.includes(trigger) ? trigger : tg.list[0];
+      modal(`<h2>New if-then plan</h2><p class="muted small">Specific beats vague. Name the moment, then the exact thing you'll do instead.</p>
+        <label class="fld"><span>Trigger</span><select id="it-t">${tg.list.map(x => `<option ${x === t ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+        <label class="fld"><span>If…</span><input id="it-w" value="${esc(tg.phrase[t])}"></label>
+        <label class="fld"><span>…then I will</span><textarea id="it-a" rows="2">${esc(tg.idea[t])}</textarea></label>
+        <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="it-ok">Save plan</button></div>`);
+      $('#it-t').onchange = e => { const v = e.target.value; $('#it-w').value = tg.phrase[v] || ''; $('#it-a').value = tg.idea[v] || ''; };
+    } else {
+      const sug = STACK[h.tpl] || STACK.buildOther;
+      modal(`<h2>When and where</h2><p class="muted small">Link ${esc(h.name.toLowerCase())} to something you already do, at a set time and place.</p>
+        <label class="fld"><span>When…</span><input id="it-w" value="${esc(sug[0])}" placeholder="After my morning coffee"></label>
+        <label class="fld"><span>…I will</span><textarea id="it-a" rows="2" placeholder="do 5 minutes of yoga">${esc(sug[1])}</textarea></label>
+        <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="it-ok">Save plan</button></div>`);
+    }
     $('#it-ok').onclick = () => {
       const when = $('#it-w').value.trim(), action = $('#it-a').value.trim();
       if (!when || !action) return toast('Fill in both parts');
-      S.ifThen.push({ trigger: $('#it-t').value, when, action });
+      S.ifThen.push({ h: h.id, trigger: $('#it-t') ? $('#it-t').value : '', when, action });
       save(); closeModal(); if (tagMsg) tagMsg.until = Date.now() + 60000; toast('Plan saved'); render();
     };
   }
 
   /* ---------- setup ---------- */
+  const setupSteps = () => ['welcome', 'pick', ...setup.drafts.map((_, i) => 'cfg' + i), 'why', 'acct', 'done'];
   function setupNav(nextLabel) {
-    return `<div class="setup-nav">${setupStep > 0 ? '<button class="ghost" data-act="setupBack">Back</button>' : ''}<button class="primary" data-act="setupNext">${nextLabel || 'Next'}</button></div>`;
+    return `<div class="setup-nav">${setup.step > 0 ? '<button class="ghost" data-act="setupBack">Back</button>' : ''}<button class="primary" data-act="setupNext">${nextLabel || 'Next'}</button></div>`;
   }
-  const SETUP = [
-    () => `<div class="setup-hero"><img src="icons/icon.svg" alt=""><h1>PuffDown</h1><p class="lead">Count it. Cut it. Quit it.</p></div>
-      <div class="card"><p>You count every puff. Your daily limit steps down until it hits zero on your quit date. Along the way PuffDown adds methods that research backs up:</p>
-      <ul class="checks"><li>A step-down plan that always ends on a real quit date</li><li>Pacing, so you don't burn the day's puffs by noon</li><li>A craving timer with paced breathing</li><li>If-then plans for your triggers</li><li>Money saved, streaks, and a partner you report to</li></ul>
-      <p class="muted small">Everything stays on this phone. No account, no tracking.</p></div>${setupNav("Let's do this")}`,
-    () => `<h1>What it costs you</h1><p class="muted">So you can watch the savings pile up.</p>
-      <div class="card"><div class="grid2"><label class="fld"><span>Price per vape ($)</span><input type="number" inputmode="decimal" step="0.01" data-bind="price" value="${S.price}"></label>
-      <label class="fld"><span>Sales tax (%)</span><input type="number" inputmode="decimal" step="0.1" data-bind="tax" value="${S.tax}"></label></div>
-      <label class="fld"><span>Vapes per week</span><input type="number" inputmode="decimal" step="0.5" data-bind="perWeek" value="${S.perWeek}"></label>
-      <p class="bigspend" data-live="spend">${spendText()}</p></div>${setupNav()}`,
-    () => `<h1>Your starting point</h1><p class="muted">About how many puffs do you take on a normal day right now?</p>
-      <div class="card"><label class="fld"><span>Puffs per day</span><input type="number" inputmode="numeric" min="1" data-bind="baseline" value="${S.baseline || ''}" placeholder="e.g. 200"></label>
-      <p class="muted small">Counting is the whole method, so an honest number matters more than a good-looking one.</p></div>
-      ${setupNav('Use this number')}
-      <button class="ghost block" style="margin-top:10px" data-act="setupMeasure">I'm not sure — count for 3 days first</button>`,
-    () => `<h1>Your step-down plan</h1><p class="muted">Choose how fast to cut. You can change it any time.</p><div class="card" id="pe-wrap">${planEditorHTML(draft)}</div>${setupNav()}`,
-    () => `<h1>Your why</h1><p class="muted">You'll see these when cravings hit. Tap an idea or write your own.</p>
-      <div class="card"><div class="chips" style="margin-bottom:6px">${REASON_IDEAS.map(r => `<button class="chip" data-act="reasonIdea" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
-      ${[0, 1, 2].map(i => `<label class="fld"><span>Reason ${i + 1}</span><input data-bind="reasons.${i}" value="${esc(S.reasons[i] || '')}"></label>`).join('')}
-      <label class="fld"><span>My pledge (optional)</span><textarea data-bind="pledge" rows="3" placeholder="I'm done with nicotine. I'll be vape-free by my quit date.">${esc(S.pledge)}</textarea></label></div>${setupNav()}`,
-    () => `<h1>Accountability</h1><p class="muted">People who report to someone, and have something on the line, do better. All optional.</p>
-      <div class="card"><div class="grid2"><label class="fld"><span>Partner's name</span><input data-bind="partnerName" value="${esc(S.partnerName)}" placeholder="Name"></label>
-      <label class="fld"><span>Partner's phone</span><input data-bind="partnerPhone" type="tel" inputmode="tel" value="${esc(S.partnerPhone)}" placeholder="Mobile"></label></div>
-      <p class="muted small">You'll be able to text them your daily report — or a call for backup — in one tap.</p>
-      <label class="fld"><span>If I go over my limit, I will…</span><input data-bind="stakes" value="${esc(S.stakes)}" placeholder="e.g. pay my partner $5"></label>
-      <div class="grid2"><label class="fld"><span>Reward I'm saving for</span><input data-bind="rewardName" value="${esc(S.rewardName)}" placeholder="e.g. Weekend trip"></label>
-      <label class="fld"><span>Its cost ($)</span><input data-bind="rewardCost" type="number" inputmode="decimal" value="${S.rewardCost || ''}" placeholder="300"></label></div></div>${setupNav()}`,
-    () => {
-      let sum;
-      if (setupMeasure) sum = `<p>For the next 3 days, vape like normal and <b>tap every puff</b>. Then PuffDown builds your plan from your real average.</p>`;
-      else {
-        const p = draftToPlan(draft, today()), sc = sched(p);
-        sum = `<p>Today's limit: <b>${sc.segs.length ? sc.segs[0].limit : 0} puffs</b>.</p><p>Quit date: <b>${esc(fmtDay(quitKey(p)))}</b> (${plural(sc.quitIdx, 'day')} away).</p><p>At that point you'll be keeping about <b>${money(costs().yearly)}</b> a year.</p>`;
-      }
-      return `<h1>You're set</h1><div class="card">${sum}</div>
-        ${isStandalone() ? '' : `<div class="card"><h2>One more thing: install it</h2>${installCardHTML()}</div>`}
-        ${setupNav('Start')}`;
-    }
-  ];
   function setupHTML() {
-    return `${setupStep > 0 ? `<div class="dots">${SETUP.map((_, i) => `<i class="${i === setupStep ? 'on' : ''}"></i>`).join('')}</div>` : ''}${SETUP[setupStep]()}`;
+    const steps = setupSteps(), id = steps[setup.step] || 'welcome';
+    const dots = setup.step > 0 ? `<div class="dots">${steps.map((_, i) => `<i class="${i === setup.step ? 'on' : ''}"></i>`).join('')}</div>` : '';
+    if (id === 'welcome') {
+      return `<div class="setup-hero"><img src="icons/icon.svg" alt=""><h1>Stepwise</h1><p class="lead">Step down the bad. Step up the good.</p></div>
+        <div class="card"><p>Pick the habits you want to change. Habits you're cutting get a daily limit that steps down to your goal. Habits you're building start small and grow.</p>
+        <ul class="checks"><li>One tap to log anything</li><li>Plans that step down or up on a schedule</li><li>Urge help with breathing and healthy swaps</li><li>If-then plans, and streaks that forgive a day off</li><li>Money saved, and a partner you report to</li></ul>
+        <p class="muted small">Everything stays on this phone. No account, no tracking.</p></div>${setupNav("Let's do this")}`;
+    }
+    if (id === 'pick') {
+      const n = setup.picks.length;
+      return `${dots}<h1>What do you want to change?</h1><p class="muted">Start with one habit to cut and two or three easy ones to build. You can add more any time.</p>
+        ${libraryHTML('pick')}
+        ${n > 4 ? `<p class="warnmsg">That's ${n} habits. You'll do better starting with fewer and adding more once they feel steady.</p>` : ''}
+        ${setupNav(n ? `Next (${n})` : 'Next')}`;
+    }
+    if (id.startsWith('cfg')) {
+      const d = setup.drafts[+id.slice(3)];
+      draft = d;
+      const sub = d.kind === 'cut' ? 'Set your starting point and how fast to cut. You can change it any time.' : d.kind === 'clock' ? 'Set the time you stop working each day.' : 'Start small. You can grow it later.';
+      return `${dots}<h1>${esc(d.icon)} ${esc(d.name || (d.kind === 'cut' ? 'Something to cut' : 'Something to build'))}</h1><p class="muted">${sub}</p>
+        <div class="card" id="pe-wrap">${editorHTML(d)}</div>${setupNav()}
+        ${d.kind === 'cut' ? `<button class="ghost block" style="margin-top:10px" data-act="setupMeasure">I'm not sure. Count for 3 days first</button>` : ''}`;
+    }
+    if (id === 'why') {
+      return `${dots}<h1>Your why</h1><p class="muted">You'll see these when urges hit. Tap an idea or write your own.</p>
+        <div class="card"><div class="chips" style="margin-bottom:6px">${REASON_IDEAS.map(r => `<button class="chip" data-act="reasonIdea" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+        ${[0, 1, 2].map(i => `<label class="fld"><span>Reason ${i + 1}</span><input data-bind="reasons.${i}" value="${esc(S.reasons[i] || '')}"></label>`).join('')}
+        <label class="fld"><span>My pledge (optional)</span><textarea data-bind="pledge" rows="3" placeholder="I'm becoming someone who takes care of myself.">${esc(S.pledge)}</textarea></label></div>${setupNav()}`;
+    }
+    if (id === 'acct') {
+      return `${dots}<h1>Accountability</h1><p class="muted">People who report to someone, and have something on the line, do better. All optional.</p>
+        <div class="card"><div class="grid2"><label class="fld"><span>Partner's name</span><input data-bind="partnerName" value="${esc(S.partnerName)}" placeholder="Name"></label>
+        <label class="fld"><span>Partner's phone</span><input data-bind="partnerPhone" type="tel" inputmode="tel" value="${esc(S.partnerPhone)}" placeholder="Mobile"></label></div>
+        <p class="muted small">You'll be able to text them your daily report, or ask for backup, in one tap.</p>
+        <label class="fld"><span>If I go over a limit, I will…</span><input data-bind="stakes" value="${esc(S.stakes)}" placeholder="Pay my partner $5"></label>
+        <div class="grid2"><label class="fld"><span>Reward I'm saving for</span><input data-bind="rewardName" value="${esc(S.rewardName)}" placeholder="Weekend trip"></label>
+        <label class="fld"><span>Its cost ($)</span><input data-bind="rewardCost" type="number" inputmode="decimal" value="${S.rewardCost || ''}" placeholder="300"></label></div></div>${setupNav()}`;
+    }
+    const sum = setup.drafts.map(d => {
+      let t;
+      if (d.kind === 'cut') {
+        if (d.measure) t = `Count your normal amount for 3 days, then build a plan`;
+        else { const p = cutPlanOf(d, today()), sc = sched(p); t = `Today's limit: <b>${sc.segs.length ? sc.segs[0].limit : sc.T}</b> ${esc(d.units)}. ${sc.T ? `Goal of ${sc.T}/day` : 'Quit day'}: <b>${esc(fmtDay(quitKey(p)))}</b>`; }
+      } else if (d.kind === 'clock') t = `Clock out by <b>${fmtMin(hm(d.cutoff))}</b>`;
+      else t = `Start at <b>${d.type === 'check' ? `${plural(+d.from, 'day')} a week` : `${d.from} ${d.type === 'min' ? 'min' : esc(d.units)} a day`}</b>${d.grow ? `, growing to ${d.to}` : ''}`;
+      return `<li><span class="ic">${esc(d.icon)}</span><span><b>${esc(d.name)}</b><br><small>${t}</small></span></li>`;
+    }).join('');
+    return `${dots}<h1>You're set</h1><div class="card"><ul class="sumlist">${sum}</ul></div>
+      ${isStandalone() ? '' : `<div class="card"><h2>One more thing: install it</h2>${installCardHTML()}</div>`}
+      ${setupNav('Start')}`;
   }
   function finishSetup() {
-    S.setupDone = true;
-    if (setupMeasure) { S.phase = 'measure'; S.measureStart = today(); }
-    else { S.phase = 'plan'; commitPlan(draft); }
+    setup.drafts.forEach(d => createHabit(d));
+    S.setupDone = true; S.news = 2;
     save();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     view = 'today';
@@ -886,125 +1634,279 @@
     document.body.classList.toggle('setup', !S.setupDone);
     if (!S.setupDone) { $('#tabs').hidden = true; root.innerHTML = setupHTML(); return; }
     $('#tabs').hidden = false;
-    const fn = { today: todayHTML, plan: planHTML, sos: sosHTML, stats: statsHTML, more: moreHTML }[view] || todayHTML;
+    const fn = { today: todayHTML, habits: habitsHTML, habit: habitHTML, sos: sosHTML, stats: statsHTML, more: moreHTML }[view] || todayHTML;
     root.innerHTML = fn();
-    $$('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === view));
+    const tab = view === 'habit' ? 'habits' : view;
+    $$('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     if (view === 'sos') sosTick();
   }
+  const go = v => { view = v; render(); window.scrollTo(0, 0); };
 
   /* ---------- actions ---------- */
-  function addPuffsOn(k, n) {
-    if (k === today()) { const now = Date.now(); for (let i = 0; i < n; i++) S.puffs.push(now - i * 1000); }
-    else { const base = dayStartTs(k) + 8 * 36e5; for (let i = 0; i < n; i++) S.puffs.push(base + i * 1000); }
-    S.puffs.sort((a, b) => a - b);
+  function addUnitsOn(h, k, n) {
+    if (k === today()) { const now = Date.now(); for (let i = 0; i < n; i++) h.ts.push(now - i * 1000); }
+    else { const base = dayStartTs(k) + 8 * 36e5; for (let i = 0; i < n; i++) h.ts.push(base + i * 1000); }
+    h.ts.sort((a, b) => a - b);
     dirty(); save();
   }
-  function removePuffsOn(k, n) {
-    for (let j = S.puffs.length - 1; j >= 0 && n > 0; j--) {
-      if (dayKey(S.puffs[j]) === k) { delete S.tags[S.puffs[j]]; S.puffs.splice(j, 1); n--; }
+  function removeUnitsOn(h, k, n) {
+    for (let j = h.ts.length - 1; j >= 0 && n > 0; j--) {
+      if (dayKey(h.ts[j]) === k) { delete h.tags[h.ts[j]]; h.ts.splice(j, 1); n--; }
     }
     dirty(); save();
   }
+  function logCut(h) {
+    const now = Date.now();
+    h.ts.push(now);
+    dirty(); save();
+    tagFor = { h: h.id, until: now + 120000 }; tagMsg = null;
+    if (navigator.vibrate) navigator.vibrate(12);
+    return now;
+  }
+  const hOf = el => H(el.dataset.h);
   const ACT = {
-    tab: el => { view = el.dataset.tab; render(); window.scrollTo(0, 0); },
-    goSOS: () => { view = 'sos'; render(); window.scrollTo(0, 0); },
+    tab: el => { curH = null; go(el.dataset.tab); },
+    openHabit: el => { curH = el.dataset.h; go('habit'); },
+    goSOS: () => go('sos'),
     closeModal: () => closeModal(),
-    puff: () => {
-      const now = Date.now();
-      if (now - lastTap < 450) return;
+    toastAct: () => { const f = toastFn; toastFn = null; $('#toast').classList.remove('show', 'act'); if (f) f(); },
+    log: el => {
+      const h = hOf(el), now = Date.now();
+      if (!h || now - lastTap < 450) return;
       lastTap = now;
-      S.puffs.push(now);
-      dirty(); save();
-      tagUntil = now + 120000; tagMsg = null;
+      const t = logCut(h);
+      render();
+      const b = $(`.plus[data-h="${h.id}"]`);
+      if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
+      const k = today(), L = limitFor(h, k), c = countOn(h, k);
+      const undo = () => { const i = h.ts.lastIndexOf(t); if (i >= 0) { h.ts.splice(i, 1); delete h.tags[t]; dirty(); save(); render(); } };
+      if (L && c === L) toast("That's your limit for today. You've got this.", 'Undo', undo);
+      else if (L && c === L + 1) toast('Over the limit. Log it honestly and keep going.', 'Undo', undo);
+      else toast(`${h.name}: ${c} ${uWord(h, c)} today`, 'Undo', undo);
+    },
+    undoCut: el => {
+      const h = hOf(el), k = today();
+      if (!countOn(h, k)) return toast('Nothing to undo today');
+      removeUnitsOn(h, k, 1); toast(`Removed one ${h.unit}`); render();
+    },
+    addSeveral: el => {
+      const h = hOf(el);
+      numberModal(`Add several ${h.units}`, 'Forgot to log? Add them now so your count stays honest.', 3, n => { if (n > 0) { addUnitsOn(h, today(), n); tagFor = { h: h.id, until: Date.now() + 120000 }; toast(`Added ${n} ${uWord(h, n)}`); render(); } });
+    },
+    tag: el => {
+      const h = hOf(el), t = el.dataset.t, now = Date.now();
+      let n = 0;
+      for (let j = h.ts.length - 1; j >= 0 && h.ts[j] > now - 10 * 6e4; j--) { if (!h.tags[h.ts[j]]) { h.tags[h.ts[j]] = t; n++; } }
+      if (!n && h.ts.length) h.tags[h.ts[h.ts.length - 1]] = t;
+      save(); tagFor = null; tagMsg = { h: h.id, t, until: now + 90000 }; render();
+    },
+    tagClose: () => { tagFor = null; render(); },
+    tagMsgClose: () => { tagMsg = null; render(); },
+    slip: el => {
+      const h = hOf(el);
+      confirmModal('Log a slip?', '<p>One slip does not erase your progress. Log it honestly, tag what triggered it, and get straight back on track.</p>', 'Log slip', () => { logCut(h); render(); });
+    },
+    stakesDone: el => { S.stakesSeen[`${el.dataset.h}:${el.dataset.k}`] = true; save(); render(); },
+    bAdd: el => {
+      const h = hOf(el), k = today(), n = h.type === 'min' || h.type === 'count' ? Math.max(1, Math.round(num(h.quick, 1))) : 1;
+      const wasHit = hitOn(h, k);
+      addVal(h, k, n); save();
       if (navigator.vibrate) navigator.vibrate(12);
       render();
-      const b = $('.tap');
-      if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); }
-      const k = today(), L = limitFor(k), c = countOn(k);
-      if (L && c === L) toast("That's your limit for today. You've got this.");
-      else if (L && c === L + 1) toast('Over the limit. Log it honestly and keep going.');
+      const g = goalFor(h, k);
+      toast(!wasHit && hitOn(h, k) ? `${h.name} goal hit for today 🎉` : `${h.name}: ${amtText(h, valOn(h, k))}${g ? ` of ${g.goal}` : ''}`, 'Undo', () => { addVal(h, k, -n); save(); render(); });
     },
-    undo: () => {
-      const k = today();
-      if (!countOn(k)) return toast('Nothing to undo today');
-      removePuffsOn(k, 1); toast('Removed one puff'); render();
+    bCheck: el => {
+      const h = hOf(el), k = today(), was = valOn(h, k) >= 1;
+      if (was) delete h.days[k]; else h.days[k] = 1;
+      save();
+      if (!was && navigator.vibrate) navigator.vibrate(20);
+      render();
+      if (!was) { const w = weekInfo(h, k); toast(w.on && w.hits === w.perWeek ? `${h.name}: weekly goal hit 🎉` : `${h.name} done. ${w.hits} of ${w.perWeek} this week`); }
     },
-    addSeveral: () => numberModal('Add several puffs', 'Forgot to tap? Add them now so your count stays honest.', 3, n => { if (n > 0) { addPuffsOn(today(), n); tagUntil = Date.now() + 120000; toast(`Added ${plural(n, 'puff')}`); render(); } }),
-    tag: el => {
-      const t = el.dataset.t, now = Date.now();
-      let n = 0;
-      for (let j = S.puffs.length - 1; j >= 0 && S.puffs[j] > now - 10 * 6e4; j--) { if (!S.tags[S.puffs[j]]) { S.tags[S.puffs[j]] = t; n++; } }
-      if (!n && S.puffs.length) S.tags[S.puffs[S.puffs.length - 1]] = t;
-      save(); tagUntil = 0; tagMsg = { t, until: now + 90000 }; render();
+    timerStart: el => {
+      const h = hOf(el);
+      if (!h) return;
+      S.timers[h.id] = Date.now(); save(); render();
+      toast(`${h.name} timer started`);
     },
-    tagClose: () => { tagUntil = 0; render(); },
-    tagMsgClose: () => { tagMsg = null; render(); },
+    timerStop: el => {
+      const h = hOf(el), m = stopTimer(h);
+      render();
+      if (m) toast(`Logged ${m} min of ${h.name.toLowerCase()}`, 'Undo', () => { addVal(h, today(), -m); save(); render(); });
+    },
+    clockOut: el => {
+      const h = hOf(el), k = today();
+      h.days[k] = { out: Date.now() }; save();
+      const s = clockStatus(h, k);
+      const mt = h.link && H(h.link);
+      render();
+      toast(s === 'ok' ? `Clocked out on time.${mt && !mt.archived ? ` ${mt.name} starts now.` : ''}` : 'Clocked out. Done for today.');
+    },
+    clockUndo: el => { const h = hOf(el); delete h.days[today()]; save(); render(); },
+    workedOff: el => {
+      const h = hOf(el);
+      confirmModal('Worked on a day off?', '<p>Log it honestly. It counts against your streak, and that\'s okay. Tomorrow is a fresh start.</p>', 'Log it', () => { h.days[today()] = { out: Date.now() }; save(); render(); });
+    },
     ci: el => { const k = today(); S.checkins[k] = Object.assign({}, S.checkins[k], { [el.dataset.f]: +el.dataset.v }); save(); render(); },
-    stakesDone: el => { S.stakesSeen[el.dataset.k] = true; save(); render(); },
-    installHelp: () => modal(`<h2>Install PuffDown</h2>${installCardHTML()}<div class="setup-nav"><button class="primary" data-act="closeModal">Got it</button></div>`),
+    installHelp: () => modal(`<h2>Install Stepwise</h2>${installCardHTML()}<div class="setup-nav"><button class="primary" data-act="closeModal">Got it</button></div>`),
     dismissInstall: () => { S.installDismissed = true; save(); render(); },
     install: async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch (e) { /* ignore */ } installEvt = null; closeModal(); render(); },
-    buildFromBaseline: () => {
-      const k = today(), start = S.measureStart || k, done = [];
-      for (let d = start; d < k; d = addDays(d, 1)) done.push(countOn(d));
+    newsClose: () => { S.news = 2; save(); render(); },
+    openAdd: () => openAdd(),
+    addTpl: el => {
+      draft = newDraft(el.dataset.t, 'new');
+      const t = TPL[draft.tpl];
+      openDraftModal(`${t.icon} ${t.name ? `Add ${esc(t.name)}` : 'Add a habit'}`, '', 'saveNew',
+        draft.kind === 'cut' ? '<button class="ghost block" style="margin-top:10px" data-act="saveNewMeasure">I\'m not sure. Count for 3 days first</button>' : '');
+    },
+    saveNew: () => {
+      const err = draftErrors(draft);
+      if (err) return toast(err);
+      const h = createHabit(draft);
+      closeModal(); curH = null; go('today'); toast(`${h.name} added`);
+    },
+    saveNewMeasure: () => {
+      draft.measure = true;
+      const err = draftErrors(draft);
+      if (err) { draft.measure = false; return toast(err); }
+      const h = createHabit(draft);
+      closeModal(); go('today'); toast(`Counting ${h.units} for 3 days`);
+    },
+    dset: el => {
+      if (!draft) return;
+      const f = el.dataset.f, raw = el.dataset.v;
+      const v = raw === 'true' ? true : raw === 'false' ? false : /^\d+$/.test(raw) ? +raw : raw;
+      draft[f] = v;
+      if (f === 'type') Object.assign(draft, v === 'check' ? { from: 3, to: 4, step: 1 } : v === 'min' ? { from: 10, to: 20, step: 5 } : { from: 1, to: 3, step: 1 });
+      const w = $('#pe-wrap');
+      if (w) w.innerHTML = editorHTML(draft);
+    },
+    dday: el => {
+      if (!draft) return;
+      const v = +el.dataset.v, i = draft.workdays.indexOf(v);
+      if (i >= 0) draft.workdays.splice(i, 1); else draft.workdays.push(v);
+      const w = $('#pe-wrap');
+      if (w) w.innerHTML = editorHTML(draft);
+    },
+    editPlan: el => {
+      const h = hOf(el);
+      draft = draftFromHabit(h);
+      const title = h.kind === 'cut' ? 'Change your plan' : h.kind === 'clock' ? 'Change your stop time' : 'Change your goal';
+      openDraftModal(title, 'The new plan starts today. Past days keep the goals they had.', 'savePlan');
+    },
+    buildFromBaseline: el => {
+      const h = hOf(el), k = today(), start = h.measureStart || k, done = [];
+      for (let d = start; d < k; d = addDays(d, 1)) done.push(countOn(h, d));
       const avg = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : 0;
       if (avg < 1) return toast('Log at least one full day first');
-      openPlanEditor(avg, true);
+      draft = draftFromHabit(h); draft.level = avg; draft.fromBaseline = true;
+      openDraftModal('Build your plan', `Your baseline is <b>${avg}</b> ${esc(h.units)} a day.`, 'savePlan');
     },
-    editPlan: () => {
-      const k = today(), L = limitFor(k);
-      let lvl = L > 0 ? L : 0;
-      if (!lvl) { let s = 0; for (let i = 1; i <= 3; i++) s += countOn(addDays(k, -i)); lvl = Math.round(s / 3) || S.baseline || 20; }
-      openPlanEditor(lvl, false);
-    },
-    planMode: el => { draft.mode = el.dataset.m; const w = $('#pe-wrap'); if (w) w.innerHTML = planEditorHTML(draft); },
     savePlan: () => {
-      const err = planErrors(draft);
+      const h = H(draft && draft.hid);
+      if (!h) return closeModal();
+      const err = draftErrors(draft);
       if (err) return toast(err);
-      if (draftFromBaseline) { S.baseline = Math.round(num(draft.level)); S.phase = 'plan'; }
-      commitPlan(draft); closeModal(); view = 'today'; toast('Plan saved. Your new limit starts today.'); render();
+      commitDraft(h, draft); closeModal(); render(); toast('Saved. The new plan starts today.');
     },
-    hold: () => {
-      const info = stepInfo(today());
-      if (!info || info.quit || info.p !== currentPlan()) return;
+    hold: el => {
+      const h = hOf(el), info = stepInfo(h, today());
+      if (!info || info.quit || info.p !== curPlan(h)) return;
       const n = info.sc.n, oldQ = quitKey(info.p), newQ = addDays(oldQ, n);
-      confirmModal('Hold this step?', `<p>Stay at <b>${info.seg.limit}</b> puffs/day for ${plural(n, 'more day')}. Your quit date moves from ${esc(fmtDay(oldQ))} to <b>${esc(fmtDay(newQ))}</b>.</p><p class="small">Use a hold when a step is genuinely too hard — not as a habit. ${(info.p.holds || []).length >= 2 ? 'If you keep needing holds, nicotine patches or gum can make the steps easier — ask a pharmacist.' : ''}</p>`, 'Hold step', () => {
+      confirmModal('Hold this step?', `<p>Stay at <b>${info.seg.limit}</b> ${esc(h.units)} a day for ${plural(n, 'more day')}. Your date moves from ${esc(fmtDay(oldQ))} to <b>${esc(fmtDay(newQ))}</b>.</p><p class="small">Use a hold when a step is genuinely too hard, not as a habit. ${(info.p.holds || []).length >= 2 && isNicotine(h) ? 'If you keep needing holds, nicotine patches or gum can make the steps easier. Ask a pharmacist.' : ''}</p>`, 'Hold step', () => {
         info.p.holds = (info.p.holds || []).concat(info.idx); save(); toast('Step held'); render();
       });
     },
+    hset: el => { const h = hOf(el); h[el.dataset.f] = el.dataset.v === '1'; if (el.dataset.f === 'timer' && !h.timer) delete S.timers[h.id]; save(); render(); },
+    hday: el => {
+      const h = hOf(el), v = +el.dataset.v, i = h.workdays.indexOf(v);
+      if (i >= 0) { if (h.workdays.length === 1) return toast('Keep at least one work day'); h.workdays.splice(i, 1); } else h.workdays.push(v);
+      save(); render();
+    },
+    archive: el => {
+      const h = hOf(el);
+      confirmModal(`Archive ${h.name}?`, '<p>It disappears from Today but keeps its history. You can restore it from the Habits tab.</p>', 'Archive', () => {
+        h.archived = true; delete S.timers[h.id]; S.habits.forEach(x => { if (x.link === h.id) x.link = null; }); save(); curH = null; go('habits');
+      });
+    },
+    unarchive: el => { const h = hOf(el); h.archived = false; save(); render(); toast(`${h.name} restored`); },
+    delHabit: el => {
+      const h = hOf(el);
+      confirmModal(`Delete ${h.name} for good?`, '<p>This permanently deletes the habit and all of its history from this phone. It cannot be undone.</p>', 'Delete', () => {
+        S.habits = S.habits.filter(x => x !== h); S.ifThen = S.ifThen.filter(x => x.h !== h.id); save(); render();
+      }, true);
+    },
     sosStart: el => { sos = { start: Date.now(), dur: (+el.dataset.m || 5) * 60, done: false }; render(); },
     sosStop: () => { sos = null; render(); },
-    sosWin: () => { S.wins.push(Date.now()); save(); sos = null; if (navigator.vibrate) navigator.vibrate(30); toast(`Craving beaten! That's ${S.wins.length} 💪`); render(); },
-    slip: () => confirmModal('Log a slip?', '<p>One slip does not erase your progress. Log it honestly, tag what triggered it, and get straight back on track.</p>', 'Log slip', () => {
-      S.puffs.push(Date.now()); dirty(); save(); tagUntil = Date.now() + 120000; tagMsg = null; render();
-    }),
-    fixDay: el => {
-      const k = el.dataset.k, c = countOn(k), L = limitFor(k);
-      numberModal(`Fix ${fmtDay(k)}`, `Logged: <b>${c}</b> puffs${L != null ? ` · limit was ${L}` : ''}. Enter the correct total.`, c, v => {
-        if (v > c) addPuffsOn(k, v - c); else if (v < c) removePuffsOn(k, c - v);
-        toast('Day updated'); render();
+    urgeH: el => { urge.h = el.dataset.h; render(); },
+    swapT: el => { const id = el.dataset.h, i = urge.sw.indexOf(id); if (i >= 0) urge.sw.splice(i, 1); else urge.sw.push(id); render(); },
+    sosWin: () => {
+      const k = today(), done = [];
+      urge.sw.forEach(id => {
+        const b = H(id);
+        if (!b || !(b.swapAmt > 0)) return;
+        if (b.type === 'check') { if (valOn(b, k) < 1) b.days[k] = 1; } else addVal(b, k, b.swapAmt);
+        done.push(b.type === 'check' ? b.name : `+${b.swapAmt} ${bUnit(b, b.swapAmt)} ${b.name.toLowerCase()}`);
       });
+      S.wins.push({ t: Date.now(), h: urge.h || '', sw: urge.sw.slice() });
+      save(); sos = null; urge.sw = [];
+      if (navigator.vibrate) navigator.vibrate(30);
+      toast(`Urge beaten! That's ${S.wins.length} 💪${done.length ? ` · ${done.join(', ')}` : ''}`);
+      render();
+    },
+    gaveIn: () => {
+      const h = urge.h ? H(urge.h) : null;
+      sos = null; urge.sw = [];
+      if (h && h.kind === 'cut') { logCut(h); go('today'); toast("Logged. Tag what triggered it, then back to the plan."); }
+      else { go('today'); toast("That's okay. Every urge you ride out makes the next one easier."); }
+    },
+    fixDay: el => {
+      const h = hOf(el), k = el.dataset.k;
+      if (h.kind === 'cut') {
+        const c = countOn(h, k), L = limitFor(h, k);
+        numberModal(`Fix ${fmtDay(k)}`, `Logged: <b>${c}</b> ${esc(uWord(h, c))}${L != null ? ` · limit was ${L}` : ''}. Enter the correct total.`, c, v => {
+          if (v > c) addUnitsOn(h, k, v - c); else if (v < c) removeUnitsOn(h, k, c - v);
+          toast('Day updated'); render();
+        });
+      } else if (h.kind === 'clock') {
+        const m = outMin(h, k);
+        timeModal(`Fix ${fmtDay(k)}`, `When did you stop working? ${isWorkday(h, k) ? `Stop time was ${fmtMin(cutoffFor(h, k))}.` : 'This was a day off.'}`, m != null ? toHHMM(m) : toHHMM(cutoffFor(h, k)), mins => {
+          let rel = mins - RH() * 60;
+          if (rel < 0) rel += 1440;
+          h.days[k] = { out: dayStartTs(k) + rel * 6e4 }; save(); toast('Day updated'); render();
+        }, "Didn't work", () => { delete h.days[k]; save(); toast('Day updated'); render(); });
+      } else if (h.type === 'check') {
+        if (valOn(h, k) >= 1) delete h.days[k]; else h.days[k] = 1;
+        save(); toast(`${fmtDay(k)}: ${valOn(h, k) ? 'done' : 'not done'}`); render();
+      } else {
+        const v = valOn(h, k), g = goalFor(h, k);
+        numberModal(`Fix ${fmtDay(k)}`, `Logged: <b>${esc(amtText(h, v))}</b>${g ? ` · goal was ${g.goal}` : ''}. Enter the correct total.`, v, nv => {
+          if (nv > 0) h.days[k] = nv; else delete h.days[k];
+          save(); toast('Day updated'); render();
+        });
+      }
     },
     share: async () => {
       const text = reportText();
       if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(text); toast('Report copied — paste it anywhere'); } catch (e) { modal(`<h2>Your report</h2><textarea rows="8" readonly>${esc(text)}</textarea><div class="setup-nav"><button class="primary" data-act="closeModal">Done</button></div>`); }
+      try { await navigator.clipboard.writeText(text); toast('Report copied. Paste it anywhere'); } catch (e) { modal(`<h2>Your report</h2><textarea rows="8" readonly>${esc(text)}</textarea><div class="setup-nav"><button class="primary" data-act="closeModal">Done</button></div>`); }
     },
-    addIfThen: el => ifThenModal(el.dataset.t),
+    addIfThen: el => ifThenModal(el.dataset.h, el.dataset.t),
     delIfThen: el => { S.ifThen.splice(+el.dataset.i, 1); save(); render(); },
     reasonIdea: el => {
       const r = el.dataset.r;
       if (S.reasons.includes(r)) return;
-      let i = [0, 1, 2].find(j => !S.reasons[j] || !String(S.reasons[j]).trim());
-      if (i === undefined) return toast('All three are filled — edit one below');
+      const i = [0, 1, 2].find(j => !S.reasons[j] || !String(S.reasons[j]).trim());
+      if (i === undefined) return toast('All three are filled. Edit one below');
       S.reasons[i] = r; save(); render();
     },
     export: async () => {
-      const name = `puffdown-backup-${today()}.json`;
+      const name = `stepwise-backup-${today()}.json`;
       const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
       try {
         const file = new File([blob], name, { type: 'application/json' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'PuffDown backup' }); return; }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Stepwise backup' }); return; }
       } catch (e) { if (e && e.name === 'AbortError') return; }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = name;
@@ -1012,28 +1914,38 @@
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     },
     import: () => { const f = $('#importFile'); if (f) f.click(); },
-    reset: () => confirmModal('Reset everything?', '<p>This deletes every puff, plan and setting on this phone. It cannot be undone. Back up first if you might want it.</p>', 'Delete all', () => {
-      localStorage.removeItem(KEY); S = fresh(); dirty(); _sc.clear(); view = 'today'; setupStep = 0; setupMeasure = false; render(); window.scrollTo(0, 0);
+    reset: () => confirmModal('Reset everything?', '<p>This deletes every habit, plan, log and setting on this phone. It cannot be undone. Back up first if you might want it.</p>', 'Delete all', () => {
+      localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY);
+      S = normalize(fresh()); dirty(); _sc.clear(); view = 'today'; curH = null; setup = { step: 0, picks: [], drafts: [] }; render(); window.scrollTo(0, 0);
     }, true),
+    pickT: el => {
+      const t = el.dataset.t, i = setup.picks.indexOf(t);
+      if (i >= 0) setup.picks.splice(i, 1); else setup.picks.push(t);
+      setup.picks.sort((a, b) => TPL_ORDER.indexOf(a) - TPL_ORDER.indexOf(b));
+      render();
+    },
     setupNext: () => {
-      if (setupStep === 2) {
-        if (!(num(S.baseline) >= 1)) return toast('Enter your puffs per day, or choose to count first');
-        S.baseline = Math.round(num(S.baseline)); save();
-        setupMeasure = false;
-        if (!draft || draft.level !== S.baseline) draft = newDraft(S.baseline);
+      const steps = setupSteps(), id = steps[setup.step];
+      if (id === 'pick') {
+        if (!setup.picks.length) return toast('Pick at least one habit');
+        setup.drafts = setup.picks.map(t => setup.drafts.find(d => d.tpl === t) || newDraft(t, 'new'));
       }
-      if (setupStep === 3) { const err = planErrors(draft); if (err) return toast(err); }
-      if (setupStep === SETUP.length - 1) return finishSetup();
-      setupStep++;
-      if (setupStep === 3 && setupMeasure) setupStep++;
+      if (id.startsWith('cfg')) {
+        const d = setup.drafts[+id.slice(3)];
+        d.measure = false;
+        const err = draftErrors(d);
+        if (err) return toast(err);
+      }
+      if (id === 'done') return finishSetup();
+      setup.step++;
       render(); window.scrollTo(0, 0);
     },
-    setupBack: () => {
-      setupStep = Math.max(0, setupStep - 1);
-      if (setupStep === 3 && setupMeasure) setupStep--;
-      render(); window.scrollTo(0, 0);
-    },
-    setupMeasure: () => { setupMeasure = true; setupStep = 4; render(); window.scrollTo(0, 0); }
+    setupBack: () => { setup.step = Math.max(0, setup.step - 1); render(); window.scrollTo(0, 0); },
+    setupMeasure: () => {
+      const id = setupSteps()[setup.step], d = setup.drafts[+id.slice(3)];
+      if (d.tpl === 'cutOther' && (!String(d.name || '').trim() || !String(d.units || '').trim())) return toast('Give it a name and say what you count first');
+      d.measure = true; setup.step++; render(); window.scrollTo(0, 0);
+    }
   };
 
   document.addEventListener('click', e => {
@@ -1044,34 +1956,57 @@
     e.preventDefault();
     f(el, e);
   });
+  function setPath(obj, path, v) {
+    const parts = path.split('.');
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) { if (!isObj(o[parts[i]]) && !Array.isArray(o[parts[i]])) o[parts[i]] = /^\d+$/.test(parts[i + 1]) ? [] : {}; o = o[parts[i]]; }
+    o[parts[parts.length - 1]] = v;
+  }
   document.addEventListener('input', e => {
     const el = e.target;
     if (el.dataset.bind) {
-      const [a, i] = el.dataset.bind.split('.');
       let v = el.value;
       if (el.type === 'number' || el.dataset.type === 'num') v = num(el.value, 0);
-      if (i !== undefined) { if (!Array.isArray(S[a])) S[a] = []; S[a][+i] = v; }
-      else S[a] = v;
-      if (a === 'resetHour') { S.resetHour = clamp(Math.round(num(v, 4)), 0, 6); dirty(); }
+      setPath(S, el.dataset.bind, v);
+      if (el.dataset.bind === 'resetHour') { S.resetHour = clamp(Math.round(num(v, 4)), 0, 6); dirty(); }
       save();
-      $$('[data-live]').forEach(n => { const fn = LIVE[n.dataset.live]; if (fn) n.innerHTML = fn(); });
+    } else if (el.dataset.hb) {
+      const h = H(el.dataset.h);
+      if (!h) return;
+      let v = el.value;
+      if (el.type === 'number' || el.dataset.num) v = num(el.value, 0);
+      if (el.dataset.hb === 'link') v = el.value || null;
+      if (['name', 'icon', 'unit', 'units'].includes(el.dataset.hb) && !String(v).trim()) return;
+      if (el.dataset.hb === 'quick') v = Math.max(1, Math.round(num(v, 1)));
+      setPath(h, el.dataset.hb, v);
+      save();
+      $$('[data-live]').forEach(n => { if (n.dataset.live === 'cost:' + h.id) n.innerHTML = costText(h); });
     } else if (el.dataset.plan && draft) {
-      draft[el.dataset.plan] = el.type === 'number' || el.tagName === 'SELECT' ? num(el.value, 0) : el.value;
+      const f = el.dataset.plan;
+      let v = el.value;
+      if (el.type === 'number' || el.dataset.num) v = el.value === '' ? '' : num(el.value, 0);
+      setPath(draft, f, v);
+      if (f === 'amount') draft.amountSet = true;
+      if (f === 'level' && !draft.amountSet) draft.amount = Math.max(1, Math.round(num(v) * 0.15));
+      if (f === 'units') draft.unit = singular(v);
       const pv = $('#pe-preview');
-      if (pv) pv.innerHTML = planPreviewHTML(draft);
+      if (pv) pv.innerHTML = previewHTML(draft);
     }
   });
   document.addEventListener('change', e => {
+    if (e.target.dataset && e.target.dataset.hb && view === 'habit' && ['link', 'free'].includes(e.target.dataset.hb)) render();
     if (e.target.id !== 'importFile' || !e.target.files || !e.target.files[0]) return;
     const r = new FileReader();
     r.onload = () => {
       try {
         const data = JSON.parse(r.result);
-        if (!data || !Array.isArray(data.puffs)) throw new Error('bad');
-        confirmModal('Restore this backup?', `<p>It has ${data.puffs.length.toLocaleString()} puffs logged. This replaces everything currently on this phone.</p>`, 'Restore', () => {
-          S = normalize(data); dirty(); _sc.clear(); save(); view = 'today'; toast('Backup restored'); render();
+        const v2 = data && Array.isArray(data.habits), v1 = data && Array.isArray(data.puffs);
+        if (!v2 && !v1) throw new Error('bad');
+        const desc = v2 ? `It has ${plural(data.habits.length, 'habit')}.` : `It's a PuffDown backup with ${data.puffs.length.toLocaleString()} puffs logged.`;
+        confirmModal('Restore this backup?', `<p>${desc} This replaces everything currently on this phone.</p>`, 'Restore', () => {
+          S = v2 ? normalize(data) : migrateV1(data); dirty(); _sc.clear(); save(); view = 'today'; curH = null; toast('Backup restored'); render();
         });
-      } catch (err) { toast("That file isn't a PuffDown backup"); }
+      } catch (err) { toast("That file isn't a Stepwise or PuffDown backup"); }
     };
     r.readAsText(e.target.files[0]);
     e.target.value = '';
@@ -1079,7 +2014,10 @@
 
   /* ---------- timers ---------- */
   let lastDay = today();
-  setInterval(() => { if (view === 'sos' && sos && !sos.done) sosTick(); }, 250);
+  setInterval(() => {
+    if (view === 'sos' && sos && !sos.done) sosTick();
+    $$('[data-tm]').forEach(n => { const s = S.timers[n.dataset.tm]; if (s) n.textContent = mmss(Date.now() - s); });
+  }, 250);
   setInterval(() => {
     const k = today();
     const rolled = k !== lastDay;

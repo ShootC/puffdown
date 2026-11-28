@@ -1,6 +1,6 @@
-/* PuffDown service worker: makes the app work offline.
+/* Stepwise service worker: makes the app work offline.
    Network first (so updates show up), falling back to the cache when offline or slow. */
-const CACHE = 'puffdown-v1';
+const CACHE = 'stepwise-v2';
 const ASSETS = [
   './',
   './index.html',
