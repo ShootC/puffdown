@@ -8,15 +8,17 @@
   const { esc, toast, today, dayKey, plural, mmss, ringSVG, C } = A;
 
   const AREAS = [
-    { id: 'anger', title: 'Anger toolkit', icon: '🔥', ready: true },
-    { id: 'journal', title: 'Journaling', icon: '📓', ready: true },
-    { id: 'mind', title: 'Mental health', icon: '🧠', summary: 'Thinking traps, worry, sleep, low moods' },
-    { id: 'eating', title: 'Eating well', icon: '🥗', summary: 'Caffeine, junk food, fruits and veggies' },
-    { id: 'money', title: 'Money', icon: '💵', summary: 'Spending less on extras and eating out' },
-    { id: 'communication', title: 'Communication', icon: '💬', summary: 'Listening, “I” statements, hard talks' },
-    { id: 'assertive', title: 'Assertiveness', icon: '🛡️', summary: 'Saying no, asking for what you want' },
-    { id: 'philosophy', title: 'Philosophy and ethics', icon: '🏛️', summary: 'Stoics, Aristotle, values, living well' }
-  ];
+    { id: 'anger', title: 'Anger toolkit', icon: '🔥' },
+    { id: 'journal', title: 'Journaling', icon: '📓' },
+    { id: 'mind', title: 'Mental health', icon: '🧠' },
+    { id: 'eating', title: 'Eating well', icon: '🥗' },
+    { id: 'money', title: 'Money', icon: '💵' },
+    { id: 'communication', title: 'Communication', icon: '💬' },
+    { id: 'assertive', title: 'Assertiveness', icon: '🛡️' },
+    { id: 'philosophy', title: 'Philosophy and ethics', icon: '🏛️' }
+  ].map(a => Object.assign({ ready: !!A.content.files[a.id] }, a));
+  /* habits whose page links to a matching path */
+  const HABIT_AREA = { caffeine: 'eating', junkfood: 'eating', fruitveg: 'eating', water: 'eating', eatout: 'money', extras: 'money', work: 'assertive', metime: 'assertive', journal: 'journal', selfhelp: 'mind' };
 
   function G() {
     const S = A.S;
@@ -43,8 +45,8 @@
 
   /* ---------- shared cards ---------- */
   function quoteCard() {
-    const qs = [];
-    A.content.all().forEach(c => (c.quotes || []).forEach(q => qs.push(q)));
+    const qs = [], seen = new Set();
+    A.content.all().forEach(c => (c.quotes || []).forEach(q => { const k = q.text.slice(0, 60); if (!seen.has(k)) { seen.add(k); qs.push(q); } }));
     if (!qs.length) return '';
     let h = 0; const s = today();
     for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0;
@@ -80,11 +82,12 @@
   /* ---------- Grow home ---------- */
   function growHTML() {
     const ready = AREAS.filter(a => a.ready);
-    if (ready.some(a => !A.content.get(a.id))) A.content.loadAll().then(() => { if (A.view === 'grow') A.render(); });
+    if (ready.some(a => !A.content.get(a.id) && !A.content.failed(a.id))) A.content.loadAll().then(() => { if (A.view === 'grow') A.render(); });
     const g = G(), act = g.active && A.content.get(g.active);
     const rows = AREAS.map(a => {
       const c = a.ready && A.content.get(a.id);
-      if (!a.ready) return `<div class="hrow soon"><span class="ic">${a.icon}</span><span class="grow"><b>${esc(a.title)}</b><small>${esc(a.summary)}</small></span><span class="chip-s">Soon</span></div>`;
+      if (!a.ready) return `<div class="hrow soon"><span class="ic">${a.icon}</span><span class="grow"><b>${esc(a.title)}</b><small>Coming soon</small></span><span class="chip-s">Soon</span></div>`;
+      if (!c && A.content.failed(a.id)) return `<div class="hrow soon"><span class="ic">${a.icon}</span><span class="grow"><b>${esc(a.title)}</b><small>Couldn't load. Check your connection.</small></span></div>`;
       return `<button class="hrow" data-act="growPath" data-area="${a.id}"><span class="ic">${a.icon}</span><span class="grow"><b>${esc(a.title)}${g.active === a.id ? ' <span class="donechip">Your path</span>' : ''}</b><small>${c ? `${doneCount(c)} of ${c.lessons.length} lessons · ${esc(c.summary)}` : 'Loading…'}</small></span><span class="chev">›</span></button>`;
     }).join('');
     const tools = [];
@@ -100,6 +103,7 @@
   /* ---------- path ---------- */
   function pathHTML() {
     const back = '<button class="back" data-act="tab" data-tab="grow">‹ Grow</button>';
+    if (!A.content.get(cur.area) && A.content.failed(cur.area)) return `${back}<div class="empty"><h2>Couldn't load this path</h2><p class="muted">Check your connection and try again.</p></div>`;
     const c = need(cur.area);
     if (!c) return back + loading;
     const g = G(), n = c.lessons.length, d = doneCount(c);
@@ -165,7 +169,7 @@
       const v = a[s.key], nums = [];
       for (let n = s.min; n <= s.max; n++) nums.push(n);
       const adv = v != null && (s.advice || []).find(x => v <= x.upTo);
-      return `<h2>${md(s.title)}</h2>
+      return `<h2>${md(s.title)}</h2>${s.help ? `<p class="muted small">${md(s.help)}</p>` : ''}
         <div class="scale" style="grid-template-columns:repeat(${Math.min(nums.length, 5)},1fr)">${nums.map(n => `<button class="${v === n ? 'on' : ''}" data-act="toolScale" data-v="${n}">${n}</button>`).join('')}</div>
         <div class="scale-ends"><span>${esc((s.labels || {})[s.min] || '')}</span><span>${esc((s.labels || {})[s.max] || '')}</span></div>
         ${v != null ? `<div class="scale-now"><b>${v}</b> ${esc(scaleLabel(s, v))}</div>` : ''}
@@ -174,7 +178,7 @@
     if (s.type === 'choice') {
       const v = a[s.key], sel = Array.isArray(v) ? v : v != null ? [v] : [];
       const opts = s.options.map(o => [o, o]).concat(s.other ? [['__other', 'Something else']] : []);
-      return `<h2>${md(s.title)}</h2>${s.multi ? '<p class="muted small">Pick any that fit.</p>' : ''}
+      return `<h2>${md(s.title)}</h2>${s.help ? `<p class="muted small">${md(s.help)}</p>` : s.multi ? '<p class="muted small">Pick any that fit.</p>' : ''}
         <div class="chips">${opts.map(([val, l]) => `<button class="chip${sel.includes(val) ? ' on' : ''}" data-act="toolChoice" data-v="${esc(val)}">${esc(l)}</button>`).join('')}</div>
         ${s.other && sel.includes('__other') ? `<input style="margin-top:10px" data-ta="${esc(s.key)}__other" value="${esc(a[s.key + '__other'] || '')}" placeholder="Type it here">` : ''}`;
     }
@@ -354,6 +358,28 @@
           : `<p class="small muted">No cool-down plan yet. <button class="link" data-act="growTool" data-tool="cooldown-plan" data-from="sos">Make one now</button></p>`}
         ${c && c.safety ? `<p class="small muted" style="margin-bottom:0">${md(c.safety)}</p>` : ''}</div>`;
     }
+  });
+
+  /* ---------- SOS: anxious and low (Mental health tools) ---------- */
+  function mindPanel(kind) {
+    return () => {
+      const c = need('mind');
+      const btn = (id, label, primary) => `<button class="${primary ? 'primary' : 'ghost'} sm" data-act="growTool" data-tool="${id}" data-from="sos">${label}</button>`;
+      const btns = kind === 'anxious'
+        ? btn('grounding', '5-4-3-2-1 grounding', true) + btn('muscle-relax', 'Relax your muscles') + btn('thought-record', 'Check the thought')
+        : btn('small-step', 'One small step', true) + btn('self-compassion', 'Be kind to yourself') + btn('expressive-writing', 'Write it out');
+      return `<div class="card sos-mind"><div class="row-btns" style="justify-content:flex-start;margin-top:0">${btns}</div>
+        ${c && c.safety ? `<p class="small muted" style="margin-bottom:0">${md(c.safety)}</p>` : '<p class="small muted" style="margin-bottom:0">If you have thoughts of harming yourself, call or text 988 now.</p>'}</div>`;
+    };
+  }
+  A.addSos({ id: '@anxious', label: '😰 Anxious', title: 'Steady yourself', blurb: 'Anxiety feels urgent, but it passes. Slow your breathing and bring your attention back to right here, right now.', panel: mindPanel('anxious') });
+  A.addSos({ id: '@low', label: '😔 Low', title: 'Be gentle with yourself', blurb: "When you feel low, waiting until you feel like it rarely works. One small action can help your mood start to lift.", panel: mindPanel('low') });
+
+  /* ---------- habit pages: link to the matching path ---------- */
+  A.addHabitCard(h => {
+    const id = HABIT_AREA[h.tpl], a = id && AREAS.find(x => x.id === id && x.ready);
+    if (!a) return '';
+    return `<div class="card"><div class="lbl">Learn more</div><button class="hrow" style="border:0;padding:4px 0" data-act="growPath" data-area="${a.id}"><span class="ic">${a.icon}</span><span class="grow"><b>${esc(a.title)}</b><small>Short lessons and tools that go with this habit</small></span><span class="chev">›</span></button></div>`;
   });
 
   /* ---------- Today ---------- */

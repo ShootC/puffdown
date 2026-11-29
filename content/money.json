@@ -1,0 +1,508 @@
+{
+  "id": "money",
+  "title": "Money",
+  "icon": "💵",
+  "summary": "See where your money goes, spend on purpose, and build a small cushion",
+  "intro": "Money gets easier when you can see it. These 8 short lessons help you find out where yours goes, slow down impulse buys, trim what you don't use, and start saving a little at a time. You don't need a big income or a perfect record to begin. Read about one a day and try the tools as you go.",
+  "safety": "This is general education, not financial advice. For help with debt, look for a nonprofit credit counseling agency, for example through the National Foundation for Credit Counseling (nfcc.org), and be wary of anyone who charges fees upfront to settle your debts. If money stress is affecting your mental health, call or text 988.",
+  "lessons": [
+    {
+      "id": "money-01",
+      "title": "See where it goes",
+      "minutes": 3,
+      "blocks": [
+        { "p": "It is easy to have only a rough idea of what you spend. That's normal. Money leaves in small amounts, on different days, through cards, apps and cash." },
+        { "p": "So the first step is not to cut anything. It is just to look. You can't steer what you can't see." },
+        { "h": "Track one week" },
+        { "p": "A whole month can feel like too much. Start with seven days. Use whatever you will really keep up with:" },
+        { "list": [
+          "A note on your phone, updated each time you pay for something",
+          "Receipts dropped in one pocket or envelope",
+          "Ten minutes at the end of the week with your bank or card app"
+        ] },
+        { "p": "Include the small stuff. A drink here and an app purchase there are easy to forget, and they add up." },
+        { "h": "Needs and wants" },
+        { "p": "When the week is done, mark each item as a need or a want. **Needs** are things like rent, basic food, utilities, getting to work and child care. **Wants** are everything else: eating out, new clothes you didn't have to buy, streaming, treats." },
+        { "p": "Some things sit in between. Groceries are a need. The fancy snacks in the cart may be a want. You get to decide where the line is, and you don't have to be exact." },
+        { "quote": "Do you ask what is the proper limit to wealth? It is, first, to have what is necessary, and, second, to have what is enough.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 2", "translator": "Richard M. Gummere (1917)" },
+        { "h": "No shame, just information" },
+        { "p": "Wants are not bad. A life with no treats in it is hard to stick with. The point is to find the wants that were worth the money and the ones that weren't." },
+        { "p": "You may feel a sting when you see the total. Try to treat it like a number on a scale or a step counter. It tells you where you are today, not what kind of person you are." },
+        { "example": "Renee tracked a week in her notes app. Rent and her bus pass were no surprise. What surprised her was $64 on drinks and snacks from the gas station near work, a few dollars at a time. She didn't feel bad about Friday's dinner with her sister. The gas station stops were the part she barely remembered." },
+        { "p": "Stepwise already keeps weekly budgets for eating out and extras. This week of tracking tells you whether those numbers match your real life." },
+        { "tip": "Don't change how you spend during the tracking week. You want an honest picture, not your best behavior." }
+      ],
+      "tool": "spending-audit",
+      "practice": "Start a one-week spending list today. At the end of the week, run it through the spending audit tool.",
+      "reflect": "What do you think you spend the most on outside of bills, and how sure are you?",
+      "sources": [
+        { "label": "CFPB: Budgeting, how to create a budget and stick with it", "url": "https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/" },
+        { "label": "CFPB: My spending rule to live by (worksheet)", "url": "https://files.consumerfinance.gov/f/201603_cfpb_rules-to-live-by_my-spending-rule-to-live-by.pdf" }
+      ]
+    },
+    {
+      "id": "money-02",
+      "title": "Impulse buys and the 48-hour rule",
+      "minutes": 4,
+      "blocks": [
+        { "p": "An impulse buy is anything you didn't plan to get before you saw it. Almost everyone does it. Stores, apps and ads are built to make buying fast and waiting hard." },
+        { "p": "You don't need more willpower. You need a little more time between wanting and paying, and a little more friction at the checkout." },
+        { "h": "The 48-hour rule" },
+        { "p": "This is a practical trick, not a research finding. When you want something you didn't plan for, you don't say no. You say \"not yet,\" wait 48 hours, then decide." },
+        { "steps": [
+          "Write down what it is and what it costs. A screenshot works too.",
+          "Leave it in the cart, or put it back on the shelf.",
+          "Wait two days. Get on with your life.",
+          "Come back and ask: do I still want this, and what would I give up for it?"
+        ] },
+        { "p": "Sometimes the want fades in two days. Sometimes it is still there, and you buy it. Either way, you made the choice, and the mood of the moment didn't make it for you." },
+        { "h": "Count it in hours" },
+        { "p": "Another trick is to price things in hours of work. Divide the price by what you take home for an hour. Then ask if the thing is worth that much of your time." },
+        { "example": "Marcus sees headphones for $90 at midnight. He takes home about $18 an hour, so they cost five hours of work. He leaves them in the cart. Two days later he still wants them, but he remembers the pair in his drawer works fine. He skips it and moves on." },
+        { "h": "Add friction" },
+        { "p": "One-tap buying makes it easy to pay before you think. You can make it slower on purpose:" },
+        { "list": [
+          "**Remove saved cards** from shopping sites, apps and your browser. Having to get up and find your card is a built-in pause.",
+          "**Unsubscribe from marketing emails and texts.** Under US law, marketing emails have to give you a working way to opt out, and the company has 10 business days to honor it.",
+          "**Turn off shopping notifications,** or delete the apps you overuse. You can still shop in a browser when you mean to.",
+          "**Know your risky times.** Late at night, after a drink, or when you are bored or upset. Save browsing for another time."
+        ] },
+        { "p": "If you are cutting down on vaping or drinking, you may notice the urge to treat yourself in other ways. If that happens, the same pause works." },
+        { "tip": "The rule is for wants, not needs. If your only work shoes fall apart, buy the shoes." }
+      ],
+      "tool": "impulse-check",
+      "practice": "Remove your saved card from one shopping site or app today, and unsubscribe from three marketing emails.",
+      "reflect": "When and where do most of your impulse buys happen, and what are you usually feeling right before?",
+      "sources": [
+        { "label": "CFPB: Managing your spending to achieve your goals", "url": "https://www.consumerfinance.gov/archive/blog/managing-your-spending-achieve-your-goals/" },
+        { "label": "FTC: CAN-SPAM and opting out of marketing email", "url": "https://consumer.ftc.gov/consumer-alerts/2023/08/ftc-lawsuit-reminds-businesses-can-spam-means-cant-spam" }
+      ]
+    },
+    {
+      "id": "money-03",
+      "title": "The subscription audit",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Subscriptions are easy to start and easy to forget. Each one is small. Together they can be one of the biggest \"extras\" in your month, and you never see them leave." },
+        { "p": "Many of them are set up to keep billing you until you say stop. That includes free trials that turn into paid plans when the trial ends." },
+        { "h": "Find them all" },
+        { "steps": [
+          "Go through your last one or two months of bank and card statements. Write down every charge that repeats.",
+          "Check the subscriptions list in your phone's app store settings.",
+          "Search your email for words like \"renewal,\" \"receipt\" and \"trial.\"",
+          "Don't forget yearly ones. They show up once and are easy to miss."
+        ] },
+        { "h": "Sort them" },
+        { "p": "Put each one in a group:" },
+        { "list": [
+          "**Keep.** You use it most weeks and would miss it.",
+          "**Pause or downgrade.** You like it, but a cheaper plan or a few months off would be fine.",
+          "**Cancel.** You forgot you had it, or you keep meaning to use it and don't."
+        ] },
+        { "p": "A good test: if this ended today, would you sign up again at this price?" },
+        { "h": "Cancel so it sticks" },
+        { "list": [
+          "Look up the company's own cancellation steps and follow them.",
+          "Keep proof: a confirmation email or a screenshot.",
+          "Check your next statement to make sure the charges stopped.",
+          "If they keep charging you after you cancel and won't refund you, dispute the charge with your card company."
+        ] },
+        { "h": "Before you start a new one" },
+        { "p": "Read how and when to cancel before you give a card number. If it isn't clear, that is a reason to walk away. For a free trial, set a reminder a couple of days before it ends." },
+        { "p": "Check renewal prices too. A low starting rate can end, and the next charge may be higher than you expected." },
+        { "example": "Tia found seven repeating charges. She kept her music app and her phone storage. She canceled a fitness app she last opened in March and a second streaming service she forgot she had, and dropped another one to the plan with ads. That freed up $41 a month. She added the amount to her reward goal in Stepwise." },
+        { "tip": "You can always sign up again later. Canceling is not forever, so it doesn't have to be a hard decision." }
+      ],
+      "practice": "Find every repeating charge on last month's statement and cancel just one you don't use.",
+      "reflect": "Which subscription would you not sign up for again today, and what has kept you from canceling it?",
+      "sources": [
+        { "label": "FTC: Free trials, auto-renewals and negative option subscriptions", "url": "https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions" }
+      ]
+    },
+    {
+      "id": "money-04",
+      "title": "The real cost of eating out and delivery",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Eating out is one of life's good things. It is also one of the easiest places for money to disappear, because it comes in small amounts and it comes often." },
+        { "p": "This lesson is not about never ordering again. It is about knowing the real price, so you can spend on the meals you enjoy and skip the ones you don't." },
+        { "h": "The price you see is not the price you pay" },
+        { "p": "With delivery apps, the first number you see is rarely the last one. By checkout, the total can include:" },
+        { "list": [
+          "A delivery fee",
+          "A service fee, and sometimes other fees on top",
+          "Tax",
+          "A tip for the driver"
+        ] },
+        { "p": "The Federal Trade Commission (FTC) has said that hidden or misleading fees still seem to be a problem in online food and grocery delivery. In one case, it said service fees were not shown until checkout. It has also asked whether apps make clear when their prices differ from the restaurant's own, so it is worth comparing." },
+        { "p": "A tip for the driver is part of the real cost too. Count it in when you decide whether to order, so it is not the thing you trim at checkout." },
+        { "example": "Dev orders a $13 burrito bowl. At checkout, with fees, tax and tip, the total is $24. He does this about three times a week. That is around $72 a week for food he mostly eats in front of the TV and barely notices." },
+        { "h": "Small moves that keep the food and cut the cost" },
+        { "list": [
+          "**Check the total before you tap.** Look at the final number, not the menu price.",
+          "**Pick it up yourself** when it is close. That can skip the delivery fee.",
+          "**Order from the restaurant directly** and compare the price.",
+          "**Keep two or three easy backup meals at home** for tired nights. Eggs, frozen dumplings, pasta and a jar of sauce all count.",
+          "**Eat first, then decide.** Hunger and tiredness make every order look like a good idea."
+        ] },
+        { "h": "Plan your treats" },
+        { "p": "A planned meal out feels different from a tired tap on an app. You look forward to it, you enjoy it, and you don't feel bad after." },
+        { "p": "Look at your weekly eating-out budget in Stepwise and decide ahead of time how you want to use it. One sit-down dinner with a friend may give you more than three rushed deliveries." },
+        { "tip": "If drinks are part of eating out for you, cutting down there lowers the bill too. Stepwise counts that toward your money saved." }
+      ],
+      "practice": "Before your next order, look at the full checkout total and say it out loud. Then decide.",
+      "reflect": "Which meals out this month were really worth it, and which ones can you barely remember?",
+      "sources": [
+        { "label": "FTC: Online food and grocery delivery fees and pricing", "url": "https://www.consumer.ftc.gov/consumer-alerts/2026/05/tell-ftc-about-your-experience-online-food-and-grocery-delivery-fees-and-pricing" },
+        { "label": "FTC: Fee practices in online food and grocery delivery", "url": "https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-seeks-public-comment-unfair-deceptive-fee-practices-online-food-grocery-delivery-services" }
+      ]
+    },
+    {
+      "id": "money-05",
+      "title": "A simple budget",
+      "minutes": 4,
+      "blocks": [
+        { "p": "A budget is a plan you write down for how you will use your money. That's all. It is not a punishment and it is not a diet. It is you deciding ahead of time, so the month doesn't decide for you." },
+        { "h": "Plan every dollar" },
+        { "p": "One way to think about it: before the month starts, you decide what each dollar you expect is for. Rent. Food. Phone. Fun. Savings. When every dollar has a purpose, you know what is safe to spend and what is already spoken for." },
+        { "steps": [
+          "**Add up what comes in.** Use your take-home pay, plus any other money you get. If your pay changes a lot, look back over the past year and use the monthly average.",
+          "**List your bills.** Rent, utilities, phone, insurance, loan and card payments.",
+          "**List your other spending.** Food, gas or transit, eating out, extras. Your tracking week from lesson 1 helps here.",
+          "**Give savings a line of its own,** even if the number is small.",
+          "**Subtract.** If money is left over, decide what it is for. If you come up short, look for places to trim, starting with the wants."
+        ] },
+        { "h": "One example: 50/30/20" },
+        { "p": "Some people like a rule of thumb to start from. A common one splits your take-home pay three ways: about 50 percent for needs, no more than 30 percent for wants, and 20 percent for savings and debt payments. You may see it written as 50/30/20 or 50/20/30, which is the same split." },
+        { "example": "Jo takes home $2,400 a month. With 50/30/20, that would be $1,200 for needs, $720 for wants and $480 for savings and debt payments. Her rent and bills come to $1,450, so the split doesn't fit. She sets her own: needs first, $150 to savings and her card, and the rest for wants." },
+        { "p": "This is one option, not a rule you have to meet. Numbers like these can be hard to apply to your own life, for example when rent alone takes more than half your pay. You can set your own split that fits your situation." },
+        { "h": "Keep it alive" },
+        { "list": [
+          "Check in once a week. Five minutes is enough.",
+          "At the end of the month, compare what you planned with what happened.",
+          "Change the plan. The first budget is a rough guess. It gets closer each time you adjust it."
+        ] },
+        { "p": "Your weekly budgets for eating out and extras in Stepwise are a piece of this plan. If you keep blowing through one of them, the number may be too low to be realistic. Raise it and trim somewhere else." },
+        { "tip": "Leave some fun money in the plan. A budget with no room for treats is hard to keep." }
+      ],
+      "practice": "Write down your take-home pay for the month and your fixed bills. Subtract. That one number is where your plan starts.",
+      "reflect": "What would you like your money to do for you this month that it didn't do last month?",
+      "sources": [
+        { "label": "FTC consumer.gov: Making a budget", "url": "https://consumer.gov/managing-your-money/making-budget" },
+        { "label": "CFPB: My spending rule to live by (worksheet)", "url": "https://files.consumerfinance.gov/f/201603_cfpb_rules-to-live-by_my-spending-rule-to-live-by.pdf" },
+        { "label": "CFPB: Budgeting, how to create a budget and stick with it", "url": "https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/" }
+      ]
+    },
+    {
+      "id": "money-06",
+      "title": "A starter emergency fund",
+      "minutes": 3,
+      "blocks": [
+        { "p": "An emergency fund is money you set aside for costs you didn't plan for. A car repair. A medical bill. A week with fewer hours at work." },
+        { "h": "Why it matters" },
+        { "p": "Without any savings, even a small surprise can knock you back. People often end up covering it with a credit card or a loan, and then the surprise costs more because of interest and fees." },
+        { "p": "A cushion also changes how money feels. When a flat tire is an annoyance and not a crisis, there is less stress to manage. That helps with everything else you are working on." },
+        { "h": "How much to start with" },
+        { "p": "There is no one right number. A good way to pick a first goal is to think about the surprise costs you have had before and what they came to. Even a small amount gives you some safety." },
+        { "p": "You may hear bigger targets, such as enough to cover at least three months of your needs. That is a fine long-term aim. It is not where you have to start." },
+        { "example": "Last year Sam had two surprises: a $180 vet bill and a $240 car battery. He sets a first goal of $250, enough to cover either one. He moves $10 every Friday. In about six months he is there, and the next surprise goes on savings, not on his card." },
+        { "h": "Small and automatic" },
+        { "list": [
+          "**Set up a recurring transfer** from checking to savings, timed for payday. Start with an amount so small you won't miss it.",
+          "**Split your direct deposit,** if your employer offers it, so part of each paycheck goes straight to savings.",
+          "**Save part of any one-time money,** like a tax refund or a cash gift.",
+          "**Watch your checking balance.** If a transfer goes through when the account is low, you could be charged an overdraft fee."
+        ] },
+        { "h": "Where to keep it" },
+        { "p": "You want it safe, easy to reach in a real emergency, and a little out of sight so you are not tempted to dip in. Many people use a separate savings account at a bank or credit union." },
+        { "h": "Use it, then refill it" },
+        { "p": "Decide ahead of time what counts as an emergency for you. When one comes, use the money without guilt. That is what it is for. Then start building it back up." },
+        { "tip": "Money you are no longer spending on vaping or drinking is a ready-made source. You were already living without it." }
+      ],
+      "tool": "money-goal",
+      "practice": "Pick a first emergency fund goal and a weekly amount, even $5. Use the money goal tool to write it down.",
+      "reflect": "What surprise costs hit you in the past year, and how would a small cushion have changed those weeks?",
+      "sources": [
+        { "label": "CFPB: An essential guide to building an emergency fund", "url": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/" },
+        { "label": "MyMoney.gov: Save and invest", "url": "https://www.mymoney.gov/saveandinvest" }
+      ]
+    },
+    {
+      "id": "money-07",
+      "title": "Pay yourself first",
+      "minutes": 3,
+      "blocks": [
+        { "p": "It is common to plan on saving whatever is left at the end of the month. The trouble is that often nothing is left." },
+        { "p": "Paying yourself first flips the order. Savings come out at the start, right after payday, like a bill you owe to yourself. Then you spend what remains." },
+        { "h": "Make it automatic" },
+        { "p": "Saving that depends on remembering, or on feeling strong that day, is easy to skip. Saving that runs on its own is not. You set it up once and it keeps going while you think about other things." },
+        { "list": [
+          "**A recurring transfer.** Most banks and credit unions let you schedule one from checking to savings, weekly or monthly. Time it for payday.",
+          "**A split paycheck.** Some employers can send part of your pay straight to a savings account.",
+          "**Round-ups.** Some banks round each debit card purchase up to the next dollar and move the change to savings. The amounts are small, so treat it as a bonus."
+        ] },
+        { "p": "Start at an amount that feels almost too easy. You can raise it later. An amount you keep up beats a big one you cancel in three weeks." },
+        { "p": "Keep an eye on your checking balance and your bill dates, so a transfer never leaves you short or triggers an overdraft fee. If you can, turn on low-balance alerts." },
+        { "h": "Tie it to something you want" },
+        { "p": "Saving for \"the future\" is hard to care about. Saving for something you can picture is easier. Give the money a name: emergency cushion, new tires, a trip to see your sister, the reward you set in Stepwise." },
+        { "p": "Keeping track helps too. Seeing the number grow keeps the goal in your mind, and that makes the next transfer easier to leave alone." },
+        { "h": "Move the money you are already saving" },
+        { "p": "When you cut down on vaping or drinking, Stepwise shows you what you saved. But that money is only saved if it goes somewhere. If it stays in checking, it tends to get spent on something else." },
+        { "example": "Ana's Stepwise screen says she saved $28 this week by vaping less. On Sunday night she moves $28 to the savings account she named \"Beach weekend.\" After two months she has over $200, and the goal feels real enough that skipping a pod is easier." },
+        { "tip": "Mark small milestones. The first $50 or the first $100 is worth noticing. It is proof the system works." }
+      ],
+      "tool": "money-goal",
+      "practice": "Set up one automatic transfer today, for any amount, timed for the day after you get paid.",
+      "reflect": "What is one thing you would love to pay for without stress, and what small weekly amount could you start putting toward it?",
+      "sources": [
+        { "label": "CFPB: Looking for an easy way to save money? Make it automatic", "url": "https://www.consumerfinance.gov/archive/blog/looking-easy-way-save-money-make-it-automatic/" },
+        { "label": "MyMoney.gov: Save and invest", "url": "https://www.mymoney.gov/saveandinvest" }
+      ]
+    },
+    {
+      "id": "money-08",
+      "title": "Debt basics",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Debt is common, and it is nothing to be ashamed of. It is also heavy to carry, and a lot of people cope by not looking at it. Looking is the first step, and it is often less scary than the guessing." },
+        { "h": "List it all" },
+        { "p": "Gather your bills and statements. For each debt, write down:" },
+        { "list": [
+          "Who you owe",
+          "How much you owe in total",
+          "The interest rate",
+          "The minimum payment and the date it is due"
+        ] },
+        { "p": "Keep paying at least the minimum on every debt, on time. Then put any extra toward one debt at a time." },
+        { "h": "Two ways to pay it down" },
+        { "p": "**Avalanche: highest interest first.** Put your extra money toward the debt with the highest interest rate. You clear your most expensive debt first, which can save money over time. Progress can feel slow at the start." },
+        { "p": "**Snowball: smallest balance first.** Put your extra money toward the smallest debt. When it is gone, roll that payment into the next smallest. You see wins sooner, which helps you keep going, but you may pay more in interest overall." },
+        { "example": "Kim owes $300 on a store card at 20 percent, $2,500 on a credit card at 27 percent, and $4,000 on a car loan at 8 percent. She has $60 extra a month. With avalanche, the $60 goes to the credit card. With snowball, it goes to the store card, which would be gone in a few months. She picks snowball because she needs a win." },
+        { "p": "Neither one is the right answer for everyone. The best method is the one you will stick with." },
+        { "h": "Stop the hole from getting deeper" },
+        { "p": "Try not to add new debt while you pay off the old. The earlier lessons help here: the 48-hour rule and a small emergency fund, so a surprise doesn't land on a card." },
+        { "h": "If you are falling behind" },
+        { "p": "Call your creditors early, before a debt goes to collections. Ask about a lower payment or a lower interest rate. Get anything you agree to in writing." },
+        { "p": "You can also talk with a credit counselor. Credit counseling organizations are usually nonprofits that can help you with a budget and may offer a plan to pay your debts. The National Foundation for Credit Counseling (nfcc.org) is one place to start looking." },
+        { "p": "Counseling can be free or low-cost, but some services have fees. Ask about them up front and get a quote in writing. Being a nonprofit does not by itself prove a group is affordable or honest, so check it with your state attorney general or consumer protection office before you sign." },
+        { "h": "Warning signs of a debt scam" },
+        { "p": "Be extra careful with companies that offer to settle your debts for less than you owe. The FTC says a debt settlement company can't collect its fee before it settles a debt. Walk away if a company:" },
+        { "list": [
+          "Wants a fee before it has settled anything",
+          "Promises to wipe out all your debts, or to do it fast",
+          "Says a \"government program\" will pay off your debt",
+          "Tells you to stop talking to your creditors and doesn't explain the risks",
+          "Signs you up without looking at your finances"
+        ] },
+        { "tip": "If debt is keeping you up at night or making you feel hopeless, tell someone. You can call or text 988 at any time." }
+      ],
+      "practice": "Write your debt list today: who, how much, what rate, what minimum. Just the list. No decisions yet.",
+      "reflect": "How does it feel to see all your debt in one place, and which payoff method fits you better?",
+      "sources": [
+        { "label": "CFPB: How to reduce your debt", "url": "https://www.consumerfinance.gov/archive/blog/how-reduce-your-debt/" },
+        { "label": "FTC: How to get out of debt", "url": "https://consumer.ftc.gov/articles/how-get-out-debt" },
+        { "label": "CFPB: What is credit counseling?", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "spending-audit",
+      "title": "Spending audit",
+      "icon": "🔍",
+      "summary": "Look back at last week's extras and pick one change",
+      "minutes": 6,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Look, don't judge",
+          "text": "This is a look back at one week of extras: eating out, shopping, impulse buys, subscriptions. Open your bank or card app if it helps. Nobody is grading this. You are just gathering facts."
+        },
+        {
+          "type": "list",
+          "key": "extras",
+          "title": "Last week's extras",
+          "help": "List what you spent on things that weren't bills or basics. Add the amount if you know it.",
+          "placeholder": "For example: delivery on Tuesday, $24",
+          "min": 1,
+          "max": 12
+        },
+        {
+          "type": "list",
+          "key": "worth",
+          "title": "Which were worth it?",
+          "help": "The ones you enjoyed, used, or would happily pay for again.",
+          "placeholder": "For example: dinner with my sister",
+          "min": 0,
+          "max": 8
+        },
+        {
+          "type": "list",
+          "key": "cut",
+          "title": "Which would you cut?",
+          "help": "The ones you barely remember, didn't enjoy, or bought out of habit or a low mood.",
+          "placeholder": "For example: gas station snacks",
+          "min": 0,
+          "max": 8
+        },
+        {
+          "type": "text",
+          "key": "change",
+          "title": "One change for this week",
+          "help": "Keep it small and specific. One change you keep up is better than five you drop.",
+          "placeholder": "For example: bring a drink from home on work days",
+          "long": false
+        }
+      ]
+    },
+    {
+      "id": "impulse-check",
+      "title": "Impulse check",
+      "icon": "🛒",
+      "summary": "Slow down a purchase and decide on purpose",
+      "minutes": 3,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "item",
+          "title": "What is it?",
+          "placeholder": "For example: wireless headphones",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "price",
+          "title": "What does it cost?",
+          "help": "Use the full price, with shipping, fees and tax.",
+          "placeholder": "For example: $90",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "hours",
+          "title": "How many hours of work is that?",
+          "help": "Divide the price by what you take home for one hour of work. A rough number is fine.",
+          "placeholder": "For example: $90 divided by $18 an hour is 5 hours",
+          "long": false
+        },
+        {
+          "type": "choice",
+          "key": "month",
+          "title": "Will you still care about it in a month?",
+          "options": [
+            "Yes, I'd use it a lot",
+            "Maybe",
+            "Probably not",
+            "I'm not sure"
+          ],
+          "multi": false,
+          "other": false
+        },
+        {
+          "type": "choice",
+          "key": "decision",
+          "title": "What's your decision?",
+          "options": [
+            "Wait 48 hours",
+            "Buy it",
+            "Skip it"
+          ],
+          "multi": false,
+          "other": false
+        },
+        {
+          "type": "info",
+          "title": "Done",
+          "text": "Whatever you chose, you chose it on purpose. If you are waiting, take a screenshot and come back in two days. If you skipped it, think about moving some of that money toward your goal."
+        }
+      ]
+    },
+    {
+      "id": "money-goal",
+      "title": "My money goal",
+      "icon": "🎯",
+      "summary": "Name a savings goal, a weekly amount and where it comes from",
+      "minutes": 5,
+      "save": "plan",
+      "steps": [
+        {
+          "type": "info",
+          "title": "One goal at a time",
+          "text": "A goal with a name, a number and a date is much easier to save for. Start with one. You can reopen this plan and change it whenever your situation changes."
+        },
+        {
+          "type": "text",
+          "key": "what",
+          "title": "What are you saving for?",
+          "help": "Make it something you can picture.",
+          "placeholder": "For example: a $250 emergency cushion",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "amount",
+          "title": "How much do you need?",
+          "placeholder": "For example: $250",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "when",
+          "title": "By when?",
+          "help": "Pick a date that feels possible, not perfect.",
+          "placeholder": "For example: end of June",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "weekly",
+          "title": "How much will you set aside each week?",
+          "help": "Divide the amount by the number of weeks you have. If the answer is too high, move the date or shrink the goal.",
+          "placeholder": "For example: $10 every Friday",
+          "long": false
+        },
+        {
+          "type": "list",
+          "key": "sources",
+          "title": "Where will the money come from?",
+          "help": "Be specific. Think about a canceled subscription, one less delivery a week, or money you no longer spend on vaping or drinking.",
+          "placeholder": "For example: canceled streaming plan, $9 a month",
+          "min": 1,
+          "max": 6
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "money-p01", "text": "What did you spend money on today that you were glad about? What made it worth it?", "when": "evening", "tags": ["money", "spending"] },
+    { "id": "money-p02", "text": "Was there anything you bought today that you could have skipped? What was going on right before you bought it?", "when": "evening", "tags": ["money", "impulse", "triggers"] },
+    { "id": "money-p03", "text": "Did you want something today and not buy it? How do you feel about that choice now?", "when": "evening", "tags": ["money", "impulse", "progress"] },
+    { "id": "money-p04", "text": "How did your eating-out and extras budgets go today? What helped, or what got in the way?", "when": "evening", "tags": ["money", "budget"] },
+    { "id": "money-p05", "text": "What money worry was on your mind today? What is one small step you could take on it this week?", "when": "evening", "tags": ["money", "stress"] },
+    { "id": "money-p06", "text": "What did you enjoy today that cost little or nothing?", "when": "evening", "tags": ["money", "gratitude"] },
+    { "id": "money-p07", "text": "What is one thing you plan to spend on today, and what will you leave on the shelf?", "when": "morning", "tags": ["money", "planning"] },
+    { "id": "money-p08", "text": "Where is today's risky spot for spending: a store, an app, a time of day? What is your plan for it?", "when": "morning", "tags": ["money", "impulse", "planning"] },
+    { "id": "money-p09", "text": "What will you eat today? Which meals are covered at home, and is any meal out one you really want?", "when": "morning", "tags": ["money", "eating-out", "planning"] },
+    { "id": "money-p10", "text": "What are you saving toward right now, and what would it feel like to reach it?", "when": "morning", "tags": ["money", "goals", "motivation"] },
+    { "id": "money-p11", "text": "What did money look like in the home you grew up in? Which of those habits did you keep?", "when": "any", "tags": ["money", "patterns"] },
+    { "id": "money-p12", "text": "When you feel low, bored or stressed, what do you tend to buy? What else could meet that need?", "when": "any", "tags": ["money", "impulse", "feelings"] },
+    { "id": "money-p13", "text": "Which of your regular expenses gives you the most back, and which gives you the least?", "when": "any", "tags": ["money", "spending", "values"] },
+    { "id": "money-p14", "text": "What does \"enough\" look like for you? Describe a normal week where money feels okay.", "when": "any", "tags": ["money", "values"] },
+    { "id": "money-p15", "text": "What have you saved so far by cutting down on vaping or drinking? What do you want that money to do for you?", "when": "any", "tags": ["money", "savings", "motivation"] },
+    { "id": "money-p16", "text": "Is there a money task you have been avoiding, like opening a bill or checking a balance? What makes it hard, and what is the smallest first step?", "when": "any", "tags": ["money", "stress", "avoidance"] },
+    { "id": "money-p17", "text": "Think of a purchase you still feel good about months later. What made it a good one?", "when": "any", "tags": ["money", "spending", "values"] },
+    { "id": "money-p18", "text": "What is one money habit you have improved, even a little? What made the change possible?", "when": "any", "tags": ["money", "progress"] }
+  ],
+  "quotes": [
+    {
+      "id": "q-seneca-money-01",
+      "text": "Do you ask what is the proper limit to wealth? It is, first, to have what is necessary, and, second, to have what is enough.",
+      "by": "Seneca",
+      "work": "Moral Letters to Lucilius, Letter 2",
+      "translator": "Richard M. Gummere (1917)",
+      "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
+    }
+  ]
+}

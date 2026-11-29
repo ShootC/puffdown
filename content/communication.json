@@ -1,0 +1,495 @@
+{
+  "id": "communication",
+  "title": "Communication",
+  "icon": "💬",
+  "summary": "Listen well, say what you need, and get through hard talks without a fight",
+  "intro": "Most trouble between people is not about what was said. It is about how it was said, and whether anyone felt heard. These 10 short lessons teach you to listen, to speak up without attacking, and to get a hard talk back on track. Read about one a day and try each skill on a real person.",
+  "safety": "If a relationship involves threats, violence or fear, your safety comes first, and communication skills are not the fix. Call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788. You can also call or text 988 (the 988 Suicide & Crisis Lifeline) at any time, and call 911 if you are in danger right now.",
+  "lessons": [
+    {
+      "id": "communication-01",
+      "title": "Listen to understand, not to reply",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Most of us listen with half our attention. The other half is busy building a reply, a defense or a fix. The other person can tell." },
+        { "p": "Good communication starts with the quiet part. When someone feels heard, they calm down, they say more, and they get much more willing to hear you in return." },
+        { "h": "What gets in the way" },
+        { "list": [
+          "**Rehearsing.** You are writing your answer while they are still talking.",
+          "**Fixing.** You jump to advice when they wanted to be understood first.",
+          "**Defending.** You hear an attack and start gathering evidence.",
+          "**Topping.** \"That's nothing, listen to what happened to me.\"",
+          "**Drifting.** Your phone, the TV or your own day pulls you away."
+        ] },
+        { "h": "What good listening looks like" },
+        { "steps": [
+          "Put the phone face down and turn toward them.",
+          "Let them finish. Count one slow breath before you speak.",
+          "Ask instead of assuming: \"What was the worst part?\" or \"What do you mean by that?\"",
+          "Name the feeling you hear, even if you would not feel the same way.",
+          "Hold your advice until they feel heard. Then ask if they want it."
+        ] },
+        { "p": "Listening is not the same as agreeing. You can understand someone's point fully and still see it differently. Your turn comes next, and it goes better when they are not still waiting to be heard." },
+        { "example": "Jo comes home and says, \"My sister canceled on me again.\" **Before:** \"Well, stop inviting her. Problem solved.\" **After:** \"Again? That's the third time. Sounds like you're pretty let down.\" Jo keeps talking, and ten minutes later she has worked out what she wants to say to her sister." },
+        { "h": "It's a skill, and it's tiring at first" },
+        { "p": "The Greater Good Science Center at UC Berkeley teaches this as active listening. It points to a study in which people who were listened to this way felt more understood than people who were given advice." },
+        { "p": "You will catch yourself rehearsing or fixing many times a day. That is normal. Each time you notice, bring your attention back to their words." },
+        { "quote": "Accustom thyself to attend carefully to what is said by another, and as much as it is possible, be in the speaker's mind.", "by": "Marcus Aurelius", "work": "Meditations, Book VI", "translator": "George Long" },
+        { "tip": "If you are too tired or wound up to listen well, say so and offer a time: \"I want to hear this properly. Can we talk after dinner?\"" }
+      ],
+      "practice": "In one conversation today, do nothing but listen for two full minutes. No advice, no story of your own. Ask one question instead.",
+      "reflect": "Which listening habit gets in your way most: rehearsing, fixing, defending, topping or drifting? Who gets the worst of it?",
+      "sources": [
+        { "label": "Greater Good in Action: Active listening", "url": "https://ggia.berkeley.edu/practice/active_listening" },
+        { "label": "NHS: Maintaining healthy relationships and mental wellbeing", "url": "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/" }
+      ]
+    },
+    {
+      "id": "communication-02",
+      "title": "Reflect it back",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Here is the single most useful listening move. Before you answer, say back what you heard in your own words, and ask if you got it right." },
+        { "p": "It can seem clumsy at first. It works because it proves you were listening, and because it catches misunderstandings before they turn into fights." },
+        { "h": "How to do it" },
+        { "steps": [
+          "Listen until they finish a thought.",
+          "Sum it up in a sentence or two, in your own words. Include the feeling if you can hear one.",
+          "Check: \"Did I get that right?\" or \"Is that it?\"",
+          "If they correct you, good. Try again with the new piece."
+        ] },
+        { "h": "Starter phrases" },
+        { "list": [
+          "\"It sounds like...\"",
+          "\"So what you're saying is...\"",
+          "\"Let me check I've got this...\"",
+          "\"You seem really [worried, fed up, hurt] about...\""
+        ] },
+        { "example": "Sam's partner says, \"You said you'd be home by six and it's eight. I had dinner ready.\" **Before:** \"I was working. What do you want me to do, quit?\" **After:** \"You made dinner and I didn't show or call. It sounds like you felt forgotten. Is that right?\" His partner's shoulders drop: \"Yes. A text would have been enough.\"" },
+        { "h": "Three things to watch" },
+        { "p": "**Don't parrot.** Repeating their exact words sounds like a trick. Use your own words and keep it short." },
+        { "p": "**Don't add a twist.** \"So you're saying I'm a terrible partner\" is not a reflection. It is an accusation dressed up as one. Stick to what they actually said." },
+        { "p": "**Don't tack on \"but.\"** Reflect, check, and stop. Wait for the yes before you give your side." },
+        { "h": "Being wrong is fine" },
+        { "p": "You will often miss a little. That is the point of checking. \"No, I'm not angry, I'm worried\" tells you something you needed to know, and it cost you ten seconds." },
+        { "p": "This also works at work. Ending a meeting with \"Let me check: you need the draft by Thursday, numbers only\" saves a lot of redone work." },
+        { "tip": "Use it most when you disagree. That is when you are most likely to have heard them wrong." }
+      ],
+      "tool": "reflect-practice",
+      "practice": "Reflect back once today in a low-stakes talk. Then log it in the reflect practice tool.",
+      "reflect": "Think of a recent mix-up with someone. What might have changed if you had checked what they meant before answering?",
+      "sources": [
+        { "label": "Greater Good in Action: Active listening", "url": "https://ggia.berkeley.edu/practice/active_listening" },
+        { "label": "NHS: Maintaining healthy relationships and mental wellbeing", "url": "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/" }
+      ]
+    },
+    {
+      "id": "communication-03",
+      "title": "Say it with \"I\" statements",
+      "minutes": 4,
+      "blocks": [
+        { "p": "When something bothers you, the first words that come out often start with \"you.\" \"You never help.\" \"You're always late.\" The other person hears blame and gets ready to fight back." },
+        { "p": "An \"I\" statement turns the same message around. You talk about what happened, how you feel and what you would like. It is much harder to argue with, because you are the expert on your own experience." },
+        { "h": "The four parts" },
+        { "steps": [
+          "**I feel...** One feeling word: worried, hurt, frustrated, left out.",
+          "**when...** What happened, as a camera would have recorded it. No \"always,\" no \"never,\" no labels.",
+          "**because...** Why it matters to you. What you need or care about.",
+          "**Would you be willing to...** One clear, doable request."
+        ] },
+        { "p": "This follows the four components of Nonviolent Communication, developed by Marshall Rosenberg and taught by the Center for Nonviolent Communication: observation, feeling, need and request. University counseling centers teach similar \"I\" statements." },
+        { "h": "Before and after" },
+        { "example": "**Partner.** Before: \"You never tell me anything. You just do whatever you want.\" After: \"I feel anxious when I find out about a big purchase afterward, because we're trying to pay down the card together. Would you be willing to check with me before anything over $100?\"" },
+        { "example": "**Coworker.** Before: \"You keep dumping your work on me.\" After: \"I felt stressed when the report came to me at 4 yesterday, because I had to stay late to finish it. Could you get it to me by noon next time?\"" },
+        { "h": "Common mistakes" },
+        { "list": [
+          "**The fake \"I\" statement.** \"I feel that you're selfish\" is a judgment. If you can swap \"I feel\" for \"I think,\" it is not a feeling.",
+          "**Blame words posing as feelings.** \"Ignored,\" \"disrespected\" and \"attacked\" describe what you think they did. Try the feeling underneath: lonely, hurt, scared.",
+          "**A vague request.** \"Be more considerate\" can't be done. \"Text me if you'll be more than 15 minutes late\" can.",
+          "**A demand in disguise.** A request can be answered with no. If no is not allowed, you are giving an order."
+        ] },
+        { "h": "It won't sound natural at first" },
+        { "p": "That's fine. Write it out first, then say it in your own words. The order matters less than the parts: what happened, how you feel, what you'd like." },
+        { "tip": "Bring it up when your anger meter is at 4 or below. The same sentence said at a 7 will still land as an attack." }
+      ],
+      "tool": "i-statement",
+      "practice": "Pick one small thing that has been bugging you. Build the sentence in the I statement builder before you bring it up.",
+      "reflect": "What is one \"you always\" or \"you never\" that you say often? What feeling and what need sit underneath it?",
+      "sources": [
+        { "label": "PuddleDancer Press: The 4 components of Nonviolent Communication (handout by CNVC trainers)", "url": "https://www.nonviolentcommunication.com/pdf_files/4_components_of_NVC.pdf" },
+        { "label": "UT Dallas Student Counseling Center: Assertiveness", "url": "https://counseling.utdallas.edu/resources/assertiveness" },
+        { "label": "Gottman Institute: How to fight smarter: soften your start-up", "url": "https://www.gottman.com/blog/softening-startup/" }
+      ]
+    },
+    {
+      "id": "communication-04",
+      "title": "Start gently",
+      "minutes": 3,
+      "blocks": [
+        { "p": "How a hard talk starts has a lot to do with how it ends. Dr. John Gottman's research on couples found that a discussion usually ends in the same tone it started in. Open with an attack and you will probably end in a fight." },
+        { "p": "So the first sentence is worth some care. The Gottman Institute calls this a soft start-up. It applies just as well to your mother, your roommate or your boss." },
+        { "h": "Complaint or criticism?" },
+        { "p": "A **complaint** is about one specific thing that happened. A **criticism** is about what kind of person they are. Complaints can be fixed, but criticism can only be defended against." },
+        { "list": [
+          "Criticism: \"You're so lazy. You never lift a finger around here.\"",
+          "Complaint: \"The trash didn't go out last night and I had to do it this morning. I was annoyed. Can you take it tonight?\"",
+          "Criticism: \"You don't care about this family.\"",
+          "Complaint: \"You missed Mom's birthday dinner and she was hurt. I'd like you to call her.\""
+        ] },
+        { "p": "You are allowed to complain. Having a complaint does not make you a nag or a difficult person. The skill is keeping it about the event." },
+        { "h": "How to start gently" },
+        { "steps": [
+          "**Pick your moment.** Not at the door, not at midnight, not in front of others. Ask: \"Is now a good time to talk about something?\"",
+          "**Say what happened, without judging it.** One event, plain facts.",
+          "**Say how you feel and what you need.** This is your \"I\" statement from the last lesson.",
+          "**Stay polite.** \"Please\" and \"I'd appreciate it\" are not weakness. They keep the other person listening.",
+          "**Bring up one thing.** Stored-up complaints tend to pour out all at once. Raise things while they are small."
+        ] },
+        { "example": "Maya's roommate has left dishes in the sink for three days. **Harsh start:** \"Are you serious? I'm not your maid. You're disgusting.\" **Gentle start:** \"Hey, got a minute? The dishes have been in the sink since Monday and it's stressing me out. Could you do them tonight? And can we work out a system?\"" },
+        { "h": "If they bristle anyway" },
+        { "p": "Sometimes even a gentle start meets a sharp reply. Don't match it. Say what you are not doing: \"I'm not trying to put you down. I just want to sort this out with you.\"" },
+        { "tip": "If you can't find a gentle first sentence yet, you are probably too hot. Wait, cool down, and write it out first." }
+      ],
+      "practice": "Before you raise anything today, say your first sentence in your head. If it starts with \"you always\" or \"you never,\" rewrite it.",
+      "reflect": "Think of a talk that went badly from the first sentence. How did you open it, and what gentler opening could you have used?",
+      "sources": [
+        { "label": "Gottman Institute: How to fight smarter: soften your start-up", "url": "https://www.gottman.com/blog/softening-startup/" },
+        { "label": "Gottman Institute: The Four Horsemen", "url": "https://www.gottman.com/blog/the-four-horsemen-recognizing-criticism-contempt-defensiveness-and-stonewalling/" }
+      ]
+    },
+    {
+      "id": "communication-05",
+      "title": "Four habits that wreck conversations",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Dr. John Gottman and the Gottman Institute have spent decades studying how couples argue. They found four habits that do the most damage, and named them the Four Horsemen. The research was on couples, but you can spot the same habits in families, friendships and workplaces." },
+        { "p": "Everyone does all four sometimes. The aim is to catch yourself and swap in something better. Each habit has an antidote." },
+        { "h": "1. Criticism" },
+        { "p": "Attacking who the person is, not what they did. \"You're so selfish.\" **Do this instead:** start gently. Complain about one event, with an \"I\" statement and a request." },
+        { "h": "2. Contempt" },
+        { "p": "Talking down to someone: sneering, mocking, eye-rolling, name-calling, cruel sarcasm. It says \"I'm better than you.\" In Gottman's research it was the strongest warning sign that a couple would split up." },
+        { "p": "**Do this instead:** build a habit of appreciation. Notice what the person does right and say it out loud, often. It is hard to sneer at someone you thank every day." },
+        { "h": "3. Defensiveness" },
+        { "p": "Answering a complaint with an excuse, a denial or a counterattack. \"It's not my fault.\" \"Well, what about when you...?\" It feels like self-protection. What the other person hears is \"your concern doesn't count.\"" },
+        { "p": "**Do this instead:** take responsibility for your part, even a small part. \"You're right, I said I'd call and I didn't.\"" },
+        { "h": "4. Stonewalling" },
+        { "p": "Shutting down: going silent, looking away, leaving without a word, staring at your phone. It often happens when you are flooded, meaning your body is so stressed that you can't think or listen." },
+        { "p": "**Do this instead:** call a break out loud, calm your body, and come back. You already know how. It is the time-out from the Anger toolkit, and the next lesson covers the coming back." },
+        { "example": "Dee: \"You forgot to pick up my prescription.\" Rob, defensive: \"I've been slammed all day. You could have gotten it yourself.\" Dee, with contempt: \"Wow. Father of the year.\" Rob stares at the TV and says nothing. **The replay:** Rob says, \"You're right, I forgot. I'm sorry. I'll go now before they close.\" The fight never starts." },
+        { "h": "Which one is yours?" },
+        { "p": "Most people have a favorite. You might lean on criticism and contempt when you are hot, then stonewall when you feel ashamed. Knowing your pattern makes it easier to catch." },
+        { "tip": "Contempt often grows from old resentment you never raised. Bringing up small complaints early, and gently, is how you prevent it." }
+      ],
+      "practice": "Today, give one specific, sincere thank-you to someone you often clash with. \"Thanks for handling the school run. It made my morning easier.\"",
+      "reflect": "Which of the four habits do you fall into most, and with whom? What does its antidote look like in that relationship?",
+      "sources": [
+        { "label": "Gottman Institute: The Four Horsemen", "url": "https://www.gottman.com/blog/the-four-horsemen-recognizing-criticism-contempt-defensiveness-and-stonewalling/" },
+        { "label": "Gottman Institute: The Four Horsemen: the antidotes", "url": "https://www.gottman.com/blog/the-four-horsemen-the-antidotes/" }
+      ]
+    },
+    {
+      "id": "communication-06",
+      "title": "Repair mid-talk, and come back after a break",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Even with good skills, some talks go off the rails. What matters most is whether you can get them back on. People with strong relationships argue too, and what sets them apart is that they repair well." },
+        { "h": "Repair attempts" },
+        { "p": "The Gottman Institute uses the term repair attempt for anything you say or do that stops a talk from spiraling. It can be serious or silly. It is a small move that says \"we're on the same side.\"" },
+        { "list": [
+          "\"Can I try that again? That came out wrong.\"",
+          "\"I'm getting defensive. Give me a second.\"",
+          "\"You're right about that part.\"",
+          "\"We're getting off track. What are we really trying to solve?\"",
+          "\"I'm sorry. I didn't mean to snap.\"",
+          "A hand on the arm, or a shared joke that isn't at anyone's expense"
+        ] },
+        { "p": "Skip \"calm down.\" It almost never calms anyone down." },
+        { "h": "Catch theirs" },
+        { "p": "Repair takes two. When the other person offers one, even a clumsy one, take it. If they say \"okay, okay, I hear you\" and you answer \"no, you don't,\" the repair fails and the fight goes on." },
+        { "example": "Ana and her dad are arguing about money she owes him. Voices are rising. Her dad sighs and says, \"I don't want to fight with you, kiddo.\" **Missed:** \"Then stop bringing it up.\" **Caught:** \"Me neither. Let's start over. What would a fair plan look like to you?\"" },
+        { "h": "When repair isn't enough: take the break" },
+        { "p": "If you are flooded, with your heart pounding and your thinking gone, no phrase will save the talk. Use the time-out from the Anger toolkit. The Gottman Institute suggests at least 20 minutes, because your body needs about that long to settle." },
+        { "p": "Spend the break calming down, not building your case. Walk, breathe, listen to music. Replaying the argument keeps you hot." },
+        { "h": "The part people skip: coming back" },
+        { "p": "A break without a return is just stonewalling with a nicer name. The other person is left hanging, and the problem is still there." },
+        { "steps": [
+          "When you leave, say when you'll be back: \"I need half an hour. I'll come find you at 8.\"",
+          "Come back when you said you would, even if only to ask for more time.",
+          "Start with a repair: \"I'm sorry I got loud. I do want to sort this out.\"",
+          "Reflect back their side first. Then give yours, gently.",
+          "If it heats up again, take another break. Some talks need three rounds."
+        ] },
+        { "tip": "Agree on a break signal ahead of time, when you're both calm. A word or a hand sign works. It is easier to use something you chose together." }
+      ],
+      "practice": "Choose one repair phrase that sounds like you. Use it the next time a talk starts to tip, even a small one.",
+      "reflect": "Think of your last argument. Did either of you try to repair? What was the attempt, and what happened to it?",
+      "sources": [
+        { "label": "Gottman Institute: R is for repair", "url": "https://www.gottman.com/blog/r-is-for-repair/" },
+        { "label": "Gottman Institute: Physiological self-soothing", "url": "https://www.gottman.com/blog/weekend-homework-assignment-physiological-self-soothing/" },
+        { "label": "Gottman Institute: The Four Horsemen: the antidotes", "url": "https://www.gottman.com/blog/the-four-horsemen-the-antidotes/" }
+      ]
+    },
+    {
+      "id": "communication-07",
+      "title": "Prepare for a hard conversation",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Some talks are too important to wing. Asking a partner for a change, telling family about your drinking, raising a problem with your boss. Ten minutes of planning can be the difference between a talk and a blow-up." },
+        { "p": "Planning doesn't mean writing a script and reciting it. It means getting clear in your own head so you can stay steady and listen once you're in it." },
+        { "h": "Seven questions to answer first" },
+        { "steps": [
+          "**Who and what?** One person, one topic. If you have five issues, pick the one that matters most.",
+          "**What is my goal?** Not \"win\" or \"make them admit it.\" Something you can both live with: to be understood, to agree on a plan, to clear the air.",
+          "**What are the facts?** What actually happened, as a camera would show it. Leave out guesses about why.",
+          "**How do I feel?** Name it, so it doesn't leak out as sarcasm or silence.",
+          "**What do I need, or want to ask for?** One specific request they could say yes to.",
+          "**How might they see it?** Make an honest guess at their side. You will probably be partly wrong, which is why you will ask them.",
+          "**When and where?** Private, unhurried, sober, and not when either of you is exhausted or hungry."
+        ] },
+        { "h": "Check your assumptions" },
+        { "p": "Before a hard talk, your mind fills in the other person's motives: \"She did it to embarrass me.\" Treat those as guesses, not facts. The NHS suggests asking yourself whether you are assuming what someone thinks, and whether you are mixing facts with opinion." },
+        { "h": "Plan your first sentence" },
+        { "p": "Write your gentle start word for word. It is the one part worth memorizing. After that, your job is mostly to listen and reflect back." },
+        { "example": "Chris wants to ask his manager to stop messaging him at night. **Goal:** agree on what counts as urgent. **Facts:** eight messages after 9 p.m. in the last two weeks. **Feeling:** worn down. **Ask:** non-urgent things wait until morning. **Her side:** she may be clearing her own list and not expect replies. **When:** their Tuesday one-on-one. **First sentence:** \"I'd like to talk about evening messages and how we can make them work for both of us.\"" },
+        { "h": "Give them a heads-up" },
+        { "p": "Nobody likes an ambush. \"Can we talk tonight about the holidays? Nothing scary. I just want us to plan it together.\" This lets them arrive ready instead of defensive." },
+        { "p": "If your hopes for the talk aren't met in one go, that is normal. Many hard conversations are really a series of shorter ones." },
+        { "p": "One exception: if you are afraid this person may threaten or hurt you, a better-planned talk is not the answer. Put your safety first and see the safety note on this path's main page." },
+        { "tip": "Have the talk in person or by phone when you can. Text strips out tone, and hard messages read harsher than you meant." }
+      ],
+      "tool": "talk-planner",
+      "practice": "Pick one conversation you have been putting off. Fill in the talk planner today, even if you are not ready to have the talk yet.",
+      "reflect": "What conversation have you been avoiding, and what are you afraid will happen if you have it?",
+      "sources": [
+        { "label": "University of Iowa HR: How to have a difficult conversation preparation guide", "url": "https://hr.uiowa.edu/sites/hr.uiowa.edu/files/2025-06/Preparing%20for%20an%20Upcoming%20Difficult%20Conversation%20%282%29.pdf" },
+        { "label": "NHS: Maintaining healthy relationships and mental wellbeing", "url": "https://www.nhs.uk/every-mind-matters/lifes-challenges/maintaining-healthy-relationships-and-mental-wellbeing/" }
+      ]
+    },
+    {
+      "id": "communication-08",
+      "title": "Giving and receiving feedback",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Feedback is information about how something you did landed. Giving it well is a kindness. Taking it well is one of the fastest ways to grow, and one of the hardest things to do when you are working on your temper." },
+        { "h": "Giving it: situation, behavior, impact" },
+        { "p": "The Center for Creative Leadership teaches a simple model. It keeps feedback about actions, not character." },
+        { "steps": [
+          "**Situation.** When and where. \"In this morning's meeting...\"",
+          "**Behavior.** What they did, as a camera would show it. \"...you talked over Priya twice.\"",
+          "**Impact.** What it led to, for you or others. \"She stopped sharing, and we lost her input.\"",
+          "**Ask.** You can't see what they intended, so ask. \"What was going on for you?\""
+        ] },
+        { "p": "Give it soon, in private, and one thing at a time. Use it for good news too. \"When you covered my shift Friday, I made it to my kid's game. Thank you\" teaches more than \"good job.\"" },
+        { "example": "**Before:** \"You're careless.\" **After:** \"On yesterday's order, the address was missing a unit number and the package came back. Can you double-check addresses before they go out? Is anything making that step hard?\"" },
+        { "h": "Receiving it: slow everything down" },
+        { "p": "Criticism can feel like a threat, even when it is fair. You may notice your anger warning signs. That is your cue to slow down, not to hit back." },
+        { "steps": [
+          "**Breathe and listen.** Let them finish. Don't explain yet.",
+          "**Reflect it back.** \"So the issue is that I've been late to three handoffs. Is that right?\"",
+          "**Ask for specifics.** If it's vague, like \"bad attitude,\" ask: \"Can you give me an example?\"",
+          "**Find the true part.** Even clumsy feedback usually has something useful in it. Own that part.",
+          "**Say thanks, and take time if you need it.** \"Thanks for telling me. Let me think about it and come back to you tomorrow.\""
+        ] },
+        { "p": "Feedback is about something you did. It is not a verdict on who you are. You can hear \"that report had errors\" without hearing \"you are a failure.\"" },
+        { "example": "Tasha's brother says, \"You've been really short with Mom lately.\" **Before:** \"Oh, and you're the perfect son?\" **After:** a breath, then, \"Short how? What did you see?\" He gives an example. \"Okay. I didn't notice. I've been stressed since I cut back on vaping, but that's not her fault. I'll call her.\"" },
+        { "h": "You don't have to agree with all of it" },
+        { "p": "Listening is not the same as accepting. Once you understand it, you can decide what to take on. If the feedback is cruel or comes with insults, you can end the talk: \"I'm open to hearing this, but not like this.\"" },
+        { "tip": "Ask for feedback before it builds up: \"What's one thing I could do better?\" It is easier to hear when you asked for it." }
+      ],
+      "practice": "Give one piece of positive feedback today using situation, behavior and impact.",
+      "reflect": "Think of feedback you once brushed off or fought. Looking back, what part of it was true?",
+      "sources": [
+        { "label": "Center for Creative Leadership: Use Situation-Behavior-Impact to understand intent", "url": "https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/" },
+        { "label": "Cornell University FSAP: How to receive critical feedback", "url": "https://fsap.cornell.edu/sites/fsap/files/pdfs/How-to-Receive-Critical-Feedback.pdf" }
+      ]
+    },
+    {
+      "id": "communication-09",
+      "title": "Communication at work",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Work talk has its own traps. Vague requests, messages at all hours, and a yes you didn't mean. A lot of overwork comes down to things that were never said clearly." },
+        { "h": "Make clear asks" },
+        { "p": "A clear ask answers three questions: what exactly, by when, and why it matters. If any of them is missing, people guess, and they often guess wrong." },
+        { "list": [
+          "Vague: \"Can you look at the deck sometime?\"",
+          "Clear: \"Can you check slides 4 to 9 for wrong numbers by 3 p.m. tomorrow? It goes to the client Thursday.\""
+        ] },
+        { "p": "When you are on the receiving end, reflect it back before you start: \"So you need numbers checked, not a rewrite, by 3 tomorrow?\"" },
+        { "h": "Say no without a fight" },
+        { "p": "If you say yes to everything, you end up doing none of it well. You can decline, or trade, without being difficult. University counseling centers teach this as assertiveness: standing up for yourself while respecting the other person." },
+        { "list": [
+          "**Trade:** \"I can do that. It means the audit slips to Monday. Which matters more?\"",
+          "**Offer less:** \"I can't take the whole thing. I can review it once it's drafted.\"",
+          "**Buy time:** \"Let me check my week and tell you by noon.\"",
+          "**Plain no:** \"I can't take that on this week.\""
+        ] },
+        { "h": "Set after-hours boundaries" },
+        { "p": "If you are cutting back on overwork, people need to know your new limits. The Mental Health Foundation advises telling your manager when demands are too high, because they can't fix pressure they don't know about." },
+        { "steps": [
+          "Decide your limit. For example: no email after 7 p.m. or on Sundays.",
+          "Say it once, calmly, with a plan for real emergencies: \"I'm offline after 7. If it's urgent, call me.\"",
+          "Agree on what urgent means.",
+          "Then keep it. If you answer at 10 p.m., people learn that the limit isn't real."
+        ] },
+        { "example": "**Before:** Ben answers every late message, fumes about it, and snaps at his team on Friday. **After:** \"I've noticed I'm answering messages most nights and it's wearing me down. I'd like to treat anything after 6:30 as next-morning work unless you call. Does that work for you?\" His manager says, \"Sure. I never expected a reply until morning.\"" },
+        { "h": "A few habits that prevent trouble" },
+        { "list": [
+          "If an email makes you angry, don't reply for an hour. Hot emails last forever.",
+          "After two rounds of confused messages, pick up the phone.",
+          "Raise problems with the person, not about them to others.",
+          "Praise in public. Give hard feedback in private."
+        ] },
+        { "tip": "Some jobs can't offer the limits you need, and not every boss will agree. You can still ask clearly. What you learn from the answer is useful too." }
+      ],
+      "practice": "Turn one vague request you send today into a clear ask: what exactly, by when, and why.",
+      "reflect": "Where at work do you say yes when you mean no? What would you say if you were being honest and respectful?",
+      "sources": [
+        { "label": "Mental Health Foundation: Work-life balance", "url": "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/work-life-balance" },
+        { "label": "UT Dallas Student Counseling Center: Assertiveness", "url": "https://counseling.utdallas.edu/resources/assertiveness" }
+      ]
+    },
+    {
+      "id": "communication-10",
+      "title": "Apologizing and forgiving",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Getting your life back on track usually means facing some damage. Broken promises, missed events, harsh words, nights you were not really there. A good apology is how repair starts." },
+        { "h": "A real apology has three parts" },
+        { "p": "Christine Carter of the Greater Good Science Center, drawing on the work of psychiatrist Aaron Lazare, describes three steps. In short:" },
+        { "steps": [
+          "**Say you're sorry, and for what.** Be specific. \"I'm sorry I missed your recital\" beats \"sorry about everything.\"",
+          "**Own the impact.** Show you understand how it landed for them. Impact matters more than what you meant.",
+          "**Make it right.** Say what you will do differently, ask what would help, and then keep that promise."
+        ] },
+        { "p": "Leave out the explanation unless they ask. \"I was stressed\" may be true, but it sounds like an excuse. And never add \"but.\"" },
+        { "example": "**Before:** \"I'm sorry if you felt let down, but work was crazy.\" **After:** \"I'm sorry I missed your birthday dinner. You'd planned it for weeks and I left you sitting there explaining where I was. That must have been embarrassing and lonely. I've blocked Friday evenings on my calendar. Can I take you out this weekend?\"" },
+        { "h": "After a long pattern, words are the small part" },
+        { "p": "If you have said sorry many times before, the people close to you may not trust it yet. That is fair. Keep the apology short and let your changed behavior do most of the talking." },
+        { "p": "They don't owe you forgiveness on your schedule. Pushing for it turns your apology into a demand." },
+        { "h": "Receiving an apology" },
+        { "p": "When someone apologizes to you, try not to brush it off or reopen the fight. \"Thank you. I needed to hear that\" is enough. You can still be hurt and still accept it." },
+        { "h": "Forgiving" },
+        { "p": "The Greater Good Science Center describes forgiveness as a choice to let go of resentment and the wish for payback, whether or not the person deserves it. It is something you do mainly for yourself. Research it summarizes links forgiving to less stress and better mental health." },
+        { "list": [
+          "It does **not** mean forgetting.",
+          "It does **not** mean what they did was okay.",
+          "It does **not** mean you have to trust them again or keep them in your life."
+        ] },
+        { "p": "Forgiveness is usually slow, and you don't have to force it. It applies to you too: you can take full responsibility for what you did and still stop punishing yourself for it." },
+        { "quote": "Every thing has two handles, the one by which it may be borne, the other by which it may not. If your brother acts unjustly, do not lay hold of the act by that handle wherein he acts unjustly, for this is the handle which cannot be borne: but lay hold of the other, that he is your brother, that he was nurtured with you, and you will lay hold of the thing by that handle by which it can be borne.", "by": "Epictetus", "work": "Encheiridion, XLIII", "translator": "George Long" },
+        { "tip": "If someone has abused you or you are afraid of them, you don't owe them forgiveness or contact. Your safety comes first. See the safety note on this path's main page." }
+      ],
+      "practice": "Write one apology you owe using the three parts. Decide when you will say it, or whether a letter is better.",
+      "reflect": "Is there a grudge you are carrying, against someone else or against yourself? What is it costing you to keep holding it?",
+      "sources": [
+        { "label": "Greater Good: The three parts of an effective apology", "url": "https://greatergood.berkeley.edu/article/item/the_three_parts_of_an_effective_apology" },
+        { "label": "Greater Good: What is forgiveness?", "url": "https://greatergood.berkeley.edu/topic/forgiveness/definition" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "talk-planner",
+      "title": "Talk planner",
+      "icon": "🗺️",
+      "summary": "Get clear on a hard conversation before you have it",
+      "minutes": 10,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "Plan it, don't script it", "text": "You are getting clear in your own head so you can stay steady and listen. Short answers are fine. If you are above a 4 on your anger meter, cool down first and come back. If you are afraid this person may threaten or hurt you, don't use this plan. See the safety note on the Communication page." },
+        { "type": "text", "key": "who_what", "title": "Who is it with, and what is it about?", "help": "One person, one topic. If there are several issues, pick the one that matters most.", "placeholder": "For example: my brother, about the money he borrowed" },
+        { "type": "text", "key": "goal", "title": "What is my goal for this talk?", "help": "Something you can both live with. Not winning, and not making them admit they were wrong.", "placeholder": "For example: agree on a plan we both think is fair", "long": true },
+        { "type": "text", "key": "facts", "title": "What are the facts?", "help": "What would a camera have recorded? Leave out guesses about why they did it.", "placeholder": "For example: he borrowed $600 in March and has paid back $100", "long": true },
+        { "type": "text", "key": "feelings", "title": "How do I feel about it?", "help": "Name the feelings under the anger too: hurt, worried, embarrassed, let down.", "long": true },
+        { "type": "text", "key": "request", "title": "What do I need, or want to ask for?", "help": "One specific thing they could say yes to.", "placeholder": "For example: would you be willing to pay $50 a month?", "long": true },
+        { "type": "text", "key": "their_view", "title": "How might they see it?", "help": "Make an honest guess at their side. You will check it by asking them.", "long": true },
+        { "type": "text", "key": "when_where", "title": "When and where?", "help": "Private, unhurried and sober. Not when either of you is tired, hungry or rushing.", "placeholder": "For example: Saturday morning, on a walk" },
+        { "type": "text", "key": "opener", "title": "My first sentence", "help": "Write a gentle start, word for word. No \"you always\" or \"you never.\"", "placeholder": "For example: I'd like to talk about the loan and find a plan that works for both of us.", "long": true },
+        { "type": "info", "title": "You're ready", "text": "Give them a heads-up that you'd like to talk. In the conversation, say your first sentence, then listen and reflect back before you make your case. If it heats up, take a break and come back." }
+      ]
+    },
+    {
+      "id": "i-statement",
+      "title": "I statement builder",
+      "icon": "🗣️",
+      "summary": "Turn a complaint into a clear, kind request",
+      "minutes": 5,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "Four parts", "text": "You will build this sentence one part at a time: I feel ___ when ___ because ___. Would you be willing to ___?" },
+        { "type": "choice", "key": "feeling", "title": "I feel...", "options": [
+          "Hurt", "Sad", "Lonely", "Left out", "Disappointed", "Let down",
+          "Worried", "Anxious", "Scared", "Overwhelmed", "Stressed", "Tired",
+          "Frustrated", "Annoyed", "Angry", "Resentful",
+          "Embarrassed", "Ashamed", "Guilty", "Confused", "Unsure", "Uneasy"
+        ], "multi": true, "other": true },
+        { "type": "text", "key": "when", "title": "when...", "help": "What happened, as a camera would have recorded it. One event. No \"always,\" \"never\" or labels.", "placeholder": "For example: the plans changed and I found out from someone else", "long": true },
+        { "type": "text", "key": "because", "title": "because...", "help": "Why it matters to you. What do you need or care about here?", "placeholder": "For example: I want to feel like we decide things together", "long": true },
+        { "type": "text", "key": "request", "title": "Would you be willing to...", "help": "One specific, doable thing. They should be able to picture it, and they are allowed to say no.", "placeholder": "For example: tell me first when plans change", "long": true },
+        { "type": "text", "key": "sentence", "title": "Put it together", "help": "Write the whole thing the way you would really say it. Your own words are better than perfect ones.", "placeholder": "I feel ... when ... because ... Would you be willing to ...?", "long": true },
+        { "type": "info", "title": "Before you say it", "text": "Pick a calm moment and ask if now is a good time. After you say it, stop and listen. Reflect back what they say before you answer." }
+      ]
+    },
+    {
+      "id": "reflect-practice",
+      "title": "Reflect practice",
+      "icon": "👂",
+      "summary": "Log a time you reflected back what someone said",
+      "minutes": 3,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "Say it back, then check", "text": "Think of a conversation from today where you reflected back what someone said, or a moment when you wish you had. You can also use it to plan a reflection before a talk." },
+        { "type": "text", "key": "said", "title": "What did they say?", "help": "As close to their words as you can remember.", "long": true },
+        { "type": "text", "key": "reflection", "title": "My reflection", "help": "Sum it up in your own words. Include the feeling if you heard one. No \"but.\"", "placeholder": "It sounds like...", "long": true },
+        { "type": "choice", "key": "right", "title": "Did I get it right?", "options": [
+          "Yes, they said that's it",
+          "Partly, and they added something",
+          "No, they corrected me",
+          "I didn't check",
+          "I haven't said it yet"
+        ], "multi": false, "other": false },
+        { "type": "text", "key": "learned", "title": "What did I learn?", "help": "About them, about the issue, or about how you listen.", "long": true }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "communication-p01", "text": "Who did you really listen to today? What did you learn that you would have missed otherwise?", "when": "evening", "tags": ["communication", "relationships", "listening"] },
+    { "id": "communication-p02", "text": "Was there a moment today when you were building your reply instead of listening? What were they trying to tell you?", "when": "evening", "tags": ["communication", "relationships", "listening"] },
+    { "id": "communication-p03", "text": "Who in your life most needs to feel heard by you right now? What could you ask them?", "when": "any", "tags": ["communication", "relationships", "listening"] },
+    { "id": "communication-p04", "text": "What is something you have been wanting to say to someone? Write it as an \"I\" statement.", "when": "any", "tags": ["communication", "relationships", "i-statements"] },
+    { "id": "communication-p05", "text": "Think of a complaint you have. What is the one specific event, and what is the one thing you would ask for?", "when": "any", "tags": ["communication", "relationships", "gentle-start"] },
+    { "id": "communication-p06", "text": "Did you start a conversation harshly today? Rewrite your first sentence the way you wish you had said it.", "when": "evening", "tags": ["communication", "relationships", "gentle-start"] },
+    { "id": "communication-p07", "text": "Which showed up today: criticism, contempt, defensiveness or shutting down? What set it off?", "when": "evening", "tags": ["communication", "relationships", "conflict"] },
+    { "id": "communication-p08", "text": "Name three things you appreciate about someone you have been clashing with. Which one could you tell them?", "when": "any", "tags": ["communication", "relationships", "appreciation"] },
+    { "id": "communication-p09", "text": "When did you get defensive lately? What small part of the other person's complaint was fair?", "when": "any", "tags": ["communication", "relationships", "conflict"] },
+    { "id": "communication-p10", "text": "Did anyone try to smooth things over with you today? Did you take it or let it pass?", "when": "evening", "tags": ["communication", "relationships", "repair"] },
+    { "id": "communication-p11", "text": "What conversation are you avoiding? What is the worst that could happen, and what is the most likely?", "when": "any", "tags": ["communication", "relationships", "hard-conversations"] },
+    { "id": "communication-p12", "text": "Think of someone you disagree with. Describe the issue from their side as fairly as you can.", "when": "any", "tags": ["communication", "relationships", "perspective"] },
+    { "id": "communication-p13", "text": "What feedback have you had recently that stung? What part of it could help you?", "when": "any", "tags": ["communication", "relationships", "feedback", "work"] },
+    { "id": "communication-p14", "text": "Where did you say yes today when you meant no? What would an honest, respectful answer have sounded like?", "when": "evening", "tags": ["communication", "relationships", "boundaries", "work"] },
+    { "id": "communication-p15", "text": "What is one limit around work time that you want to set? Who needs to hear it, and how will you say it?", "when": "any", "tags": ["communication", "boundaries", "work", "overwork"] },
+    { "id": "communication-p16", "text": "Is there an apology you owe? Write what you did, how it affected them, and what you will do differently.", "when": "any", "tags": ["communication", "relationships", "apology"] },
+    { "id": "communication-p17", "text": "What grudge are you carrying? What does holding on to it cost you day to day?", "when": "any", "tags": ["communication", "relationships", "forgiveness"] },
+    { "id": "communication-p18", "text": "What went well in a conversation today? What did you do that helped?", "when": "evening", "tags": ["communication", "relationships", "progress"] },
+    { "id": "communication-p19", "text": "Which relationship do you most want to be better a year from now? What is one small thing you can do for it this week?", "when": "any", "tags": ["communication", "relationships", "progress"] }
+  ],
+  "quotes": [
+    {
+      "id": "q-marcus-listen-01",
+      "text": "Accustom thyself to attend carefully to what is said by another, and as much as it is possible, be in the speaker's mind.",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book VI",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VI"
+    },
+    {
+      "id": "q-epictetus-handles-01",
+      "text": "Every thing has two handles, the one by which it may be borne, the other by which it may not. If your brother acts unjustly, do not lay hold of the act by that handle wherein he acts unjustly, for this is the handle which cannot be borne: but lay hold of the other, that he is your brother, that he was nurtured with you, and you will lay hold of the thing by that handle by which it can be borne.",
+      "by": "Epictetus",
+      "work": "Encheiridion, XLIII",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    }
+  ]
+}

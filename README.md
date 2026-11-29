@@ -21,8 +21,8 @@ It runs fully in the browser and works offline once installed. All data stays in
 - **Grow plans for good habits.** Start small, for example 3 servings of fruits and veggies, then add one every two weeks.
 - **Work clock-out.** Set a stop time on your work days, optionally moving it earlier over time. Clocking out can start your Me time timer.
 - **Streaks that forgive.** Daily habits survive one missed day but not two in a row. Weekly habits count weeks on target.
-- **SOS.** Pick what's going on: an urge (vape, drinks, caffeine, junk food, spending), working late, or anger. Use a breathing timer, healthy swaps that count toward good habits, and for anger your own cool-down plan and a time-out timer.
-- **Grow.** Paths of short daily lessons with exercises that save to your journal. Ready now: Anger toolkit (12 lessons) and Journaling (6 lessons). Coming: mental health, eating well, money, communication, assertiveness, philosophy and ethics.
+- **SOS.** Pick what's going on: an urge (vape, drinks, caffeine, junk food, spending), working late, anger, anxiety or a low mood. Use a breathing timer, healthy swaps that count toward good habits, for anger your own cool-down plan and a time-out timer, and for anxiety or low mood grounding, muscle relaxation, a thought record, one small step or self-compassion.
+- **Grow.** Eight paths of short daily lessons with exercises that save to your journal: Anger toolkit, Journaling, Mental health, Eating well, Money, Communication, Assertiveness, and Philosophy and ethics. Matching habits link to their path.
 - **Journal.** Daily prompts for morning and evening, guided exercises, moods, search, and an optional passcode that encrypts entries on the phone (AES-GCM).
 - **Accountability.** Text a daily report covering every habit to a partner in one tap, plus a reward you save toward.
 - **Backup and restore.** Saves everything, including the journal (still encrypted if it has a passcode), as a JSON file.

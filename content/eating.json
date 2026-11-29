@@ -1,0 +1,541 @@
+{
+  "id": "eating",
+  "title": "Eating well",
+  "icon": "🥗",
+  "summary": "Small, doable changes to food and drinks for steadier energy, sleep and spending",
+  "intro": "Eating well doesn't take a diet, a rulebook or a perfect week. These 8 short lessons cover small changes that add up: more fruits and veggies, handling cravings, caffeine, water, a kitchen that works for you, eating out, and a few easy go-to meals. Read about one a day and try the tools as you go.",
+  "safety": "This is general self-help, not medical or nutrition advice. If you have diabetes, a heart or kidney condition, a history of an eating disorder, are pregnant, or take medication, check changes with a doctor or registered dietitian first. If eating, food or weight feels out of control or causes you distress, please talk to a doctor.",
+  "lessons": [
+    {
+      "id": "eating-01",
+      "title": "Small changes beat diets",
+      "minutes": 3,
+      "blocks": [
+        { "p": "You don't need a diet. You don't need to give up everything you like, and you don't need to start on Monday. What tends to last is smaller and less dramatic: one or two changes you can keep doing." },
+        { "p": "This path is about how you feel and how your days go. Steadier energy. Better sleep. A better mood. A little more money left at the end of the week." },
+        { "h": "Add before you subtract" },
+        { "p": "Most eating plans start with a list of things to cut out. Try it the other way around. Add something first: a piece of fruit with breakfast, a glass of water with lunch, a vegetable with dinner." },
+        { "p": "Adding often feels easier than taking away, and it doesn't leave you feeling deprived. Over time the things you add may crowd out some of the rest without a fight." },
+        { "h": "No good foods, no bad foods" },
+        { "p": "Food is not a moral test. You are not \"good\" for eating a salad or \"bad\" for eating fries. Some foods give you more of what your body needs, so it helps to eat them more often. That's all." },
+        { "p": "Labeling food as bad can backfire. It can turn one cookie into a failure, and a failure into \"I've blown it, so I might as well keep going.\" Dropping the labels takes that trap away." },
+        { "h": "Consistency over perfection" },
+        { "p": "What you do most days matters far more than what you do on any one day. A small change you repeat is worth more than a big change you drop in a week." },
+        { "p": "Slips are a normal part of changing a habit. They don't mean you failed. The skill is getting back to your plan at the next meal, not next month." },
+        { "example": "Priya used to start a strict plan every January and quit by February. This time she picked one thing: fruit with breakfast on workdays. Some days she forgot. After a month it was automatic, so she added a second thing, a glass of water with lunch. Nothing dramatic happened, and that's why it stuck." },
+        { "h": "Pick one first step" },
+        { "p": "Make it small and specific. \"Eat better\" is a wish. \"Add a vegetable to dinner on weeknights\" is a step you can take and check off." },
+        { "list": [
+          "Choose something you could do even on a rough day.",
+          "Tie it to something you already do, like breakfast or your lunch break.",
+          "Track it for a week or two before adding anything else."
+        ] },
+        { "tip": "If a step feels too hard, it's too big. Cut it in half and start there." }
+      ],
+      "practice": "Pick one thing to add this week, such as a piece of fruit with breakfast, and do it today.",
+      "reflect": "What is one small thing you could add to your eating this week that you would still be doing a month from now?",
+      "sources": [
+        { "label": "NIDDK: Changing your habits for better health", "url": "https://www.niddk.nih.gov/health-information/diet-nutrition/changing-habits-better-health" },
+        { "label": "Harvard Nutrition Source: Healthy eating plate", "url": "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/" }
+      ]
+    },
+    {
+      "id": "eating-02",
+      "title": "More fruits and veggies, the easy way",
+      "minutes": 4,
+      "blocks": [
+        { "p": "If you make only one change to how you eat, this is a good one. Eating plenty of fruits and vegetables is linked with lower blood pressure and a lower risk of heart disease and stroke." },
+        { "p": "A common goal is at least five servings a day, from a mix of fruits and veggies. If you're at one or two now, don't jump to five. Add one and get used to it." },
+        { "h": "What counts as a serving" },
+        { "p": "You don't need a scale. A serving is roughly a handful. For example:" },
+        { "list": [
+          "One medium fruit, like an apple, banana, pear or orange",
+          "Two small fruits, like plums, kiwis or clementines",
+          "About half a cup of cooked vegetables, like carrots, peas or corn (roughly three heaping tablespoons)",
+          "A medium tomato, or three sticks of celery",
+          "About half a cup of beans or chickpeas. Beans count as one serving a day, however much you eat"
+        ] },
+        { "h": "Frozen and canned count" },
+        { "p": "Fresh is not the only option. Frozen and canned fruits and vegetables count too. They can cost less, they keep for a long time, and you use only what you need." },
+        { "p": "For canned, look for fruit packed in juice or water, and vegetables with no added salt or sugar. A small glass of 100% juice, about 5 ounces, can count as one serving, but only once a day." },
+        { "h": "Easy additions" },
+        { "p": "The trick is to add produce to food you already eat, not to invent new meals." },
+        { "list": [
+          "Slice a banana or toss frozen berries onto cereal, oatmeal or yogurt.",
+          "Stir frozen peas, spinach or mixed veggies into pasta, rice, soup or eggs.",
+          "Add a can of beans to chili, tacos or salad.",
+          "Keep washed fruit where you can see it, like a bowl on the counter.",
+          "Pack one fruit or cut veggies for work.",
+          "Have fruit after dinner."
+        ] },
+        { "example": "Andre eats boxed mac and cheese a couple of nights a week. He doesn't give it up. He stirs in a cup of frozen broccoli for the last few minutes of cooking. It takes the same pot and the same ten minutes, and he gets a serving of veggies in a meal he already likes." },
+        { "h": "Aim for variety over time" },
+        { "p": "Different colors bring different nutrients, so mixing it up helps. But eating the same few fruits and veggies is still far better than eating none. Start with the ones you like." },
+        { "p": "The swap list tool lets you write your own small trades, like fruit instead of a second pastry, so you have them ready when you need them." },
+        { "tip": "Count your servings in Stepwise for a week before you try to raise the number. Knowing where you start makes the next step obvious." }
+      ],
+      "tool": "swap-list",
+      "practice": "Add one serving of fruit or veggies to a meal you were already going to eat today.",
+      "reflect": "Which meal of your day would be the easiest place to add a fruit or a vegetable, and what would you add?",
+      "sources": [
+        { "label": "NHS: 5 A Day, what counts?", "url": "https://www.nhs.uk/live-well/eat-well/5-a-day/5-a-day-what-counts/" },
+        { "label": "NHS: 5 A Day portion sizes", "url": "https://www.nhs.uk/live-well/eat-well/5-a-day/portion-sizes/" },
+        { "label": "Harvard Nutrition Source: Vegetables and fruits", "url": "https://nutritionsource.hsph.harvard.edu/what-should-you-eat/vegetables-and-fruits/" }
+      ]
+    },
+    {
+      "id": "eating-03",
+      "title": "Junk food cravings",
+      "minutes": 4,
+      "blocks": [
+        { "p": "A craving is a strong urge for one specific food, usually something sweet, salty or rich. Everyone gets them. Having cravings doesn't mean you lack willpower." },
+        { "p": "Foods like chips, candy and fast food are easy to eat and very rewarding to your brain. That reward is what makes you want them again. It is how the food works, not a flaw in you." },
+        { "h": "Hunger or craving?" },
+        { "p": "They feel alike, but they are different. Hunger usually builds over a few hours, and many foods would fix it. A craving can show up suddenly, even right after a meal, and only one food will do." },
+        { "p": "A quick test: would a regular meal or a piece of fruit sound good right now? If yes, you're probably hungry, so eat. If only the chips will do, it's more likely a craving." },
+        { "h": "What sets cravings off" },
+        { "list": [
+          "**Getting too hungry.** Skipping meals makes cravings stronger. Eating a meal or snack every 3 to 4 hours helps.",
+          "**Stress.** Ongoing stress is linked with wanting rich, heavy foods.",
+          "**Being tired.** Short sleep is linked with changes in the hormones that control hunger, which can make cravings stronger.",
+          "**Boredom and habit.** The same couch, the same show, the same snack.",
+          "**Seeing it.** Ads, food videos and the candy bowl at work all prompt cravings."
+        ] },
+        { "h": "Set up your space" },
+        { "p": "It's much easier to change what's around you than to fight an urge at 9 p.m. Keep the foods you want to eat more of easy to see and grab. Keep the ones you're cutting down out of sight, or buy them one serving at a time instead of in bulk." },
+        { "h": "What to do in the moment" },
+        { "steps": [
+          "Pause and name it: \"This is a craving.\"",
+          "Check in. Are you hungry, tired, stressed or bored?",
+          "If you're hungry, eat something filling, with some protein or fiber.",
+          "If you're not, do something else for a few minutes: a short walk, slow breathing, music, a call to a friend. If you can wait five minutes or so, the craving may ease.",
+          "If you still want it, have some. Put a portion on a plate, sit down, and enjoy it without guilt."
+        ] },
+        { "example": "Most nights around 9, Sam ends up at the pantry with a bag of chips. Tonight he stops and checks in. He ate dinner two hours ago, so it isn't hunger. He's worn out and a little stressed about tomorrow. He makes tea and takes a hot shower. Twenty minutes later the urge is gone. On Friday he has a bowl of chips with a movie and enjoys them." },
+        { "p": "The goal is not to never eat junk food again. It's to choose when you have it, instead of eating it on autopilot." },
+        { "tip": "If cravings or eating often feel out of your control, or leave you very upset, talk to a doctor. That is a health matter, not a willpower problem." }
+      ],
+      "tool": "craving-check",
+      "practice": "Next time a craving hits, run the craving check before you decide what to do.",
+      "reflect": "When and where do your strongest cravings usually show up, and what is usually going on for you at that moment?",
+      "sources": [
+        { "label": "Harvard Nutrition Source: Cravings", "url": "https://nutritionsource.hsph.harvard.edu/cravings/" },
+        { "label": "Harvard Nutrition Source: Mindful eating", "url": "https://nutritionsource.hsph.harvard.edu/mindful-eating/" }
+      ]
+    },
+    {
+      "id": "eating-04",
+      "title": "Caffeine: how much and when",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Caffeine isn't bad. For most healthy adults, a moderate amount is fine. Trouble starts when the amount creeps up, or when it's late enough in the day to hurt your sleep." },
+        { "h": "How much is too much?" },
+        { "p": "The FDA points to **400 milligrams a day** as an amount not generally linked with negative effects for most healthy adults. That is about two to three 12-ounce cups of coffee." },
+        { "p": "It's a general guide, not a personal target. People differ a lot in how sensitive they are and how fast their bodies clear caffeine. If you're pregnant, trying to get pregnant or breastfeeding, or you have a health condition or take medication, ask your doctor what's right for you. Your limit may be lower." },
+        { "h": "What's in your cup" },
+        { "p": "Rough amounts in a 12-ounce drink, from the FDA:" },
+        { "list": [
+          "Brewed coffee: 113 to 247 mg",
+          "Black tea: about 71 mg",
+          "Green tea: about 37 mg",
+          "Caffeinated soda: 23 to 83 mg",
+          "Energy drink: 41 to 246 mg"
+        ] },
+        { "p": "Sizes matter. A large coffee shop cup can be 16 or 20 ounces, and many energy drinks come in 16-ounce cans. Decaf still has a little: about 2 to 15 mg in an 8-ounce cup." },
+        { "h": "Signs you've had too much" },
+        { "p": "Jitters, a racing heart, anxiety, an upset stomach, headache and trouble sleeping are all common signs. If you get these, your number is too high for you, whatever the guideline says." },
+        { "h": "Caffeine and sleep" },
+        { "p": "Caffeine blocks a chemical in your brain that helps you sleep deeply. It can stay in your blood for anywhere from about an hour and a half to nine and a half hours. So an afternoon coffee can still be working at bedtime." },
+        { "p": "Poor sleep makes you tired, which makes you reach for more caffeine. Setting a cutoff time, such as early afternoon, is a simple way to break that loop." },
+        { "h": "Cut back slowly" },
+        { "p": "Stopping all at once can bring headaches, tiredness, irritability and low mood. Withdrawal isn't dangerous, but it's unpleasant. It's usually worst in the first few days and fades after about a week. Cutting down gradually helps you avoid it." },
+        { "steps": [
+          "Count what you have now for a few days, including soda, tea and energy drinks.",
+          "Drop one drink, or switch one to half-caff, decaf or a smaller size.",
+          "Hold there for several days until it feels normal.",
+          "Repeat until you reach the amount you want."
+        ] },
+        { "example": "Tasha drinks four large coffees a day and sleeps badly. She doesn't quit. In week one she swaps her 4 p.m. coffee for decaf. In week two she makes her last regular coffee a 1 p.m. one. She gets no headaches, and within two weeks she is falling asleep faster." },
+        { "tip": "Start with your latest drink of the day. It's the one most likely to cost you sleep." }
+      ],
+      "practice": "Today, write down every caffeinated drink you have and the time you have it. Just count. Don't change anything yet.",
+      "reflect": "How does caffeine help you, and where does it cost you: sleep, nerves, money or something else?",
+      "sources": [
+        { "label": "FDA: Spilling the beans: how much caffeine is too much?", "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" },
+        { "label": "Harvard Nutrition Source: Caffeine", "url": "https://nutritionsource.hsph.harvard.edu/caffeine/" }
+      ]
+    },
+    {
+      "id": "eating-05",
+      "title": "Water first, and sugary drinks",
+      "minutes": 3,
+      "blocks": [
+        { "p": "What you drink is one of the easiest things to change, because it doesn't involve cooking, planning or giving up a meal you love." },
+        { "h": "Why water helps" },
+        { "p": "Your body uses water to control its temperature, cushion your joints and get rid of waste. When you run low, it can affect your thinking and your mood." },
+        { "p": "There's no magic number. A common guide is 6 to 8 glasses of fluid a day, and you need more when it's hot or when you're active." },
+        { "h": "Make water the easy choice" },
+        { "list": [
+          "Start the day with a glass, before coffee.",
+          "Carry a refillable bottle and keep it where you can see it.",
+          "Have water with every meal, including when you eat out.",
+          "Keep a jug of cold water in the fridge.",
+          "If plain water bores you, add lemon, lime, cucumber or berries, or try plain sparkling water."
+        ] },
+        { "h": "About sugary drinks" },
+        { "p": "In the US, more added sugar comes from sugary drinks than from any other source. That includes regular soda, fruit drinks, sports drinks, energy drinks, and sweetened coffee and tea. A 12-ounce can of regular soda has more than 10 teaspoons of sugar." },
+        { "p": "Drinking them often is linked with a higher risk of type 2 diabetes, heart disease and cavities. They also cost money every day." },
+        { "p": "You don't have to quit them. Start by noticing how many you have, then trade one." },
+        { "h": "Easy trades" },
+        { "list": [
+          "Sparkling water with a splash of 100% juice instead of soda",
+          "Unsweetened iced tea or coffee instead of the sweetened kind",
+          "One less pump of syrup in your coffee order, then one less again",
+          "A smaller size of the drink you love",
+          "Water and a piece of fruit instead of an energy drink for an afternoon lift"
+        ] },
+        { "example": "Marco drinks three sodas a day at work, mostly because the vending machine is next to his desk. He brings a big bottle of water and a few cans of plain sparkling water. He keeps one soda, with lunch, because he enjoys it. In a normal week that's about ten fewer sodas, and ten fewer trips to the machine with his wallet." },
+        { "tip": "Don't keep sugary drinks stocked at home. If having one means going out to get it, you'll have fewer without trying." }
+      ],
+      "practice": "Drink a glass of water with each meal today, and log your water in Stepwise.",
+      "reflect": "Which sugary drink would be easiest for you to trade for water or something unsweetened, and when in your day does it happen?",
+      "sources": [
+        { "label": "CDC: About water and healthier drinks", "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html" },
+        { "label": "CDC: Rethink your drink", "url": "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html" },
+        { "label": "NHS: 8 tips for healthy eating", "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eight-tips-for-healthy-eating/" }
+      ]
+    },
+    {
+      "id": "eating-06",
+      "title": "Shop and stock your kitchen",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Most food choices get made twice: once at the store, and again at home when you're tired and hungry. The second choice is hard. The first is much easier, because you make it once and it covers the whole week." },
+        { "p": "So the goal is simple. Make the easy choice the one you'd want to make anyway." },
+        { "h": "Before you shop" },
+        { "steps": [
+          "Look at what you already have in the fridge, freezer and cupboards.",
+          "Plan a few meals for the week. Three or four is plenty.",
+          "Write a list from those meals, plus your usual breakfasts, lunches and snacks.",
+          "Eat something before you go. Shopping on an empty stomach makes everything look good."
+        ] },
+        { "p": "A list saves money as well as effort. You buy what you'll use, and you walk past most of the impulse buys." },
+        { "h": "Things worth keeping around" },
+        { "list": [
+          "**Freezer:** frozen vegetables, frozen fruit, bread, a few portions of cooked meals",
+          "**Cupboard:** canned beans, canned tomatoes, canned fish, oats, rice, pasta, lentils, nuts",
+          "**Fridge:** eggs, plain yogurt, a couple of vegetables that keep well, like carrots and cabbage",
+          "**Counter:** a bowl of fruit you actually like"
+        ] },
+        { "p": "With these on hand, you can make something in about fifteen minutes. That is your backup for the nights when takeout is calling." },
+        { "h": "Save money while you're at it" },
+        { "list": [
+          "Store brands are often very similar to name brands and usually cost less.",
+          "Beans, lentils and eggs are low-cost proteins.",
+          "Buy staples like rice and oats in bigger bags if the price per unit is lower.",
+          "Don't overbuy fresh food you can't use in a week, unless you'll freeze it."
+        ] },
+        { "h": "Set up your space" },
+        { "p": "What you see first is often what you eat first. Put fruit on the counter and cut veggies at eye level in the fridge. Put the snacks you're cutting down on a high shelf, in a closed container, or leave them at the store." },
+        { "p": "This isn't about banning anything. It just means a snack takes a small decision instead of happening on autopilot." },
+        { "example": "Keisha used to shop after work, hungry, with no list. She'd spend a lot and still have \"nothing to eat\" by Wednesday. Now she keeps a note on her phone with the same fifteen or so items and adds to it during the week. She shops Saturday after breakfast. Her bill is lower, and Wednesday dinner is already in the freezer." },
+        { "tip": "Keep one standing shopping list and reuse it every week. You'll build one in the meal plan tool in lesson 8." }
+      ],
+      "practice": "Move one thing today: put fruit or another food you want to eat more of where you'll see it first.",
+      "reflect": "What is usually in your kitchen when you reach for junk food or order takeout, and what would you rather have ready?",
+      "sources": [
+        { "label": "Harvard Nutrition Source: Strategies for eating well on a budget", "url": "https://nutritionsource.hsph.harvard.edu/strategies-nutrition-budget/" },
+        { "label": "Harvard Nutrition Source: Vegetables and fruits", "url": "https://nutritionsource.hsph.harvard.edu/what-should-you-eat/vegetables-and-fruits/" }
+      ]
+    },
+    {
+      "id": "eating-07",
+      "title": "Eating out and takeout on your terms",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Eating out is part of life. It's how people celebrate, catch up, and get through a day when cooking isn't going to happen. You don't need to stop." },
+        { "p": "What helps is telling apart the meals out that you choose from the ones that just happen. The planned dinner with friends is worth it. The third delivery order of the week, placed because the fridge was empty, usually isn't." },
+        { "h": "Decide before you're hungry" },
+        { "p": "Look at the menu ahead of time and pick your order before you arrive or open the app. It's much easier to choose well when you aren't starving and rushed." },
+        { "p": "If the meal will be later than usual, have a small snack first so you don't show up overly hungry." },
+        { "h": "Ordering tips" },
+        { "list": [
+          "Order what you really want, then round it out with a vegetable or salad side.",
+          "If you eat out often, lean toward grilled, baked, roasted or steamed dishes more of the time than fried, battered or creamy ones.",
+          "Ask for sauces and dressings on the side so you decide how much goes on.",
+          "Drink water with the meal. It's usually free, and drinks can add a lot to a bill.",
+          "Restaurant portions are often large. Eat until you're satisfied, and take the rest home for tomorrow's lunch.",
+          "It's fine to ask how something is made or to swap a side."
+        ] },
+        { "p": "None of these are rules. Pick one or two that suit you. And if it's a special meal, enjoy all of it and move on. One meal doesn't undo anything." },
+        { "h": "Takeout and your budget" },
+        { "p": "Delivery usually adds fees and a tip on top of the menu price, and that adds up. If you track an eating-out budget in Stepwise, a few habits make it stretch:" },
+        { "list": [
+          "Decide how many meals out you want this week, and which ones. Spend your budget on those.",
+          "Pick it up yourself instead of paying for delivery.",
+          "Skip the drink and dessert add-ons and have them at home.",
+          "Plan to get two meals out of one order.",
+          "Keep a fifteen-minute backup meal at home for the nights you're too tired to cook."
+        ] },
+        { "example": "Jordan was ordering delivery four or five nights a week, mostly out of tiredness. He decided to keep two: Friday pizza with his roommate and one midweek order of his choice. For the other nights he keeps frozen dumplings and stir-fry vegetables in the freezer. He still gets the meals he looks forward to, and the money he saves shows up in his budget by the end of the month." },
+        { "tip": "Delete saved payment details from delivery apps. A few extra taps is often enough to make you check the freezer first." }
+      ],
+      "practice": "Choose which meals out you want this week, and write down one backup meal for the other nights.",
+      "reflect": "Which meals out this month were really worth it to you, and which ones just happened?",
+      "sources": [
+        { "label": "CDC: Eating out", "url": "https://www.cdc.gov/diabetes/healthy-eating/eating-out.html" },
+        { "label": "American Heart Association: Tips to eat healthier when ordering takeout", "url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/nutrition-basics/takeout-tips" }
+      ]
+    },
+    {
+      "id": "eating-08",
+      "title": "A few simple go-to meals",
+      "minutes": 4,
+      "blocks": [
+        { "p": "You don't need to become a cook. You need a short list of meals you can make without thinking, from food you usually have. Many people eat the same handful of meals over and over anyway. This lesson helps you pick yours on purpose." },
+        { "p": "Planning ahead can save time and money, and it cuts the stress of deciding what to eat when you're already hungry." },
+        { "h": "A simple formula" },
+        { "p": "A meal that keeps you going usually has three parts. About half of it is vegetables or fruit. The rest is split between a protein and a grain or other starch." },
+        { "list": [
+          "**Vegetables or fruit:** frozen mixed veggies, salad, canned tomatoes, a piece of fruit",
+          "**Protein:** eggs, beans, lentils, chicken, canned fish, tofu, yogurt",
+          "**Grain or starch:** rice, pasta, oats, bread, tortillas, potatoes"
+        ] },
+        { "p": "It's a rough guide, not something to measure. Use it to round out meals you already make." },
+        { "h": "Ideas to get you started" },
+        { "list": [
+          "**Breakfast:** oatmeal with fruit and nuts, or eggs on toast with a tomato",
+          "**Lunch:** a grain bowl of rice, beans and veggies with salsa, or a sandwich with fruit on the side",
+          "**Dinner:** stir-fried frozen vegetables with eggs or chicken over rice, or pasta with canned tomatoes, beans and spinach",
+          "**Snacks:** fruit, nuts, yogurt, cut veggies with hummus"
+        ] },
+        { "h": "Cook once, eat a few times" },
+        { "p": "Batch cooking means making extra on purpose. It doesn't have to take over your Sunday." },
+        { "steps": [
+          "Start small. Plan dinners for two or three nights, not the whole week.",
+          "Pick one day to shop and do most of the cooking.",
+          "Make a double batch of something that reheats well, like chili, soup, curry or a pot of rice.",
+          "Pack some into containers for lunches, and freeze the rest.",
+          "Label containers with the date, and eat the oldest first."
+        ] },
+        { "p": "Cooked meals like soups and stews keep about 3 to 4 days in the fridge and 2 to 3 months in the freezer. Get leftovers into the fridge soon after cooking." },
+        { "h": "Easy on the budget" },
+        { "p": "Meals built around beans, lentils, eggs, rice, oats and frozen vegetables are some of the cheapest you can make. A meatless dinner once or twice a week can lower your grocery bill too." },
+        { "example": "On Sunday, Dee makes a big pot of three-bean chili and a pot of rice. It takes about forty minutes, mostly waiting. That covers Sunday and Monday dinner, two work lunches, and two portions for the freezer. On Thursday, when she's worn out, dinner is already made." },
+        { "p": "The meal plan tool will walk you through your own go-to breakfasts, lunches, dinners and snacks, plus a standing shopping list to match." },
+        { "tip": "Three go-to dinners is enough to start. You can add a new one whenever you get bored." }
+      ],
+      "tool": "meal-plan",
+      "practice": "Fill in the meal plan tool with at least one go-to breakfast, lunch and dinner, then cook one of them this week.",
+      "reflect": "Which two or three simple meals do you already make that leave you feeling good afterward?",
+      "sources": [
+        { "label": "Harvard Nutrition Source: Meal prep guide", "url": "https://nutritionsource.hsph.harvard.edu/meal-prep/" },
+        { "label": "Harvard Nutrition Source: Healthy eating plate", "url": "https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/" },
+        { "label": "Harvard Nutrition Source: Strategies for eating well on a budget", "url": "https://nutritionsource.hsph.harvard.edu/strategies-nutrition-budget/" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "meal-plan",
+      "title": "My go-to meals",
+      "icon": "🍽️",
+      "summary": "List your easy meals and snacks, plus a standing shopping list",
+      "minutes": 8,
+      "save": "plan",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Keep it simple",
+          "text": "List meals you can really make on a normal day, from food you usually have. Simple and repeatable beats impressive. You can come back and change this plan any time."
+        },
+        {
+          "type": "list",
+          "key": "breakfasts",
+          "title": "Go-to breakfasts",
+          "help": "Quick things you'd actually eat on a workday.",
+          "placeholder": "For example: oatmeal with banana and peanut butter",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "type": "list",
+          "key": "lunches",
+          "title": "Go-to lunches",
+          "help": "Include at least one you can pack or make from leftovers.",
+          "placeholder": "For example: rice, beans and veggies with salsa",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "type": "list",
+          "key": "dinners",
+          "title": "Go-to dinners",
+          "help": "Aim for three. Add one fifteen-minute backup for tired nights.",
+          "placeholder": "For example: stir-fried frozen veggies with eggs over rice",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "type": "list",
+          "key": "snacks",
+          "title": "Snacks to keep around",
+          "help": "Things you like that keep you going between meals.",
+          "placeholder": "For example: apples, nuts, yogurt, carrots and hummus",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "type": "text",
+          "key": "shopping",
+          "title": "Your standing shopping list",
+          "help": "Write what you need to have on hand to make the meals above. Reuse this list every week.",
+          "placeholder": "For example: oats, bananas, eggs, rice, canned beans, frozen veggies, salsa, apples, yogurt",
+          "long": true
+        },
+        {
+          "type": "info",
+          "title": "Your plan is saved",
+          "text": "Open it before you shop and when you don't know what to eat. Start by making just one of these meals this week."
+        }
+      ]
+    },
+    {
+      "id": "craving-check",
+      "title": "Craving check",
+      "icon": "🔍",
+      "summary": "Pause, see what's behind a craving, and choose what to do",
+      "minutes": 3,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "craving",
+          "title": "What are you craving?",
+          "help": "A few words is enough.",
+          "placeholder": "For example: chips, something sweet, a drive-thru burger",
+          "long": false
+        },
+        {
+          "type": "scale",
+          "key": "strength",
+          "title": "How strong is the craving right now?",
+          "min": 1,
+          "max": 10,
+          "labels": {
+            "1": "Barely there",
+            "5": "Hard to ignore",
+            "10": "All I can think about"
+          },
+          "advice": [
+            { "upTo": 3, "text": "Mild. Notice it and carry on with what you were doing. It will likely fade on its own." },
+            { "upTo": 6, "text": "Moderate. Take a breath. The next steps will help you work out whether this is hunger or something else." },
+            { "upTo": 10, "text": "Strong. That's okay. Take a few slow breaths. If you haven't eaten for a few hours, this may be hunger, and the answer is to eat. If not, a strong craving may ease if you give it a few minutes." }
+          ]
+        },
+        {
+          "type": "choice",
+          "key": "state",
+          "title": "What else is going on right now?",
+          "options": [
+            "Hungry",
+            "Tired",
+            "Stressed",
+            "Bored",
+            "Lonely or low",
+            "It's just my usual time or place"
+          ],
+          "multi": true,
+          "other": true
+        },
+        {
+          "type": "text",
+          "key": "need",
+          "title": "What do you actually need right now?",
+          "help": "If you're hungry, the answer is food, and that's fine. Otherwise it might be rest, a break, company or something to do.",
+          "placeholder": "For example: a real dinner, ten minutes off my feet, to talk to someone",
+          "long": false
+        },
+        {
+          "type": "choice",
+          "key": "action",
+          "title": "What will you do?",
+          "options": [
+            "Eat a meal or a filling snack",
+            "Drink some water and wait a few minutes",
+            "Take a short walk",
+            "Rest or go to bed",
+            "Call or text someone",
+            "Do something with my hands",
+            "Have some, on a plate, and enjoy it"
+          ],
+          "multi": false,
+          "other": true
+        },
+        {
+          "type": "info",
+          "title": "Nice work pausing",
+          "text": "Whatever you chose, you made a choice instead of running on autopilot. That's the skill, and it gets easier each time you practice it."
+        }
+      ]
+    },
+    {
+      "id": "swap-list",
+      "title": "My swap list",
+      "icon": "🔄",
+      "summary": "Write your own small food and drink swaps to use when you need them",
+      "minutes": 4,
+      "save": "plan",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Small trades you'd really make",
+          "text": "A swap is a small trade, not a ban. Pick things you have often, and trade them for something you also like. Write each one as \"Instead of X, I'll have Y.\""
+        },
+        {
+          "type": "list",
+          "key": "swaps",
+          "title": "Your swaps",
+          "help": "Start with one or two. Good places to look: your drinks, your usual snack, your afternoon pick-me-up and your default takeout order.",
+          "placeholder": "For example: instead of a second soda, sparkling water with lime",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "type": "text",
+          "key": "first",
+          "title": "Which swap will you try first, and when?",
+          "help": "Name the day and the moment.",
+          "placeholder": "For example: fruit instead of a pastry at my 10 a.m. break tomorrow",
+          "long": false
+        },
+        {
+          "type": "info",
+          "title": "Your swaps are saved",
+          "text": "Try one for a week before adding more. If a swap isn't working, change it. The right swap is one you'll still be using next month."
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "eating-p01", "text": "What is one small thing you could add to what you eat or drink today?", "when": "morning", "tags": ["health", "eating"] },
+    { "id": "eating-p02", "text": "What will you eat today, roughly? Which meal needs a little planning?", "when": "morning", "tags": ["health", "eating", "planning"] },
+    { "id": "eating-p03", "text": "How did you sleep, and what does that tell you about yesterday's caffeine?", "when": "morning", "tags": ["health", "caffeine", "sleep"] },
+    { "id": "eating-p04", "text": "Where could a fruit or vegetable fit into a meal you're already planning today?", "when": "morning", "tags": ["health", "eating", "fruits-veggies"] },
+    { "id": "eating-p05", "text": "When is a craving most likely to show up today, and what could you have ready for it?", "when": "morning", "tags": ["health", "cravings", "planning"] },
+    { "id": "eating-p06", "text": "What did you eat today that left you feeling good afterward?", "when": "evening", "tags": ["health", "eating", "energy"] },
+    { "id": "eating-p07", "text": "How was your energy today? What do you think helped it or drained it?", "when": "evening", "tags": ["health", "energy"] },
+    { "id": "eating-p08", "text": "Did a craving come up today? What was going on, and what did you do?", "when": "evening", "tags": ["health", "cravings"] },
+    { "id": "eating-p09", "text": "How much water did you drink today? What made it easier or harder?", "when": "evening", "tags": ["health", "water"] },
+    { "id": "eating-p10", "text": "When was your last caffeine today? How do you feel heading toward bed?", "when": "evening", "tags": ["health", "caffeine", "sleep"] },
+    { "id": "eating-p11", "text": "What went well with food today, even if it was small?", "when": "evening", "tags": ["health", "eating", "progress"] },
+    { "id": "eating-p12", "text": "If today's eating didn't go to plan, what got in the way? What would make tomorrow a little easier?", "when": "evening", "tags": ["health", "eating", "setbacks"] },
+    { "id": "eating-p13", "text": "Which of your eating habits would you most like to keep, and why?", "when": "any", "tags": ["health", "eating"] },
+    { "id": "eating-p14", "text": "When you reach for food and you're not hungry, what are you usually looking for?", "when": "any", "tags": ["health", "cravings", "stress"] },
+    { "id": "eating-p15", "text": "What is one swap you've made that stuck? Why do you think it worked?", "when": "any", "tags": ["health", "eating", "progress"] },
+    { "id": "eating-p16", "text": "Think of your last few meals out. Which were worth the money, and which just happened?", "when": "any", "tags": ["health", "eating-out", "money"] },
+    { "id": "eating-p17", "text": "What would you like to always have in your kitchen, so the easy choice is one you feel good about?", "when": "any", "tags": ["health", "eating", "kitchen"] },
+    { "id": "eating-p18", "text": "What food rules are you carrying around? Which ones help you, and which just make you feel bad?", "when": "any", "tags": ["health", "eating", "mindset"] }
+  ],
+  "quotes": []
+}

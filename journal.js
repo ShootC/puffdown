@@ -14,18 +14,20 @@
   const KIND = { free: 'Free write', prompt: 'Prompt', tool: 'Exercise', lesson: 'Lesson reflection' };
 
   /* ---------- content loader (shared with Grow) ---------- */
-  const FILES = { anger: 'content/anger.json', journal: 'content/journal.json' };
-  const cache = {}, pending = {};
+  const FILES = {};
+  ['anger', 'journal', 'mind', 'eating', 'money', 'communication', 'assertive', 'philosophy'].forEach(id => { FILES[id] = `content/${id}.json`; });
+  const cache = {}, pending = {}, failed = {};
   A.content = {
     files: FILES,
     get: id => cache[id] || null,
+    failed: id => !!failed[id],
     load(id) {
       if (cache[id]) return Promise.resolve(cache[id]);
       if (!FILES[id]) return Promise.reject(new Error('unknown content ' + id));
       if (!pending[id]) {
         pending[id] = fetch(FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(d => { cache[id] = d; return d; })
-          .catch(e => { delete pending[id]; throw e; });
+          .then(d => { cache[id] = d; delete failed[id]; return d; })
+          .catch(e => { delete pending[id]; failed[id] = true; throw e; });
       }
       return pending[id];
     },
@@ -229,7 +231,7 @@
       if (k !== last) { groups += `<div class="sec">${esc(fmtDay(k))}</div>`; last = k; }
       groups += `<button class="jentry" data-act="jOpen" data-id="${e.id}"><div class="muted small">${esc(fmtTime(e.t))} · ${esc(e.title || KIND[e.kind] || 'Entry')}${e.mood ? ` · ${esc(e.mood)}` : ''}</div><div class="jpre">${entryHTML(e, false)}</div></button>`;
     });
-    const tools = [['morning-intention', '☀️ Morning intention'], ['evening-review', '🌙 Evening review'], ['three-good-things', '✨ Three good things'], ['expressive-writing', '✍️ Write it out'], ['anger-log', '🔥 Anger log']];
+    const tools = [['morning-intention', '☀️ Morning intention'], ['evening-review', '🌙 Evening review'], ['three-good-things', '✨ Three good things'], ['expressive-writing', '✍️ Write it out'], ['thought-record', '🧠 Thought record'], ['anger-log', '🔥 Anger log']];
     return `<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(today()))}</div><h1>Journal</h1></div><div class="hdr-r">${st ? `<span class="chip-s accent">${plural(st, 'day')} in a row</span>` : ''}${hasPass() ? '<button class="gear" data-act="jLock" aria-label="Lock journal">🔒</button>' : ''}</div></div>
       <div class="card"><div class="lbl">${pod === 'morning' ? "This morning's prompt" : pod === 'evening' ? "Tonight's prompt" : "Today's prompt"}</div>
         ${p ? `<p class="jprompt" style="margin-top:0">${esc(p.text)}</p>` : '<p class="muted">Loading prompts…</p>'}

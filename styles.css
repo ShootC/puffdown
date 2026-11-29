@@ -476,3 +476,4 @@ blockquote.pdq cite { font-style: normal; font-size: 13px; color: var(--muted); 
 .jqa:last-child { border-bottom: 0; }
 .jsearch { margin: 14px 0 4px; }
 .lockcard input { text-align: center; }
+.sos-mind { border-color: var(--accent); }

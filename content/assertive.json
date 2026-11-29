@@ -1,0 +1,541 @@
+{
+  "id": "assertive",
+  "title": "Assertiveness",
+  "icon": "🛡️",
+  "summary": "Say no, ask for what you want, and hold boundaries without guilt or a fight",
+  "intro": "Being assertive means saying what you think, feel and want clearly, while still respecting the other person. It is a skill, not a personality type, and it can be learned. These 8 short lessons cover saying no, asking for things, staying calm under pushback, taking criticism and setting boundaries at work and at home. Read about one a day and try the tools as you go.",
+  "safety": "Being assertive with someone who is threatening, violent or abusive can be unsafe, so put your safety first and don't force a confrontation. If you are afraid of a partner or family member, call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788. You can call or text 988 (the 988 Suicide & Crisis Lifeline) at any time, and call 911 if you are in danger right now.",
+  "lessons": [
+    {
+      "id": "assertive-01",
+      "title": "Four ways to speak up, and the one that works",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Everyone has a default way of handling moments when what they want and what someone else wants don't match. You probably didn't choose yours. Most of us learned it growing up, from how the people around us handled conflict." },
+        { "p": "There are four common styles. You may use more than one, depending on who you're with." },
+        { "h": "The four styles" },
+        { "list": [
+          "**Passive:** their needs count and yours don't. You go along, stay quiet, or say \"it's fine\" when it isn't. Sounds like: \"Whatever you want.\" \"No, really, I don't mind.\"",
+          "**Aggressive:** your needs count and theirs don't. You blame, give orders, raise your voice or talk over people. Sounds like: \"That's a stupid idea.\" \"You're doing it, end of story.\"",
+          "**Passive-aggressive:** you're angry but you won't say it straight, so it comes out sideways. Sarcasm, sulking, the silent treatment, or saying yes and then dragging your feet. Sounds like: \"Fine. Do whatever you want. You always do.\"",
+          "**Assertive:** your needs count and so do theirs. You say what you think, feel or want clearly, and you stay respectful. Sounds like: \"I'm not able to do that. Here's what I can do.\""
+        ] },
+        { "h": "One situation, four voices" },
+        { "example": "Your sister asks you to watch her kids on Saturday, the one free day you have this week. Passive: \"Sure, no problem.\" (You spend Saturday resentful.) Aggressive: \"You always dump them on me. Figure it out yourself.\" Passive-aggressive: \"Fine,\" and then you show up forty minutes late. Assertive: \"I can't do Saturday. I need that day to rest. I could take them Sunday morning for a couple of hours if that helps.\"" },
+        { "h": "What each one costs" },
+        { "p": "Passive keeps the peace today, but your needs go unmet, and stress and resentment build. Aggressive may get you your way, but people stop trusting you and start avoiding you. Passive-aggressive leaves the real issue unspoken, so it never gets solved." },
+        { "p": "Assertive is the only one of the four that is honest and keeps respect on both sides." },
+        { "h": "What assertive is not" },
+        { "list": [
+          "It's not a polite kind of aggression. What you say, how you sound and how you hold yourself are all different.",
+          "It's not a guarantee. Sometimes you get what you asked for, sometimes part of it, and sometimes a no. Being assertive means you said it honestly, not that you won.",
+          "It's not a rule for every moment. Knowing how gives you a choice about when."
+        ] },
+        { "p": "That last point matters. If someone is threatening, violent or very drunk, speaking up may put you at risk. Staying quiet and getting somewhere safe is the smart choice then. It is not a failure." },
+        { "tip": "You don't have to change your style everywhere at once. Start with one person or one kind of situation where the stakes are low." }
+      ],
+      "practice": "Listen to yourself today. Each time you answer a request, quietly label your answer: passive, aggressive, passive-aggressive or assertive. Just notice.",
+      "reflect": "Which style do you fall into most, and with whom? What has it cost you?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 1", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---01---What-is-Assertiveness.pdf" },
+        { "label": "Mayo Clinic: Being assertive", "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644" }
+      ]
+    },
+    {
+      "id": "assertive-02",
+      "title": "You're allowed: your basic rights",
+      "minutes": 4,
+      "blocks": [
+        { "p": "A lot of trouble with speaking up starts before you open your mouth. Somewhere along the way you picked up a rule like \"saying what I want is selfish\" or \"a good person always says yes.\"" },
+        { "p": "If you believe a rule like that, no script will help much. Every time you speak up, it will feel like you are doing something wrong." },
+        { "p": "Assertiveness training starts from a different idea: you have some basic rights in how you deal with other people. Many of these ideas go back to Manuel J. Smith's 1975 book *When I Say No, I Feel Guilty*, which set out a list of assertive rights. Here are some of the rights assertiveness training teaches, in plain words." },
+        { "h": "You're allowed to" },
+        { "list": [
+          "Say no to a request.",
+          "Change your mind.",
+          "Decide for yourself what you think, feel and do, and own the results.",
+          "Make a choice without giving a reason or an excuse.",
+          "Disagree with what someone else thinks.",
+          "Get things wrong sometimes, and own it when you do.",
+          "Say \"I don't know\" or \"I don't understand.\"",
+          "Decide whether someone else's problem is yours to solve."
+        ] },
+        { "p": "Asking for what you want belongs here too. You are allowed to ask. The other person is allowed to say no." },
+        { "h": "Two things that come with them" },
+        { "p": "**Responsibility.** You can change your mind, and you also deal with what that causes. That means telling people early and plainly, not just failing to show up." },
+        { "p": "**Everyone else has the same rights.** Your partner can say no to you. Your coworker can disagree with you. Using your rights while ignoring theirs is not assertive. It's aggressive." },
+        { "h": "Trade the old rule for a truer one" },
+        { "list": [
+          "Old rule: \"Saying no is rude and selfish.\" Truer: \"I can say no kindly, and other people can cope with hearing it.\"",
+          "Old rule: \"If I ask for something, I'm a burden.\" Truer: \"Asking lets people know what I need. They're free to say no.\"",
+          "Old rule: \"I said yes, so I'm stuck.\" Truer: \"I can change my mind and tell them as soon as I know.\"",
+          "Old rule: \"If they're upset, I did something wrong.\" Truer: \"Someone can be disappointed and I can still have made a fair choice.\""
+        ] },
+        { "example": "Dev told a friend he would help him move on Sunday. On Friday his manager adds a weekend deadline, and Dev is worn out. His old rule says, \"I promised, so I have no choice.\" He calls that night: \"I need to change what I told you. I can't do the whole day Sunday. I can give you two hours in the morning, and I wanted to tell you now so you have time to find more help.\"" },
+        { "p": "Notice what Dev didn't do. He didn't cancel by text an hour before, and he didn't make up an excuse. Being honest and early is what makes changing your mind fair." },
+        { "tip": "Feeling guilty the first few times doesn't prove you did something wrong. It may only mean you are doing something new." }
+      ],
+      "practice": "Pick the one right from the list that is hardest for you to believe. Write it on a note and put it where you'll see it today.",
+      "reflect": "Which of these rights is hardest for you to accept, and where do you think you learned the opposite?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 3", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---03---How-to-Think-More-Assertively.pdf" }
+      ]
+    },
+    {
+      "id": "assertive-03",
+      "title": "Saying no without the long explanation",
+      "minutes": 4,
+      "blocks": [
+        { "p": "If saying no is hard for you, you have plenty of company. Many people carry beliefs like \"no is rude,\" \"they won't like me anymore,\" or \"their needs matter more than mine.\"" },
+        { "p": "Here is a more useful way to see it. A no is an answer to one request, not a verdict on the person who asked. And when your no is real, your yes means more." },
+        { "h": "What a good no sounds like" },
+        { "list": [
+          "**Short.** One or two sentences. A long explanation sounds unsure, and it hands the other person things to argue with.",
+          "**Honest.** No made-up excuses. You would have to keep the story straight later.",
+          "**Warm.** Say it slowly, in a friendly voice. \"Thanks for asking\" goes a long way.",
+          "**Owned.** \"I've decided not to\" or \"that doesn't work for me.\" Don't pin it on someone else.",
+          "**Light on sorry.** One \"sorry\" is fine if you mean it. A string of apologies suggests the no is still open for debate."
+        ] },
+        { "h": "Five ways to say it" },
+        { "list": [
+          "**The plain no.** \"No, thanks.\" Good for salespeople and pushy offers.",
+          "**The no that shows you heard them.** \"I know you're stuck for Friday, and I can't cover it.\"",
+          "**The no with a short reason.** \"I can't. I have plans that night.\" One true reason, not three.",
+          "**The not-now.** \"I can't this week. Ask me again next month.\" Only use it if you would truly be glad to do it later.",
+          "**The no with another option.** \"I can't drive you, but I can help you look up the bus times.\""
+        ] },
+        { "p": "A reason is optional. You don't owe one. With people you're close to, a brief, true reason is often kind, and brief is the key word." },
+        { "h": "Buy time if you need it" },
+        { "p": "If you tend to say yes on the spot and regret it later, stop answering on the spot. \"Let me think about it and get back to you tomorrow\" is a fair answer. Then do get back to them." },
+        { "example": "A coworker asks, \"Can you take my Thursday close? I'll owe you one.\" Over-explained: \"Oh, um, I'm so sorry, I'd love to, it's just I might have a thing, and I've been really tired, and...\" Assertive: \"I can't take Thursday. I hope you find someone.\"" },
+        { "example": "A salesperson pushes an extended warranty for the third time. \"No, thanks. Just the phone today.\" You don't need to explain your budget or your reasons." },
+        { "tip": "Notice the urge to fill the silence after you say no. Let the silence sit. You don't have to rescue it." }
+      ],
+      "tool": "say-no",
+      "practice": "Say one small no today with no reason attached, such as an add-on at a store. Then use the say no tool to plan a harder one.",
+      "reflect": "What is one thing you said yes to recently that you wanted to say no to? Write the short no you wish you had given.",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 6", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---06---How-to-Say-No-Assertively.pdf" },
+        { "label": "Mayo Clinic: Being assertive", "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644" }
+      ]
+    },
+    {
+      "id": "assertive-04",
+      "title": "Asking for what you want",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Saying no is half of assertiveness. The other half is asking. Many people hint, hope, or wait to be noticed, and then feel hurt when nothing happens." },
+        { "p": "People can't read your mind. If you want something, the fair thing to do is ask for it clearly." },
+        { "p": "A well-known guide for asking comes from dialectical behavior therapy (DBT), a treatment developed by psychologist Marsha Linehan. It is remembered by the phrase DEAR MAN. The first four letters are what you say. The last three are how you say it." },
+        { "h": "What to say: DEAR" },
+        { "steps": [
+          "**Describe.** Start with the facts of the situation and leave out judgments. Say something you would both agree happened.",
+          "**Express.** Say how you feel or what you think about it. Don't assume it is obvious.",
+          "**Assert.** Ask for exactly what you want, or say no clearly. Make it a request, not a hint.",
+          "**Reinforce.** Tell them what is good about saying yes: how it helps them, you, or the two of you."
+        ] },
+        { "h": "How to say it: MAN" },
+        { "steps": [
+          "**Mindful.** Stay on your point. If the talk drifts to other topics or old fights, come back to your request.",
+          "**Appear confident.** Use a steady voice and eye contact. You can look confident even while your stomach is in knots.",
+          "**Negotiate.** Be willing to give a little to get something. Offer options, or ask, \"What do you think would work?\""
+        ] },
+        { "example": "Maya wants phones off the table at dinner. Describe: \"The last few nights we've both been on our phones through dinner.\" Express: \"I miss talking with you. It's the one time of day we're both home.\" Assert: \"I'd like us to keep phones off the table while we eat.\" Reinforce: \"I think we'd both feel more caught up with each other.\" Her partner says, \"You're on yours just as much.\" She stays on her point: \"That's true, and I'd like us both to stop.\" Negotiate: \"How about weeknights to start?\"" },
+        { "h": "Before you ask" },
+        { "list": [
+          "Know your one request. If you can't say it in a sentence, you're not ready yet.",
+          "Pick a decent moment. Not in the doorway, not mid-argument, and not when either of you has been drinking.",
+          "Decide what you would settle for, so you know where you can bend."
+        ] },
+        { "p": "Asking this way doesn't guarantee a yes. It gives you a fair shot, and you will know you were clear and respectful whatever the answer is." },
+        { "p": "A no to your request is not a no to you. The other person has the same right to refuse that you do." },
+        { "tip": "In DBT, people learn skills like this with a trained therapist. If asking for things brings up a lot of fear, a counselor can help you practice." }
+      ],
+      "practice": "Make one small, direct request today that you would normally only hint at. Start with \"I'd like...\" or \"Would you be willing to...\"",
+      "reflect": "What is something you have been hinting at or hoping for? What would the direct request sound like?",
+      "sources": [
+        { "label": "McLean Hospital, Deconstructing Stigma: Exploring DBT, interpersonal effectiveness", "url": "https://deconstructingstigma.org/guides/dbt-interpersonal" },
+        { "label": "University of Washington Behavioral Research & Therapy Clinics: About DBT", "url": "https://depts.washington.edu/uwbrtc/about-us/dialectical-behavior-therapy/" },
+        { "label": "University of Washington Behavioral Research & Therapy Clinics: Marsha Linehan", "url": "https://depts.washington.edu/uwbrtc/our-team/marsha-linehan/" }
+      ]
+    },
+    {
+      "id": "assertive-05",
+      "title": "A four-line script for hard asks",
+      "minutes": 4,
+      "blocks": [
+        { "p": "When a conversation matters, it helps to write it down first. A short script keeps you from rambling, over-apologizing or blowing up." },
+        { "p": "A classic one is the DESC script, created by Sharon and Gordon Bower in their book *Asserting Yourself*. It overlaps with DEAR MAN from the last lesson. Think of DESC as the pocket version, for when you want to change something that keeps happening." },
+        { "h": "The four lines" },
+        { "steps": [
+          "**Describe.** Say what happened, plainly and specifically. Facts only. No \"always,\" no \"never,\" and no guessing at motives.",
+          "**Express.** Say how it affects you, starting with \"I.\" \"I feel stressed,\" not \"You stress me out.\"",
+          "**Specify.** Ask for one clear change. Make it something the person could actually do.",
+          "**Consequences.** Say what will come of it. Lead with the upside if they agree. If you need to, add what you will do if nothing changes."
+        ] },
+        { "example": "To a manager who messages late at night. Describe: \"Three nights this week I got requests after 8 p.m.\" Express: \"I end up working until bedtime, and I'm worn down the next day.\" Specify: \"I'd like anything that isn't a true emergency to wait until morning.\" Consequences: \"I'll get to it first thing, and I'll do a better job on it.\"" },
+        { "h": "Keep the last line honest, not threatening" },
+        { "p": "A consequence is not a punishment. It is simply what you will do: \"If messages keep coming at night, I'll answer them the next morning.\" Only say things you are truly willing to do, and say them calmly." },
+        { "p": "Start mild. Most of the time the positive version is all you need. Opening with your heaviest consequence comes across as a threat." },
+        { "h": "How you say it matters as much" },
+        { "p": "The same words can land as passive, assertive or aggressive, depending on your voice and body. Aim for:" },
+        { "list": [
+          "A calm, even voice at normal volume",
+          "Steady, relaxed eye contact",
+          "An upright, open posture, facing the person with your arms uncrossed",
+          "A relaxed face and an unhurried pace"
+        ] },
+        { "p": "If you are too worked up to manage that, wait until you have cooled down." },
+        { "h": "Then shrink it" },
+        { "p": "Once you have all four lines, boil them down to one or two sentences you can say out loud. Practice a few times, alone or with a friend." },
+        { "example": "Short version: \"When requests come in after 8, I end up working until bed. Unless it's an emergency, I'd like them to wait until morning, and I'll handle them first thing.\"" },
+        { "tip": "Keep the script in your phone and read it right before the conversation. You will sound clearer." }
+      ],
+      "tool": "script-builder",
+      "practice": "Use the script builder for one situation that keeps repeating. You don't have to deliver it today. Just write it.",
+      "reflect": "What is one situation that keeps happening that you would like to change? Who is it with, and what is the one change you would ask for?",
+      "sources": [
+        { "label": "Yale University: Using DESC to make your difficult conversations more effective", "url": "https://your.yale.edu/sites/default/files/2025-03/adviformanagers_usingdesctomakeyourdifficultconversations.pdf" },
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 4", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---04---How-to-Behave-More-Assertively.pdf" },
+        { "label": "Mayo Clinic: Being assertive", "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644" }
+      ]
+    },
+    {
+      "id": "assertive-06",
+      "title": "When they push back: the broken record",
+      "minutes": 4,
+      "blocks": [
+        { "p": "You said your no or made your request, clearly and kindly. Then the other person pushes. They argue, guilt-trip, joke about it, or ask again a different way. This is where most people either cave or snap." },
+        { "p": "There is a third option, and it is almost boring. You say the same thing again." },
+        { "h": "The broken record" },
+        { "p": "Pick one short sentence and repeat it, calmly, as often as you need to. You don't need new arguments. You don't have to answer every point. You are not trying to win a debate. You are just staying where you are." },
+        { "steps": [
+          "**Acknowledge.** Show you heard them: \"I hear you.\" \"I get that it's frustrating.\"",
+          "**Repeat.** Say your sentence again in the same calm voice.",
+          "**Don't take the bait.** Skip the side issues, the old history and the fifth \"but why?\" You already answered."
+        ] },
+        { "example": "Friend: \"Can I borrow your car Saturday?\" You: \"No, I'm not lending the car out anymore.\" Friend: \"Come on, it's one afternoon.\" You: \"I know it would help. I'm not lending the car out.\" Friend: \"Wow. After everything I've done for you?\" You: \"You've done a lot for me, and I'm grateful. I'm still not lending the car out.\" Friend: \"Fine.\" You: \"Thanks. Want a hand looking at rentals?\"" },
+        { "h": "Staying calm while you do it" },
+        { "list": [
+          "Breathe slowly and drop your shoulders before you answer.",
+          "Keep your voice even. If theirs goes up, let yours stay where it is.",
+          "Slow down. Pauses are fine.",
+          "If you feel your temper rising, take a break: \"I'm going to step away for a few minutes. My answer is the same.\""
+        ] },
+        { "h": "What is yours to control" },
+        { "quote": "Of things some are in our power, and others are not.", "by": "Epictetus", "work": "Encheiridion, I", "translator": "George Long" },
+        { "p": "Your words, your tone and your follow-through are up to you. Whether the other person agrees, likes it or stays cheerful is not. You can do this well and they may still be annoyed. That's allowed." },
+        { "h": "When to stop" },
+        { "p": "The broken record is for ordinary pushback, not for wearing someone down. After a few rounds you can end it: \"I've given my answer. I'm going to go now.\" Walking away is a fair move." },
+        { "p": "If the other person becomes threatening or you feel unsafe, stop trying to make your point. Getting to safety comes first." },
+        { "tip": "Start with the mildest, friendliest version. Get firmer only if you need to." }
+      ],
+      "practice": "Choose your one sentence for a pushback you expect this week. Say it out loud three times in the same calm voice.",
+      "reflect": "Who pushes back hardest when you say no? What is the one sentence you want to keep coming back to with them?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 4", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---04---How-to-Behave-More-Assertively.pdf" },
+        { "label": "NIAAA Rethinking Drinking: Building your drink refusal skills", "url": "https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills" },
+        { "label": "Mayo Clinic: Being assertive", "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644" }
+      ]
+    },
+    {
+      "id": "assertive-07",
+      "title": "Taking criticism without crumbling or biting back",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Criticism is where assertiveness gets tested. The passive move is to agree with all of it and feel crushed. The aggressive move is to get defensive or hit back." },
+        { "p": "The assertive move is to stay steady, sort out what is true, and respond to that." },
+        { "h": "First, slow down" },
+        { "p": "You don't have to answer right away. Take a breath. Check that it really was criticism, and that you are not reading too much into a tone or a look. If you're not sure, ask: \"What did you mean by that?\"" },
+        { "h": "Three moves" },
+        { "steps": [
+          "**Ask for specifics.** Vague criticism is hard to use. Try \"Can you give me an example?\" or \"What would you like me to do differently?\" If the person means well, you will learn something. If they are only taking a shot, they now have to back it up.",
+          "**Agree with what's true.** If they have a point, say so plainly, with no excuses and no tearing yourself down. \"You're right, I was late twice this week. I'll set an earlier alarm.\"",
+          "**Stay steady on the rest.** If part of it is unfair, agree with the true part and calmly disagree with the rest. \"I did miss that deadline. I don't agree that I never follow through.\""
+        ] },
+        { "p": "Assertiveness trainers have names for moves like these, such as negative inquiry, negative assertion and fogging. The names don't matter. Get curious, own your part, and don't swallow the part that isn't yours." },
+        { "example": "At work. Manager: \"This report is sloppy.\" You: \"I want to get it right. Which parts are you seeing problems in?\" Manager: \"The totals in section two don't match the summary.\" You: \"You're right, they don't. I'll fix those today and double-check the rest.\"" },
+        { "example": "At home. Parent: \"You never call. You only care about yourself.\" You: \"It's true I haven't called much this month, and I'd like to do better. I don't agree that I only care about myself. How about I call on Sundays?\"" },
+        { "h": "Behavior, not worth" },
+        { "p": "Criticism of something you did is not a verdict on who you are. \"You were late\" is information. \"I'm useless\" is something you added. Try to hear the first without adding the second." },
+        { "p": "Owning a mistake once, clearly, is enough. You don't need to apologize five times to prove you care." },
+        { "h": "When it's only an attack" },
+        { "p": "Some criticism isn't meant to help. You can disagree in one calm sentence, such as \"I see it differently,\" and leave it there. You don't have to defend yourself at length or trade insults." },
+        { "p": "If someone regularly puts you down, calls you names or makes you feel afraid, that is more than criticism. Read the safety note on this path's main page, and think about talking with a counselor." },
+        { "tip": "If your face is hot and your heart is racing, say, \"Let me think about that and get back to you.\" A calm answer later beats a sharp one now." }
+      ],
+      "practice": "The next time someone criticizes you, even mildly, ask one question before you respond: \"Can you give me an example?\"",
+      "reflect": "Think of a criticism that stung recently. Which part was true, and which part wasn't yours to carry?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Assert Yourself, module 7", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Assert-Yourself/Assert-Yourself---07----Dealing-With-Criticism-Assertively.pdf" }
+      ]
+    },
+    {
+      "id": "assertive-08",
+      "title": "Boundaries at work and at home, without the guilt",
+      "minutes": 5,
+      "blocks": [
+        { "p": "A boundary is a line you draw around your time, your energy or your health. It says what you will and won't do. It is not a way to control other people. You can't make your boss stop emailing, but you can decide when you answer." },
+        { "p": "So a boundary has two parts: something you say, and something you do." },
+        { "h": "Work: after hours" },
+        { "p": "If you are cutting back on overwork, your clock-out time is a boundary. Say it ahead of time, in a calm moment, and include what people can count on from you." },
+        { "example": "\"I'm offline after 6 on weekdays. If something is a real emergency, call me. Otherwise I'll pick it up first thing in the morning.\" Then do exactly that. If a message arrives at 9 p.m. and it isn't an emergency, it waits." },
+        { "p": "Some jobs truly need after-hours cover. If yours does, the boundary might be about how often, or how much notice you get." },
+        { "h": "People who push drinks or vapes" },
+        { "p": "When you are cutting down, some people will offer anyway, and a few will push. Plan your no before you need it. Keep it brief and friendly, and look at the person. The more you explain, the more there is to argue with." },
+        { "steps": [
+          "\"No, thanks.\"",
+          "\"No, thanks. I'm good with this.\" A soda or water in your hand helps.",
+          "\"I'm cutting back right now. It would mean a lot if you'd back me up.\"",
+          "Broken record: \"I hear you. No, thanks.\" If that doesn't work, walk away."
+        ] },
+        { "p": "These steps come from advice on turning down drinks, and you can use them the same way for a vape. It also helps to let the people close to you know what you are doing and why, so they can back you up. And it is fine to skip some events for now." },
+        { "h": "Home: protecting your me time" },
+        { "p": "Rest is not something you have to earn by being exhausted first. Name the time, schedule it and say it out loud." },
+        { "example": "\"I'm taking 7 to 8 tonight for myself. I'll be in the other room with my phone off, and I'm all yours after that.\" If someone knocks at 7:20 with something that can wait: \"I'll be out at 8, and we can sort it out then.\"" },
+        { "h": "About the guilt" },
+        { "p": "Guilt often shows up when you first hold a boundary, especially if you have always been the one who says yes. Feeling guilty doesn't prove you did something wrong. Ask two questions: was I honest, and was I respectful? If so, you can feel the guilt and keep the boundary." },
+        { "quote": "When you have decided that a thing ought to be done and are doing it, never avoid being seen doing it, though the many shall form an unfavourable opinion about it. For if it is not right to do it, avoid doing the thing; but if it is right, why are you afraid of those who shall find fault wrongly?", "by": "Epictetus", "work": "Encheiridion, XXXV", "translator": "George Long" },
+        { "h": "If a boundary gets crossed" },
+        { "p": "Restate it once, calmly. Then do what you said you would do. A boundary with no follow-through is only a wish." },
+        { "p": "If someone meets your boundaries with threats, or you are afraid of how they will react, don't push it on your own. Read the safety note on this path's main page." }
+      ],
+      "tool": "boundary-plan",
+      "practice": "Pick one boundary and build it in the boundary plan tool. Tell one person about it today.",
+      "reflect": "Which boundary would change your week the most: at work, with people who push drinks or vapes, or around your own time? What has kept you from setting it?",
+      "sources": [
+        { "label": "NIAAA Rethinking Drinking: Building your drink refusal skills", "url": "https://rethinkingdrinking.niaaa.nih.gov/tools/worksheets-more/building-your-drink-refusal-skills" },
+        { "label": "NHS: Tips on cutting down on alcohol", "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/" },
+        { "label": "Mayo Clinic: Being assertive", "url": "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/assertive/art-20044644" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "script-builder",
+      "title": "Script builder",
+      "icon": "🗒️",
+      "summary": "Write a calm four-line script for a hard conversation",
+      "minutes": 8,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Four lines, then one sentence",
+          "text": "You'll write a DESC script: describe, express, specify, consequences. Then you'll pick how you want to sound and boil it all down to a sentence or two. If the person you have in mind is threatening or abusive, your safety comes first. Read the safety note on the Assertiveness page before you plan a talk."
+        },
+        {
+          "type": "text",
+          "key": "describe",
+          "title": "Describe: what happened?",
+          "help": "Facts only, as a camera would have recorded them. No \"always\" or \"never,\" and no guessing at why they did it.",
+          "placeholder": "For example: three nights this week I got work requests after 8 p.m.",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "express",
+          "title": "Express: how does it affect you?",
+          "help": "Start with \"I.\" Name the feeling or the effect on you, not what is wrong with them.",
+          "placeholder": "For example: I end up working until bed and I'm worn down the next day",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "specify",
+          "title": "Specify: what one change are you asking for?",
+          "help": "One clear request the person could actually do.",
+          "placeholder": "For example: I'd like anything that isn't an emergency to wait until morning",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "consequences",
+          "title": "Consequences: what will come of it?",
+          "help": "Lead with the upside if they agree. If you need to, add what you will do if nothing changes. Only write things you are willing to do. No threats.",
+          "placeholder": "For example: I'll handle it first thing and do a better job on it",
+          "long": true
+        },
+        {
+          "type": "choice",
+          "key": "delivery",
+          "title": "How do you want to sound and look?",
+          "options": [
+            "Calm, even voice",
+            "Normal volume, not loud and not a whisper",
+            "Slow, unhurried pace",
+            "Steady, relaxed eye contact",
+            "Upright, open posture",
+            "Arms uncrossed, hands relaxed",
+            "Relaxed face",
+            "Three slow breaths before I start",
+            "A calm, private time and place"
+          ],
+          "multi": true,
+          "other": true
+        },
+        {
+          "type": "text",
+          "key": "script",
+          "title": "Now say it in one or two sentences",
+          "help": "Boil your four lines down to something you can say out loud. Then practice it a few times before the real conversation.",
+          "placeholder": "For example: When requests come in after 8, I end up working until bed. Unless it's an emergency, I'd like them to wait until morning.",
+          "long": true
+        }
+      ]
+    },
+    {
+      "id": "say-no",
+      "title": "Say no",
+      "icon": "✋",
+      "summary": "Plan a short, kind no and what you'll do if they push",
+      "minutes": 4,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "request",
+          "title": "What are you being asked to do?",
+          "help": "Write the request, and who is asking.",
+          "placeholder": "For example: my coworker wants me to cover her Thursday shift",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "no",
+          "title": "My short no",
+          "help": "One sentence. Clear, warm and owned. Skip \"maybe\" and \"I'll try\" if you mean no.",
+          "placeholder": "For example: I can't take Thursday.",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "reason",
+          "title": "A brief reason, if I want to give one",
+          "help": "Optional. You don't owe a reason. If you give one, make it true and keep it to a few words. Leave this blank to skip it.",
+          "placeholder": "For example: I have plans that night",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "alternative",
+          "title": "Something I could offer, if I want to",
+          "help": "Optional. Only offer what you would be glad to do. Leave this blank if a plain no is the right answer.",
+          "placeholder": "For example: I could swap for next Tuesday",
+          "long": false
+        },
+        {
+          "type": "choice",
+          "key": "pushback",
+          "title": "If they push back, I will",
+          "options": [
+            "Repeat my no in the same calm words",
+            "Say \"I hear you\" and then repeat it",
+            "Not add new reasons",
+            "Let the silence sit",
+            "Say \"I've given my answer\" and change the subject",
+            "End the conversation or walk away",
+            "Leave and get somewhere safe if I feel threatened"
+          ],
+          "multi": true,
+          "other": true
+        }
+      ]
+    },
+    {
+      "id": "boundary-plan",
+      "title": "My boundary plan",
+      "icon": "🚧",
+      "summary": "Set one boundary: what it is, how you'll say it, what you'll do",
+      "minutes": 8,
+      "save": "plan",
+      "steps": [
+        {
+          "type": "info",
+          "title": "One boundary at a time",
+          "text": "A boundary says what you will and won't do. It is about your actions, not about controlling someone else. Plan one boundary here. You can reopen and edit this plan whenever you like. If you are afraid of how someone will react, read the safety note on the Assertiveness page first."
+        },
+        {
+          "type": "text",
+          "key": "boundary",
+          "title": "My boundary",
+          "help": "Say what you will or won't do, as plainly as you can.",
+          "placeholder": "For example: I don't answer work messages after 6 p.m. on weekdays",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "why",
+          "title": "Why it matters to me",
+          "help": "Write the real reason. You will read this when you feel guilty or tempted to give in.",
+          "placeholder": "For example: I want my evenings back so I can sleep and be present at home",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "say",
+          "title": "How I'll say it",
+          "help": "One or two calm sentences. Include what people can count on from you.",
+          "placeholder": "For example: I'm offline after 6. If it's an emergency, call me. Otherwise I'll pick it up first thing.",
+          "long": true
+        },
+        {
+          "type": "list",
+          "key": "crossed",
+          "title": "What I'll do if it's crossed",
+          "help": "Things you will do, not punishments for them. Start with the mildest. Only list what you are willing to follow through on.",
+          "placeholder": "For example: restate it once, calmly",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "list",
+          "key": "who",
+          "title": "Who this boundary is with",
+          "help": "The people who need to hear it. Tell them ahead of time, in a calm moment.",
+          "placeholder": "For example: my manager",
+          "min": 1,
+          "max": 5
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "assertive-p01", "text": "Where did you speak up for yourself today, even in a small way? How did it go?", "when": "evening", "tags": ["assertive", "growth", "progress"] },
+    { "id": "assertive-p02", "text": "Did you say yes to something today that you wanted to say no to? What short no could you use next time?", "when": "evening", "tags": ["assertive", "relationships", "saying-no"] },
+    { "id": "assertive-p03", "text": "Was there a moment today when you went quiet, got sharp or got sarcastic? What would the assertive version have sounded like?", "when": "evening", "tags": ["assertive", "relationships", "styles"] },
+    { "id": "assertive-p04", "text": "Did you hold your clock-out time or your me time today? What helped, or what got in the way?", "when": "evening", "tags": ["assertive", "growth", "boundaries"] },
+    { "id": "assertive-p05", "text": "Did anyone push back on you today? How did you respond, and what would you keep or change?", "when": "evening", "tags": ["assertive", "relationships", "pushback"] },
+    { "id": "assertive-p06", "text": "Did you feel guilty today for saying no or taking time for yourself? Were you honest and respectful? What does that tell you about the guilt?", "when": "evening", "tags": ["assertive", "growth", "guilt"] },
+    { "id": "assertive-p07", "text": "Did someone offer you a drink or a vape today? What did you say, and what would you like to say next time?", "when": "evening", "tags": ["assertive", "relationships", "habits"] },
+    { "id": "assertive-p08", "text": "What did you want today that you didn't ask for? What stopped you?", "when": "evening", "tags": ["assertive", "growth", "asking"] },
+    { "id": "assertive-p09", "text": "Who is the hardest person for you to say no to? What are you afraid will happen if you do?", "when": "any", "tags": ["assertive", "relationships", "saying-no"] },
+    { "id": "assertive-p10", "text": "How did your family handle disagreement when you were growing up? How does that show up in the way you speak up now?", "when": "any", "tags": ["assertive", "relationships", "patterns"] },
+    { "id": "assertive-p11", "text": "What is one thing you keep hinting at and hoping someone will notice? Write it as a direct request.", "when": "any", "tags": ["assertive", "relationships", "asking"] },
+    { "id": "assertive-p12", "text": "Which right is hardest for you to believe: to say no, to change your mind, or to ask for what you want? Why that one?", "when": "any", "tags": ["assertive", "growth", "rights"] },
+    { "id": "assertive-p13", "text": "Think of a time you said no and it went fine. What did you say, and what made it work?", "when": "any", "tags": ["assertive", "growth", "progress"] },
+    { "id": "assertive-p14", "text": "What boundary would give you the most relief right now? What is the first sentence you would need to say?", "when": "any", "tags": ["assertive", "growth", "boundaries"] },
+    { "id": "assertive-p15", "text": "When you get criticized, do you tend to crumble or hit back? What would staying steady look like for you?", "when": "any", "tags": ["assertive", "growth", "criticism"] },
+    { "id": "assertive-p16", "text": "Is there a situation that keeps repeating with someone? Describe it using facts only, as a camera would have recorded it.", "when": "any", "tags": ["assertive", "relationships", "scripts"] },
+    { "id": "assertive-p17", "text": "What do you say yes to mostly out of guilt? What would you do with that time or energy if you had it back?", "when": "any", "tags": ["assertive", "growth", "guilt"] },
+    { "id": "assertive-p18", "text": "Who in your life handles no well, whether they are saying it or hearing it? What do they do that you could borrow?", "when": "any", "tags": ["assertive", "relationships", "role-models"] }
+  ],
+  "quotes": [
+    {
+      "id": "q-assertive-epictetus-01",
+      "text": "Of things some are in our power, and others are not.",
+      "by": "Epictetus",
+      "work": "Encheiridion, I",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    },
+    {
+      "id": "q-assertive-epictetus-02",
+      "text": "When you have decided that a thing ought to be done and are doing it, never avoid being seen doing it, though the many shall form an unfavourable opinion about it. For if it is not right to do it, avoid doing the thing; but if it is right, why are you afraid of those who shall find fault wrongly?",
+      "by": "Epictetus",
+      "work": "Encheiridion, XXXV",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    }
+  ]
+}

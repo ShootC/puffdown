@@ -1596,7 +1596,10 @@
   function habitHTML() {
     const h = H(curH);
     if (!h) { view = 'habits'; return habitsHTML(); }
-    return h.kind === 'cut' ? cutPageHTML(h) : h.kind === 'clock' ? clockPageHTML(h) : h.kind === 'spend' ? spendPageHTML(h) : buildPageHTML(h);
+    const html = h.kind === 'cut' ? cutPageHTML(h) : h.kind === 'clock' ? clockPageHTML(h) : h.kind === 'spend' ? spendPageHTML(h) : buildPageHTML(h);
+    const ext = EXT.habit.map(f => { try { return f(h) || ''; } catch (e) { return ''; } }).join('');
+    const mark = '<div class="card"><h2>Settings</h2>';
+    return ext && html.includes(mark) ? html.replace(mark, () => ext + mark) : html + ext;
   }
 
   /* ---------- SOS ---------- */
@@ -1835,7 +1838,7 @@
   }
 
   /* ---------- render ---------- */
-  const EXT = { views: {}, tabs: {}, acts: {}, ticks: [], sos: [], backups: [], resets: [], today: [], after: [] };
+  const EXT = { views: {}, tabs: {}, acts: {}, ticks: [], sos: [], backups: [], resets: [], today: [], after: [], habit: [] };
   function render() {
     const root = $('#view');
     document.body.classList.toggle('setup', !S.setupDone);
@@ -2286,7 +2289,8 @@
     addBackup(o) { EXT.backups.push(o); },
     onReset(f) { EXT.resets.push(f); },
     addTodayCard(f) { EXT.today.push(f); },
-    onRender(f) { EXT.after.push(f); }
+    onRender(f) { EXT.after.push(f); },
+    addHabitCard(f) { EXT.habit.push(f); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => render());
   else setTimeout(render, 0);

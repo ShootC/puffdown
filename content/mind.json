@@ -1,0 +1,847 @@
+{
+  "id": "mind",
+  "title": "Mental health",
+  "icon": "🧠",
+  "summary": "Everyday skills for stress, worry and low mood, one short lesson at a time",
+  "intro": "Your mind needs looking after, just like your body. These 10 short lessons teach skills drawn from cognitive behavioral therapy and related approaches: checking your thoughts, calming your body, handling worry, lifting a low mood, and being kinder to yourself. Read about one a day and try the tools as you go. Some will suit you better than others, and that is fine.",
+  "safety": "If you have thoughts of suicide or self-harm, call or text 988 (the 988 Suicide & Crisis Lifeline) at any time, or call 911 in an emergency. This area teaches self-help skills and is not treatment. If low mood or anxiety lasts two weeks or more, or gets in the way of daily life, please see a doctor or therapist.",
+  "lessons": [
+    {
+      "id": "mind-01",
+      "title": "How thoughts, feelings and actions connect",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Something happens. You have a thought about it. The thought stirs up a feeling in your mind and body. The feeling pushes you toward an action. Then the action feeds the next thought." },
+        { "p": "This loop is the basic idea behind cognitive behavioral therapy, or CBT. CBT is a talking therapy that health services recommend for problems such as anxiety and depression. Many of its skills can also be practiced on your own." },
+        { "h": "It is often the thought, not the event" },
+        { "p": "Two people can face the same event and feel very different things. Often the difference is what each one tells themselves about it." },
+        { "quote": "Men are disturbed not by the things which happen, but by the opinions about the things", "by": "Epictetus", "work": "Encheiridion, V", "translator": "George Long" },
+        { "p": "That is not the whole story. Some events are truly hard, and feeling bad about them makes sense. But your thoughts can make a hard thing heavier or lighter." },
+        { "h": "The four parts" },
+        { "list": [
+          "**Thoughts:** the words and pictures in your head. \"I blew it.\" \"They're annoyed with me.\"",
+          "**Feelings:** emotions such as sadness, worry, shame or anger.",
+          "**Body:** a tight chest, a knot in your stomach, heavy limbs, a racing heart.",
+          "**Actions:** what you do or avoid. Staying in bed, snapping, reaching for a vape or a drink."
+        ] },
+        { "example": "Kayla's manager walks past without saying hello. Thought: \"She's unhappy with my work.\" Feeling: anxious. Body: stomach in a knot. Action: she skips lunch to redo a report and vapes twice on her break. By 3 p.m. she is tired and edgy, and the thought \"I can't keep up\" shows up. The loop has gone around again." },
+        { "p": "Now picture a different first thought: \"She looks busy today.\" Same hallway, same manager. A calmer feeling, a normal lunch, and a very different afternoon." },
+        { "h": "Why this is good news" },
+        { "p": "Because the parts are linked, a change in any one of them can shift the others. You can't order a feeling to go away. But you can check a thought, calm your body, or choose a different action." },
+        { "p": "The lessons ahead take these one at a time. You will work on thoughts in lessons 2 and 3, the body in lessons 4 and 5, and actions in lessons 6 and 7." },
+        { "h": "Start by noticing" },
+        { "p": "You don't have to change anything yet. For now, just practice pulling the parts apart. When your mood drops or spikes, ask: what just happened, what did I tell myself, what do I feel, and what do I want to do?" },
+        { "tip": "A feeling is usually one word, like sad, scared or ashamed. If it takes a sentence to say, it is probably a thought." }
+      ],
+      "practice": "Once today, when your mood shifts, write four short lines: what happened, what I thought, what I felt, what I did.",
+      "reflect": "Think of a moment this week when your mood dropped. What was the thought that came just before the feeling?",
+      "sources": [
+        { "label": "NHS Every Mind Matters: Reframing unhelpful thoughts", "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/" },
+        { "label": "Centre for Clinical Interventions: The thinking-feeling connection", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Back-from-The-Bluez/Back-from-the-Bluez---03---The-Thinking-Feeling-Connection.pdf" },
+        { "label": "NHS: Cognitive behavioural therapy (CBT)", "url": "https://www.nhs.uk/tests-and-treatments/cognitive-behavioural-therapy-cbt/" }
+      ]
+    },
+    {
+      "id": "mind-02",
+      "title": "Thinking traps",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Your mind takes shortcuts. Most of the time that is useful. But when you are stressed, tired or low, some shortcuts bend the facts in the same unhelpful direction, again and again." },
+        { "p": "These habits are often called thinking traps, or unhelpful thinking styles. Everyone falls into them. They are not a flaw in you, and spotting one is not a reason to feel bad about yourself." },
+        { "h": "Six common traps" },
+        { "list": [
+          "**All-or-nothing.** You see only two options: perfect or ruined. \"I had one cigarette, so the whole quit is blown.\"",
+          "**Catastrophizing.** You jump to the worst outcome and treat it as likely. \"This late bill means I'll lose the apartment.\"",
+          "**Mind reading.** You assume you know what someone thinks, and it is bad. \"They all thought my idea was stupid.\"",
+          "**\"Should\" statements.** You hold yourself or others to rigid rules. \"I should be over this by now.\"",
+          "**Overgeneralizing.** You turn one event into a rule with words like always and never. \"I never stick with anything.\"",
+          "**Emotional reasoning.** You treat a feeling as proof. \"I feel like a failure, so I must be one.\""
+        ] },
+        { "h": "Why naming helps" },
+        { "p": "A trap works best when you don't see it. Then the thought sounds like plain fact. Once you can say \"that's catastrophizing,\" you have stepped back from the thought far enough to look at it." },
+        { "p": "You are not trying to prove the thought wrong. You are checking whether it is the whole picture." },
+        { "example": "Devon checks his bank app and sees he spent $60 on takeout this week. Thought: \"I'm hopeless with money. I'll never get out of debt.\" He spots two traps: overgeneralizing (\"never\") and all-or-nothing (\"hopeless\"). The facts are smaller. He went over on food by $60, and he stayed on budget in every other category." },
+        { "h": "Traps and cravings" },
+        { "p": "Thinking traps show up a lot when you are changing a habit. \"I already slipped, so today doesn't count\" is all-or-nothing thinking. \"I can't cope with this stress without a drink\" is catastrophizing." },
+        { "p": "When you hear a thought like that, name the trap before you act on it. A slip is one event. It is not a verdict on you or on the whole effort." },
+        { "h": "Go easy" },
+        { "p": "You will keep having trap thoughts. The aim is to catch a few more of them, a little sooner. Notice them with curiosity, the way you would notice a weather change." },
+        { "tip": "Listen for the words always, never, everyone, nobody, should, must and can't. They often mark a trap." }
+      ],
+      "tool": "thought-record",
+      "practice": "Catch one trap thought today and write down its name. That is all. You don't need to fix it yet.",
+      "reflect": "Which thinking trap do you fall into most often, and what does it usually sound like in your head?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Unhelpful thinking styles", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Back-from-The-Bluez/Back-from-the-Bluez---05---Unhelpful-Thinking-Styles.pdf" },
+        { "label": "NHS Every Mind Matters: Reframing unhelpful thoughts", "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/" }
+      ]
+    },
+    {
+      "id": "mind-03",
+      "title": "The thought record, step by step",
+      "minutes": 5,
+      "blocks": [
+        { "p": "Yesterday you learned to name a thinking trap. Today you learn what to do next. A thought record is a short written exercise that walks one upsetting thought through a fair hearing." },
+        { "p": "It is a core CBT skill. Writing matters here. On paper, a thought stops looping and holds still long enough to be checked." },
+        { "h": "The steps" },
+        { "steps": [
+          "**Situation.** What happened, where and when? Stick to facts a camera could record.",
+          "**Feeling.** Name the emotion in a word or two, and rate how strong it is from 1 to 10.",
+          "**Hot thought.** Write the thought that stings most, in the exact words your mind used.",
+          "**Trap.** Does it match a thinking trap from the last lesson?",
+          "**Evidence for.** List the facts that support the thought. Facts only, not feelings.",
+          "**Evidence against.** List the facts that don't fit. Ask what you would say to a friend who had this thought.",
+          "**Balanced thought.** Write a new thought that takes both lists into account.",
+          "**Re-rate.** Rate the feeling again from 1 to 10."
+        ] },
+        { "example": "Situation: I texted my friend Sam on Friday and he hasn't replied by Sunday. Feeling: hurt, 7. Hot thought: \"He's sick of me.\" Trap: mind reading. Evidence for: no reply in two days. Evidence against: he told me this week was packed at work, he invited me over last month, and I take days to reply sometimes too. Balanced thought: \"I don't know why he hasn't replied. He's probably busy. I can check in on Tuesday.\" Feeling now: hurt, 3." },
+        { "h": "What a balanced thought is" },
+        { "p": "It is not forced positive thinking. \"Everything is great and Sam loves me\" is no more proven than \"he's sick of me.\" A balanced thought is one you can believe, because it fits all the facts." },
+        { "p": "Sometimes the evidence shows the thought is partly true. Then the balanced thought can include a next step. \"I did miss the deadline. I'll tell my manager today and ask for two more days.\"" },
+        { "h": "What to expect" },
+        { "p": "The feeling may not vanish. A drop from 7 to 4 is a good result. Some days the number won't move, and that is normal. It does not mean you did it wrong." },
+        { "p": "This is a skill that gets quicker with practice. After a while, many people find they can run through the steps in their head." },
+        { "tip": "Do your first few thought records when you are fairly calm, about something from earlier in the day. It is much harder to learn in the middle of a storm." }
+      ],
+      "tool": "thought-record",
+      "practice": "Pick one moment from the last day or two that upset you, and take it through the thought record tool.",
+      "reflect": "What thought has been bothering you most this week, and what would a fair friend say about it?",
+      "sources": [
+        { "label": "NHS Every Mind Matters: Thought record", "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/thought-record/" },
+        { "label": "NHS Every Mind Matters: Reframing unhelpful thoughts", "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/" }
+      ]
+    },
+    {
+      "id": "mind-04",
+      "title": "Calm your body",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Stress is not only in your head. Your shoulders creep up, your jaw sets, your breathing gets short and shallow. A tense body sends your mind the message that something is wrong." },
+        { "p": "You can work on that loop from the body side. Two simple skills are slow breathing and progressive muscle relaxation." },
+        { "h": "Slow breathing" },
+        { "steps": [
+          "Sit with your back supported and both feet flat on the floor, or lie down.",
+          "Let your breath go low into your belly. Don't force it.",
+          "Breathe in gently through your nose, counting up to 5 if that is comfortable.",
+          "Breathe out gently through your mouth, again counting up to 5.",
+          "Keep going for a few minutes. Five minutes is a good target."
+        ] },
+        { "p": "If 5 feels like too much at first, count to 3 or 4. Comfortable and steady matters more than the number. If you start to feel dizzy or lightheaded, stop and let your breathing go back to normal." },
+        { "h": "Progressive muscle relaxation" },
+        { "p": "This means tensing one group of muscles on purpose and then letting go. It teaches you what tension and release feel like, so you can spot tension earlier and drop it." },
+        { "steps": [
+          "Start with your hands. Make fists and hold for about five seconds.",
+          "Let go all at once. Notice the difference for ten seconds or so.",
+          "Move through your body: arms, shoulders, face, stomach, legs and feet.",
+          "Finish by scanning for any leftover tension and letting it soften."
+        ] },
+        { "p": "Tense firmly, not painfully, and stop if anything hurts or cramps. If you have an injury, a sore area, or a condition that affects your muscles or joints, skip that area or just relax it without tensing." },
+        { "example": "Marco gets home from a ten-hour shift with his shoulders up by his ears. The old routine was a beer on the couch. Tonight he sits in the car for five minutes first, breathes slowly, then tenses and drops his shoulders three times. He walks in feeling less wound up, and the beer feels less urgent." },
+        { "h": "What the evidence says" },
+        { "p": "Relaxation skills like these are generally considered safe for healthy people, and studies suggest they may help with stress and anxiety. Much of the research is early or limited, so nobody can promise how much they will help you." },
+        { "p": "A few people feel more anxious when they focus on their body. If that happens to you, stop and try something else, like a walk. If you have epilepsy, a mental health condition or a history of trauma, check with a doctor or therapist before you practice these." },
+        { "tip": "Practice once a day when you are already fairly calm. It is easier to use a skill under pressure when you have practiced it." }
+      ],
+      "tool": "muscle-relax",
+      "practice": "Try the muscle relaxation tool once today, at a time when nothing is wrong.",
+      "reflect": "Where does stress show up first in your body, and what does that spot feel like right now?",
+      "sources": [
+        { "label": "NHS: Breathing exercises for stress", "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" },
+        { "label": "NCCIH: Relaxation techniques, what you need to know", "url": "https://www.nccih.nih.gov/health/relaxation-techniques-what-you-need-to-know" }
+      ]
+    },
+    {
+      "id": "mind-05",
+      "title": "Grounding when anxiety spikes",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Sometimes anxiety doesn't build slowly. It spikes. Your heart pounds, your thoughts race ahead to everything that could go wrong, and you feel pulled out of the room you are in." },
+        { "p": "In that moment, a thought record is too much to ask. You need something simpler. Grounding means bringing your attention back to what is around you right now." },
+        { "h": "The 5-4-3-2-1 exercise" },
+        { "p": "Start with one or two slow breaths. Then work down through your senses:" },
+        { "steps": [
+          "**5 things you can see.** A crack in the ceiling, a blue pen, the light on the wall.",
+          "**4 things you can touch.** Your feet in your shoes, the chair under you, the fabric of your sleeve.",
+          "**3 things you can hear.** Traffic, a fan, someone talking down the hall.",
+          "**2 things you can smell.** Coffee, soap, the air outside.",
+          "**1 thing you can taste.** Gum, toothpaste, or just the inside of your mouth."
+        ] },
+        { "p": "Go slowly, and name each thing in your head or out loud. If you can't find a smell or a taste, name one you like. The exact count doesn't matter. Paying attention is the point." },
+        { "example": "Tasha is at her desk when an email arrives titled \"We need to talk about the budget.\" Her chest tightens and her hand goes to the vape in her pocket. She stops and looks around. Monitor, plant, mug, window, stapler. Desk edge, chair arm, cool glass, her own sleeve. By the time she gets to sounds, her breathing has slowed. She opens the email. It is a meeting invite." },
+        { "h": "An honest note on the evidence" },
+        { "p": "This exercise is widely taught by clinics and health services. As far as we know, it has not been tested much in studies on its own, so nobody can say how well it works. Think of it as a practical way to steady yourself for a few minutes, not as a treatment for anxiety." },
+        { "p": "If it helps you, use it. If it doesn't, slow breathing or a short walk may suit you better. If you have chest pain or trouble breathing and you are not sure it is anxiety, call 911." },
+        { "h": "Other quick ways to ground" },
+        { "list": [
+          "Press your feet into the floor and notice the pressure.",
+          "Hold something cold, or run cool water over your hands.",
+          "Describe the room to yourself in plain detail, like a reporter."
+        ] },
+        { "p": "Grounding is also useful when a craving hits. A craving pulls your attention to one thing. Grounding widens it again, and that can buy you a few minutes to choose." },
+        { "tip": "If you get sudden waves of intense fear that keep coming back, tell a doctor, because help is available." }
+      ],
+      "tool": "grounding",
+      "practice": "Run the grounding tool once now, while you are calm, so you know the steps when you need them.",
+      "reflect": "When did anxiety last spike for you, and what was happening around you at the time?",
+      "sources": [
+        { "label": "University of Rochester Medical Center: 5-4-3-2-1 coping technique for anxiety", "url": "https://www.urmc.rochester.edu/behavioral-health-partners/bhp-blog/april-2018/5-4-3-2-1-coping-technique-for-anxiety" }
+      ]
+    },
+    {
+      "id": "mind-06",
+      "title": "Worry time",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Worry has no office hours. It turns up in the shower, in meetings, and at 2 a.m. Telling yourself to stop worrying rarely works." },
+        { "p": "Worry time takes a different approach. You don't ban worry. You give it an appointment." },
+        { "h": "How it works" },
+        { "steps": [
+          "**Pick a slot.** Choose 10 to 20 minutes at the same time and place each day. Not in bed, and not right before sleep.",
+          "**Postpone.** When a worry pops up during the day, note it in a few words. Tell yourself, \"I'll think about that at 6.\"",
+          "**Come back to now.** Turn your attention to what you were doing. The worry will return. Note it and postpone it again.",
+          "**Keep the appointment.** At worry time, go through your list. When the time is up, stop."
+        ] },
+        { "h": "What to do in worry time" },
+        { "p": "Some worries will have faded by the time you get to them. Cross those off. For the rest, ask one question: is any part of this in my control?" },
+        { "list": [
+          "**If yes,** decide on one next step, and when you will do it. Make it small and specific.",
+          "**If no,** say so plainly. \"I can't control this.\" Then let it be and move to the next one."
+        ] },
+        { "quote": "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things.", "by": "Marcus Aurelius", "work": "Meditations, Book VII", "translator": "George Long" },
+        { "example": "Renee keeps thinking about her credit card balance during work. Each time, she writes \"card\" on a sticky note and goes back to her task. At 6 p.m. she sits at the kitchen table. In her control: what she spends this week, and calling the card company. Not in her control: the interest already charged. Next step: check the balance and set up a $50 payment tonight. Then she closes the notebook." },
+        { "h": "Does it work?" },
+        { "p": "A 2024 analysis pooled seven trials. People who postponed their worries worried a little less often, and for less time, than people who only kept track of them. The effects were small, and long-term studies are still missing." },
+        { "p": "So treat it as an experiment. Try it for a week and see what you notice." },
+        { "h": "If you can't postpone" },
+        { "p": "That is common at first. You are not trying to block the thought. You are choosing not to follow it right now. Each time you note it and return to your task, you are practicing the skill." },
+        { "tip": "If a worry is about something you can fix in two minutes, just fix it. Worry time is for the ones that loop." }
+      ],
+      "tool": "worry-time",
+      "practice": "Choose your worry slot for today. Until then, jot each worry down in a few words and postpone it.",
+      "reflect": "Which worry takes up the most room in your head right now, and what part of it, if any, is in your control?",
+      "sources": [
+        { "label": "NHS Every Mind Matters: Tackling your worries", "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/" },
+        { "label": "Centre for Clinical Interventions: Postpone your worry", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Generalised-Anxiety/Generalised-Anxiety---Information-Sheets/Generalised-Anxiety-Information-Sheet---05---Postpone-your-Worry.pdf" },
+        { "label": "Dippel, Brosschot and Verkuil (2024): Effects of worry postponement on daily worry, a meta-analysis", "url": "https://link.springer.com/article/10.1007/s41811-023-00193-x" }
+      ]
+    },
+    {
+      "id": "mind-07",
+      "title": "When you feel low, do one small thing",
+      "minutes": 4,
+      "blocks": [
+        { "p": "When your mood is low, you do less. You cancel plans, skip the walk and let the dishes pile up. That makes sense, because everything takes more effort." },
+        { "p": "But doing less brings less enjoyment and less sense of getting anywhere. Your mood drops further, and you do even less. It is a loop, and it can tighten quietly." },
+        { "h": "Action first, motivation second" },
+        { "p": "Most people wait to feel better before they do things. When you are low, it often works the other way around. You act first, and the motivation follows." },
+        { "p": "This approach is called behavioral activation, and therapists use it as a treatment for depression. A Cochrane review found that it may work better than usual care, and found no difference between it and CBT. The reviewers had limited confidence in the evidence, and most results were short-term." },
+        { "p": "What you do here is a small self-help version, not that treatment. It is a skill for low days, not a cure for depression." },
+        { "h": "Two kinds of activity" },
+        { "list": [
+          "**Pleasure:** things you enjoy, or used to enjoy. Music, a hot shower, time outside, a call with a friend.",
+          "**Achievement:** things that give a sense of getting something done. Paying one bill, washing a few plates, replying to one email."
+        ] },
+        { "p": "You need some of each. Low mood shrinks both, and both help to rebuild it." },
+        { "h": "Make it small" },
+        { "p": "The step should fit the energy you have today, not the energy you wish you had. If \"clean the kitchen\" feels too heavy, wash five plates. If a walk feels too far, stand outside the door for two minutes." },
+        { "steps": [
+          "Rate your mood from 1 to 10.",
+          "Choose one small thing you can do in the next hour or so.",
+          "Decide exactly when.",
+          "Do it, even if you don't feel like it.",
+          "Rate your mood again."
+        ] },
+        { "example": "It is Saturday and Andre has been on the couch since he woke up. Mood: 3. Everything he thinks of sounds exhausting. He picks the smallest thing on his list: walk to the mailbox at 11:00. He goes. The air is cold and the neighbor waves. Mood after: 4. Not a big change, but he is up, so he puts in a load of laundry." },
+        { "h": "Treat it as an experiment" },
+        { "p": "Your mood may rise a point, or not at all. You may not enjoy things as much as you used to. That is common when you are low, and it doesn't mean the step was wasted." },
+        { "p": "If you can't manage a step today, that is not a failure. Low mood is not laziness, and nobody can simply snap out of it." },
+        { "p": "Look at the pattern over a week or two. Which activities tend to help, even a little? Do more of those." },
+        { "tip": "If you have felt low most days for two weeks or more, or have lost interest in things you usually like, please talk with a doctor. Small steps can help, but you may need more than self-help. If you have thoughts of suicide or of hurting yourself, call or text 988." }
+      ],
+      "tool": "small-step",
+      "practice": "Use the small step tool to plan one thing to do in the next hour. Afterward, notice how you feel.",
+      "reflect": "What is one small thing you have stopped doing that used to lift your mood, even a little?",
+      "sources": [
+        { "label": "Centre for Clinical Interventions: Behavioural strategies for managing depression", "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer-Modules/Back-from-The-Bluez/Back-from-the-Bluez---02---Behavioural-Strategies.pdf" },
+        { "label": "Cochrane: Behavioural activation therapy for depression", "url": "https://www.cochrane.org/about-us/news/featured-reviews-behavioural-activation-therapy-depression" },
+        { "label": "NIMH: Depression", "url": "https://www.nimh.nih.gov/health/publications/depression" }
+      ]
+    },
+    {
+      "id": "mind-08",
+      "title": "Talk to yourself like a friend",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Picture a friend who tells you they slipped. They drank after three weeks off, or lost their temper, or overspent again. What would you say to them?" },
+        { "p": "Now think about what you say to yourself when you do the same thing. For many people the two voices are nothing alike. The second one is harsher than anything they would say out loud to another person." },
+        { "h": "What self-compassion is" },
+        { "p": "Self-compassion means treating yourself with the same care you would give a friend who is struggling. Kristin Neff, a psychologist who studies it, describes three parts:" },
+        { "list": [
+          "**Self-kindness.** Being warm and supportive with yourself when you fail or hurt, in place of harsh self-criticism.",
+          "**Common humanity.** Remembering that everyone struggles and gets things wrong. You are not the only one.",
+          "**Mindfulness.** Seeing your pain clearly, without pushing it away and without blowing it up."
+        ] },
+        { "h": "What it is not" },
+        { "p": "It is not letting yourself off the hook. A good friend doesn't say \"it doesn't matter.\" A good friend says \"that was rough, and you can still turn it around.\" You can hold yourself to a standard and be kind in the same breath." },
+        { "p": "It is not self-pity either. Self-pity says \"poor me, nobody has it this bad.\" Common humanity says \"this is hard, and lots of people know this feeling.\"" },
+        { "h": "Why it matters when you are changing habits" },
+        { "p": "Harsh self-talk feels like discipline, but notice what it leads to. Shame is painful, and many of us soothe pain with the very habit we are trying to change. A kinder voice can make it easier to look at a slip honestly and get back on track." },
+        { "example": "Lena vaped at a party after nine days without. Her first thought on the drive home: \"I'm pathetic. I can't do anything right.\" She tries the friend test. To a friend she would say: \"Nine days is the longest you've gone. Parties are a hard trigger. What would help next time?\" She says it to herself, out loud, in the car. She still feels disappointed, but she doesn't buy a new pod on the way home." },
+        { "h": "A three-line practice" },
+        { "steps": [
+          "**Name it.** \"This is really hard right now.\"",
+          "**Connect it.** \"Struggling is part of being human. Other people feel this too.\"",
+          "**Be kind.** \"What do I need right now? What would I say to a friend?\""
+        ] },
+        { "p": "It may feel awkward or fake at first, especially if the critical voice has been with you for years. Feeling awkward doesn't mean it isn't working. It takes practice, like any other skill." },
+        { "tip": "Some people find it easier to take the friend's point of view if they use their own name: \"Okay, Sam, that was a rough day.\"" }
+      ],
+      "tool": "self-compassion",
+      "practice": "The next time you catch yourself being harsh with yourself, stop and ask: what would I say to a friend right now? Then say that.",
+      "reflect": "What do you say to yourself after a slip or a mistake, and how is it different from what you would say to a friend?",
+      "sources": [
+        { "label": "Kristin Neff: What is self-compassion?", "url": "https://self-compassion.org/what-is-self-compassion/" }
+      ]
+    },
+    {
+      "id": "mind-09",
+      "title": "Sleep basics",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Sleep and mood feed each other. After a bad night, small problems look bigger and your patience runs out sooner. Worry and low mood can then make the next night harder too." },
+        { "p": "You can't force sleep, but you can set up good conditions for it. Most adults need at least seven hours a night." },
+        { "h": "Keep a steady schedule" },
+        { "p": "Go to bed and get up at about the same time every day, weekends included. Try to keep the difference within an hour. Late nights and long weekend sleep-ins can throw off your body clock." },
+        { "p": "If a fixed bedtime feels out of reach, start with the alarm. You can't make yourself fall asleep, but you can choose when you get up. Spend some time outside in daylight when you can." },
+        { "h": "Caffeine" },
+        { "p": "Caffeine is a stimulant, and its effects can last up to eight hours. A coffee or energy drink at 3 p.m. can still be working at bedtime. Try keeping caffeine to the morning and see what changes." },
+        { "h": "Alcohol and nicotine" },
+        { "p": "A drink may make you drowsy at first, but alcohol can leave you sleeping worse later in the night. Avoid it close to bedtime. If you rely on a drink to fall asleep, that is worth changing, and worth raising with a doctor if it is hard to stop." },
+        { "p": "Nicotine is a stimulant too. If you vape or smoke, the last hours before bed are a good place to start cutting back." },
+        { "h": "Screens and light" },
+        { "p": "Bright light from phones, TVs and laptops can signal your brain that it is time to be awake. Put screens away at least 30 minutes before bed. Charging your phone outside the bedroom makes that easier." },
+        { "h": "Build a wind-down" },
+        { "p": "Use the last hour for quiet things. Dim the lights. Take a warm bath or shower, read, stretch, or do the breathing and muscle relaxation from lesson 4. Keep your bedroom cool, dark and quiet." },
+        { "p": "If worries show up in bed, that is a sign to use worry time earlier in the evening. Keep a notepad by the bed, write the worry down in a few words, and leave it for tomorrow's slot." },
+        { "example": "Jordan was falling asleep at 1 a.m. and dragging through work. He changed three things: alarm at 6:45 every day, last coffee at noon, and phone on the kitchen charger at 10:15. The first few nights were rough. By the second week he was asleep before midnight most nights, and the 3 p.m. energy drink was easier to skip." },
+        { "h": "When to get help" },
+        { "p": "If you have tried these habits for a few weeks and still struggle to fall asleep or stay asleep, see a doctor. The same goes if you are very sleepy in the daytime. Sleep problems are common, and a doctor can help you work out what is going on." },
+        { "tip": "Change one thing at a time. A steady wake time is a simple place to start." }
+      ],
+      "practice": "Pick your wake time for the next seven days and set the alarm now. Choose one more change, such as a caffeine cutoff.",
+      "reflect": "What most often gets in the way of your sleep: caffeine, alcohol, screens, worry, or your schedule? What is one change you could try this week?",
+      "sources": [
+        { "label": "NHLBI: Healthy sleep habits", "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits" },
+        { "label": "CDC: About sleep", "url": "https://www.cdc.gov/sleep/about/index.html" },
+        { "label": "NHS Every Mind Matters: Sleep problems", "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/" }
+      ]
+    },
+    {
+      "id": "mind-10",
+      "title": "When and how to get help",
+      "minutes": 5,
+      "blocks": [
+        { "p": "The skills in this area are worth having, and they have limits. Sometimes what you are dealing with needs more than an app, and seeing that clearly is a strength." },
+        { "p": "Getting help is not a sign that self-help failed. Plenty of people use both together." },
+        { "h": "If you are in crisis" },
+        { "p": "If you are thinking about suicide or about hurting yourself, call or text **988** now. It is the 988 Suicide & Crisis Lifeline. It is free, and a trained counselor answers 24 hours a day. If your life or someone else's is in danger, call **911**." },
+        { "h": "Signs it is time to talk to someone" },
+        { "list": [
+          "Low mood, or loss of interest in things you usually enjoy, most days for two weeks or more",
+          "Worry or fear that is hard to control and keeps getting in the way",
+          "Trouble doing your job, looking after yourself, or keeping up with people",
+          "Big changes in sleep, appetite or energy that don't pass",
+          "Leaning harder on alcohol, nicotine or other substances to cope",
+          "Feeling hopeless, or having thoughts of death or suicide"
+        ] },
+        { "p": "This list is not a test and can't tell you what is going on. Only a professional who talks with you can do that. It is just a guide to when a conversation is worth having." },
+        { "h": "Where to start" },
+        { "list": [
+          "**Your regular doctor.** They can check for physical causes, talk through options and refer you on.",
+          "**Your insurance plan.** Call the number on your card or use the website to find in-network therapists.",
+          "**Your workplace.** Many employers have an Employee Assistance Program with free, confidential sessions.",
+          "**FindTreatment.gov.** A federal site for finding mental health and substance use services near you.",
+          "**Your state or county health department.** They can point you to low-cost local services."
+        ] },
+        { "h": "Questions to ask a therapist" },
+        { "list": [
+          "Have you worked with people dealing with what I'm dealing with?",
+          "What approach do you use, and what would our sessions look like?",
+          "How long does it usually take, and how will we know it is working?",
+          "What do you charge? Do you take my insurance or offer a sliding scale?"
+        ] },
+        { "h": "What to expect" },
+        { "p": "A first conversation is a chance to explain what is going on, hear how treatment would work, and see whether you feel comfortable with the person. Ask what the goals would be for you. Some therapies, such as CBT, teach skills like the ones in this area." },
+        { "p": "Fit matters. You should feel you can trust the person and talk openly. If it isn't helping after a fair try, say so. If that doesn't change things, it is fine to look for someone else." },
+        { "example": "Chris had felt flat for over a month and was drinking more to get to sleep. He kept telling himself it wasn't bad enough to bother anyone. Then he booked a regular checkup and said one sentence: \"I've been feeling low for weeks and it's not lifting.\" His doctor asked some questions, ran a blood test, and gave him the names of two therapists covered by his plan." },
+        { "p": "You don't need to have the right words. One honest sentence is enough to start." },
+        { "tip": "Save 988 in your phone contacts now. It takes ten seconds, and it is there for you or for someone you care about." }
+      ],
+      "practice": "Save 988 in your contacts. If any of the signs above fit you, write down the one sentence you would say to a doctor.",
+      "reflect": "Who could you talk to if things got harder, and what has made it difficult to ask for help in the past?",
+      "sources": [
+        { "label": "NIMH: Help for mental illnesses", "url": "https://www.nimh.nih.gov/health/find-help" },
+        { "label": "NIMH: Psychotherapies", "url": "https://www.nimh.nih.gov/health/topics/psychotherapies" },
+        { "label": "NIMH: Depression", "url": "https://www.nimh.nih.gov/health/publications/depression" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "thought-record",
+      "title": "Thought record",
+      "icon": "📝",
+      "summary": "Check an upsetting thought and write a more balanced one",
+      "minutes": 8,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "situation",
+          "title": "What happened?",
+          "help": "Just the facts: where you were, who was there, what was said or done.",
+          "placeholder": "For example: my manager asked to see me tomorrow and didn't say why",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "feeling",
+          "title": "What did you feel?",
+          "help": "One or two words, such as anxious, sad, ashamed, hurt or angry.",
+          "placeholder": "For example: anxious",
+          "long": false
+        },
+        {
+          "type": "scale",
+          "key": "before",
+          "title": "How strong is the feeling?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Barely there", "5": "Strong", "10": "Overwhelming" },
+          "advice": [
+            { "upTo": 4, "text": "Good. You are calm enough to look at this clearly." },
+            { "upTo": 7, "text": "That is a strong feeling. Take three slow breaths, then carry on." },
+            { "upTo": 10, "text": "That is a lot to carry. Try the grounding tool first and come back when it has eased a little. If you feel unsafe, call or text 988." }
+          ]
+        },
+        {
+          "type": "text",
+          "key": "thought",
+          "title": "What is the hot thought?",
+          "help": "The thought that stings most. Write it exactly as it sounds in your head.",
+          "placeholder": "For example: I'm about to be fired",
+          "long": true
+        },
+        {
+          "type": "choice",
+          "key": "trap",
+          "title": "Does it match a thinking trap?",
+          "options": [
+            "All-or-nothing: perfect or ruined",
+            "Catastrophizing: jumping to the worst case",
+            "Mind reading: assuming what others think",
+            "Should statements: rigid rules for me or others",
+            "Overgeneralizing: always, never, everyone",
+            "Emotional reasoning: I feel it, so it's true",
+            "None of these",
+            "Not sure"
+          ],
+          "multi": true,
+          "other": false
+        },
+        {
+          "type": "text",
+          "key": "for",
+          "title": "Evidence for the thought",
+          "help": "Facts only. What would hold up if you had to prove it?",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "against",
+          "title": "Evidence against the thought",
+          "help": "Facts that don't fit, other explanations, times it wasn't true. What would you say to a friend who thought this?",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "balanced",
+          "title": "A more balanced thought",
+          "help": "Not forced positive thinking. A thought that fits all the facts and that you can believe. It can include a next step.",
+          "placeholder": "For example: I don't know what the meeting is about. My last review was good. I'll find out tomorrow.",
+          "long": true
+        },
+        {
+          "type": "scale",
+          "key": "after",
+          "title": "How strong is the feeling now?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Barely there", "5": "Strong", "10": "Overwhelming" },
+          "advice": [
+            { "upTo": 4, "text": "That is a manageable level. Keep the balanced thought handy. You may need it again." },
+            { "upTo": 7, "text": "Still there, and that's okay. Any drop counts. A body skill like slow breathing or a short walk can help with the rest." },
+            { "upTo": 10, "text": "Still very strong. Some feelings don't shift with thinking alone. Try grounding or muscle relaxation, or reach out to someone you trust. If you feel unsafe, call or text 988." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grounding",
+      "title": "5-4-3-2-1 grounding",
+      "icon": "🖐️",
+      "summary": "Use your five senses to come back to the present",
+      "minutes": 3,
+      "save": "none",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Start here",
+          "text": "Put both feet on the floor. Take one slow breath in and a longer breath out. You are going to look around and name what you notice, one sense at a time. There is no rush."
+        },
+        {
+          "type": "info",
+          "title": "5 things you can see",
+          "text": "Look around and name five things. Pick small details: a mark on the wall, the color of a mug, light on the floor."
+        },
+        {
+          "type": "info",
+          "title": "4 things you can touch",
+          "text": "Notice four things you can feel. Your feet in your shoes, the chair under you, your sleeve, the phone in your hand."
+        },
+        {
+          "type": "info",
+          "title": "3 things you can hear",
+          "text": "Listen for three sounds outside your own body. Traffic, a fan, voices, a clock."
+        },
+        {
+          "type": "info",
+          "title": "2 things you can smell",
+          "text": "Find two smells. Coffee, soap, fresh air. If you can't smell anything, name two smells you like."
+        },
+        {
+          "type": "info",
+          "title": "1 thing you can taste",
+          "text": "Notice one taste. Gum, toothpaste, your last drink. If there is nothing, take a sip of water and notice that."
+        },
+        {
+          "type": "timer",
+          "title": "Breathe slowly for a minute",
+          "seconds": 60,
+          "text": "Follow the circle. Breathe in gently through your nose and out slowly through your mouth. Keep your feet on the floor.",
+          "breathe": true
+        },
+        {
+          "type": "info",
+          "title": "Check in",
+          "text": "Notice how you feel now compared with a few minutes ago. If you are still very anxious, go through the senses once more or take a short walk. If you have chest pain or trouble breathing and are not sure it is anxiety, call 911. If you feel unsafe, call or text 988."
+        }
+      ]
+    },
+    {
+      "id": "muscle-relax",
+      "title": "Muscle relaxation",
+      "icon": "💆",
+      "summary": "Tense and release each muscle group to let go of tension",
+      "minutes": 8,
+      "save": "none",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Get comfortable",
+          "text": "Sit or lie down somewhere quiet. For each step, tense the muscles firmly for about five seconds, then let go all at once and rest for about ten seconds. Tense firmly, never to the point of pain. Skip any area that is injured or sore, and stop if anything hurts or cramps. If focusing on your body makes you feel more anxious, stop and do something else, like a short walk."
+        },
+        {
+          "type": "info",
+          "title": "Hands and arms",
+          "text": "Make two fists and bend your arms to tighten them. Hold for five seconds. Let go. Feel your hands and arms go heavy and loose."
+        },
+        {
+          "type": "info",
+          "title": "Shoulders and neck",
+          "text": "Lift your shoulders up toward your ears. Hold for five seconds. Drop them. Notice the space between your shoulders and your ears."
+        },
+        {
+          "type": "info",
+          "title": "Face and jaw",
+          "text": "Scrunch your whole face: eyes shut tight, nose wrinkled, lips pressed together. Hold for five seconds. Release. Let your jaw hang a little and your forehead smooth out."
+        },
+        {
+          "type": "info",
+          "title": "Chest and stomach",
+          "text": "Take a breath in and tighten your stomach, as if bracing. Hold for five seconds. Breathe out and let your belly go soft."
+        },
+        {
+          "type": "info",
+          "title": "Legs",
+          "text": "Straighten your legs and tighten your thighs. Hold for five seconds. Release. Let your legs sink into the chair or floor."
+        },
+        {
+          "type": "info",
+          "title": "Feet",
+          "text": "Curl your toes downward. Hold for five seconds, and ease off sooner if you feel a cramp starting. Release and let your feet go limp."
+        },
+        {
+          "type": "timer",
+          "title": "Rest and breathe",
+          "seconds": 120,
+          "text": "Stay still and breathe slowly with the circle. Scan from head to toe. Wherever you find leftover tension, let it soften as you breathe out.",
+          "breathe": true
+        },
+        {
+          "type": "info",
+          "title": "Come back slowly",
+          "text": "Wiggle your fingers and toes, stretch, and get up when you are ready. Notice which area was tightest. That is where your stress tends to sit, and where to check first next time."
+        }
+      ]
+    },
+    {
+      "id": "worry-time",
+      "title": "Worry time",
+      "icon": "🗓️",
+      "summary": "List your worries, sort what you can control, pick a next step",
+      "minutes": 15,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "info",
+          "title": "This is your worry slot",
+          "text": "For the next 10 to 20 minutes, worrying is allowed. Get it all out, sort it, then stop. Avoid doing this in bed or right before sleep."
+        },
+        {
+          "type": "list",
+          "key": "worries",
+          "title": "What are you worried about?",
+          "help": "A few words each. Include the ones you postponed today. Leave off any that no longer bother you.",
+          "placeholder": "For example: credit card balance",
+          "min": 1,
+          "max": 8
+        },
+        {
+          "type": "text",
+          "key": "control",
+          "title": "What is in your control?",
+          "help": "Go through your list. For each worry, write what you can do something about, if anything.",
+          "placeholder": "For example: card balance - I can control what I spend this week and I can call the card company",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "letgo",
+          "title": "What is not in your control?",
+          "help": "Name the parts you can't change. Saying so plainly can make them easier to set down.",
+          "placeholder": "For example: the interest already charged, what other people decide",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "step",
+          "title": "One next step",
+          "help": "Pick the worry that matters most and choose one small action. Say what you will do and when.",
+          "placeholder": "For example: tonight at 8, check the balance and set up a $50 payment",
+          "long": false
+        },
+        {
+          "type": "info",
+          "title": "Close the list",
+          "text": "Worry time is over for today. If a worry comes back later, tell yourself: \"I've dealt with that for today. It can wait for tomorrow's slot.\" Then turn your attention to something else."
+        }
+      ]
+    },
+    {
+      "id": "small-step",
+      "title": "One small step",
+      "icon": "👣",
+      "summary": "Feeling low? Plan one small thing you can do in the next hour",
+      "minutes": 3,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "scale",
+          "key": "before",
+          "title": "How is your mood right now?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Very low", "5": "So-so", "10": "Great" },
+          "advice": [
+            { "upTo": 2, "text": "That is a heavy place to be. Pick the smallest step on the next screen. If you are having thoughts of suicide or of hurting yourself, call or text 988 now." },
+            { "upTo": 5, "text": "Low or flat. You don't have to feel like doing anything. Pick something small and let the action come first." },
+            { "upTo": 10, "text": "Doing okay. A small step now can help keep it that way." }
+          ]
+        },
+        {
+          "type": "choice",
+          "key": "activity",
+          "title": "Pick one small thing",
+          "options": [
+            "Walk for five minutes",
+            "Step outside for fresh air",
+            "Take a shower",
+            "Drink a glass of water",
+            "Wash a few dishes",
+            "Tidy one small area",
+            "Text or call someone",
+            "Put on music I like",
+            "Stretch for two minutes",
+            "Reply to one message or pay one bill"
+          ],
+          "multi": false,
+          "other": true
+        },
+        {
+          "type": "text",
+          "key": "when",
+          "title": "When will you do it?",
+          "help": "Be exact. Now is a fine answer.",
+          "placeholder": "For example: right now, or at 11:00",
+          "long": false
+        },
+        {
+          "type": "text",
+          "key": "notice",
+          "title": "What do you notice as you plan it?",
+          "help": "Optional. Anything at all: how hard it feels to start, what might get in the way, what would make it easier.",
+          "long": true
+        },
+        {
+          "type": "info",
+          "title": "Save it, then go",
+          "text": "Your step is planned. The next screen is optional and is only for when you have already done your step. If you haven't yet, leave it blank and tap Save to journal. Then put the phone down and do your one thing. It doesn't have to be done well or feel good."
+        },
+        {
+          "type": "scale",
+          "key": "after",
+          "title": "Already did it? How is your mood now?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Very low", "5": "So-so", "10": "Great" },
+          "advice": [
+            { "upTo": 2, "text": "Still very low. You did the step anyway, and that counts. Please reach out to someone today. If you are having thoughts of suicide or of hurting yourself, call or text 988." },
+            { "upTo": 5, "text": "Even a small shift, or none, is useful to know. You acted without waiting to feel ready. Is there one more small thing you could do?" },
+            { "upTo": 10, "text": "Good. Remember what you did. It is something you can use again." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-compassion",
+      "title": "Self-compassion break",
+      "icon": "🤝",
+      "summary": "Talk to yourself the way you would talk to a good friend",
+      "minutes": 5,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "hard",
+          "title": "What is hard right now?",
+          "help": "Say it plainly, without judging it. Include how it feels.",
+          "placeholder": "For example: I slipped after nine days and I feel ashamed",
+          "long": true
+        },
+        {
+          "type": "info",
+          "title": "This is part of being human",
+          "text": "Everyone struggles, slips and gets things wrong. Right now, many other people are feeling something very close to this. You are not alone in it, and it doesn't mean something is wrong with you. Take one slow breath before you go on."
+        },
+        {
+          "type": "text",
+          "key": "friend",
+          "title": "What would you say to a friend?",
+          "help": "Imagine a good friend told you exactly this. Write what you would say to them, in the tone you would use.",
+          "placeholder": "For example: nine days is real progress. One night doesn't erase it.",
+          "long": true
+        },
+        {
+          "type": "info",
+          "title": "Now say it to yourself",
+          "text": "Read back what you wrote, slowly, as if it were written to you. It may feel awkward. That is fine."
+        },
+        {
+          "type": "choice",
+          "key": "kind",
+          "title": "One kind thing to do for yourself",
+          "options": [
+            "Rest for a while",
+            "Eat a proper meal",
+            "Take a walk or get outside",
+            "Take a warm shower or bath",
+            "Call or text someone who cares",
+            "Go to bed on time tonight",
+            "Do something I enjoy for 20 minutes",
+            "Let today be enough and start fresh tomorrow"
+          ],
+          "multi": false,
+          "other": true
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "mind-p01", "text": "How are you feeling this morning, in one or two words? What might that feeling be telling you?", "when": "morning", "tags": ["feelings", "mind"] },
+    { "id": "mind-p02", "text": "What is on your mind as the day starts? Which part of it is in your control today?", "when": "morning", "tags": ["feelings", "worry", "mind"] },
+    { "id": "mind-p03", "text": "What is one small thing you can do today that would be good for your mood?", "when": "morning", "tags": ["growth", "mood", "mind"] },
+    { "id": "mind-p04", "text": "How did you sleep, and how is that shaping the way things look this morning?", "when": "morning", "tags": ["feelings", "sleep", "mind"] },
+    { "id": "mind-p05", "text": "What is likely to be the hardest moment of today? Which skill could you have ready for it?", "when": "morning", "tags": ["growth", "planning", "mind"] },
+    { "id": "mind-p06", "text": "What would being a good friend to yourself look like today?", "when": "morning", "tags": ["growth", "self-compassion", "mind"] },
+    { "id": "mind-p07", "text": "What was the strongest feeling you had today? What happened just before it, and what did you tell yourself?", "when": "evening", "tags": ["feelings", "thoughts", "mind"] },
+    { "id": "mind-p08", "text": "Did you catch a thinking trap today? What was the thought, and what would a more balanced version be?", "when": "evening", "tags": ["growth", "thoughts", "mind"] },
+    { "id": "mind-p09", "text": "What did you do today that gave you a little pleasure or a sense of getting something done?", "when": "evening", "tags": ["feelings", "mood", "mind"] },
+    { "id": "mind-p10", "text": "Which worry kept coming back today? Is there one next step you can take, or is it one to set down?", "when": "evening", "tags": ["feelings", "worry", "mind"] },
+    { "id": "mind-p11", "text": "Where did you carry tension in your body today? What helped, or what might help tomorrow?", "when": "evening", "tags": ["feelings", "body", "mind"] },
+    { "id": "mind-p12", "text": "Were you hard on yourself today? Write what you would say to a friend in the same spot.", "when": "evening", "tags": ["growth", "self-compassion", "mind"] },
+    { "id": "mind-p13", "text": "What is one thing from today you can leave here on the page, so it doesn't come to bed with you?", "when": "evening", "tags": ["feelings", "sleep", "mind"] },
+    { "id": "mind-p14", "text": "What went a little better today than it would have a month ago?", "when": "evening", "tags": ["growth", "progress", "mind"] },
+    { "id": "mind-p15", "text": "When your mood drops, what are the first signs? What do you tend to stop doing?", "when": "any", "tags": ["feelings", "mood", "mind"] },
+    { "id": "mind-p16", "text": "Which \"should\" do you use on yourself most often? How would it sound as a wish and not a rule?", "when": "any", "tags": ["growth", "thoughts", "mind"] },
+    { "id": "mind-p17", "text": "What do you reach for when you are stressed? What need is it meeting, and what else could meet that need?", "when": "any", "tags": ["feelings", "habits", "mind"] },
+    { "id": "mind-p18", "text": "Describe a time you got through something hard. What helped you then that could help you now?", "when": "any", "tags": ["growth", "strengths", "mind"] },
+    { "id": "mind-p19", "text": "What does your inner critic say most often? Whose voice does it sound like?", "when": "any", "tags": ["feelings", "self-compassion", "mind"] },
+    { "id": "mind-p20", "text": "Which activities reliably lift your mood, even a little? How could you fit one more of them into this week?", "when": "any", "tags": ["growth", "mood", "mind"] },
+    { "id": "mind-p21", "text": "What are you worried about that is outside your control? What would it be like to stop trying to solve it?", "when": "any", "tags": ["feelings", "worry", "mind"] },
+    { "id": "mind-p22", "text": "Who are the people you could talk to when things get hard? What makes it easy or hard to reach out to them?", "when": "any", "tags": ["growth", "support", "mind"] },
+    { "id": "mind-p23", "text": "Which skill from this area has helped you most so far, and when did you last use it?", "when": "any", "tags": ["growth", "progress", "mind"] }
+  ],
+  "quotes": [
+    {
+      "id": "q-mind-epictetus-01",
+      "text": "Men are disturbed not by the things which happen, but by the opinions about the things",
+      "by": "Epictetus",
+      "work": "Encheiridion, V",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    },
+    {
+      "id": "q-mind-epictetus-02",
+      "text": "Of things some are in our power, and others are not.",
+      "by": "Epictetus",
+      "work": "Encheiridion, I",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    },
+    {
+      "id": "q-mind-marcus-01",
+      "text": "Let not future things disturb thee, for thou wilt come to them, if it shall be necessary, having with thee the same reason which now thou usest for present things.",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book VII",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VII"
+    },
+    {
+      "id": "q-mind-marcus-02",
+      "text": "Do not disturb thyself by thinking of the whole of thy life.",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book VIII",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VIII"
+    },
+    {
+      "id": "q-mind-marcus-03",
+      "text": "Constantly then give to thyself this retreat, and renew thyself",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book IV",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_IV"
+    }
+  ]
+}

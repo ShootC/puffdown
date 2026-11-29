@@ -1,0 +1,541 @@
+{
+  "id": "philosophy",
+  "title": "Philosophy and ethics",
+  "icon": "🏛️",
+  "summary": "Old, tested ideas for choosing well and becoming who you want to be",
+  "intro": "Long before self-help, people asked the same questions you are asking now: how do I stay steady, what do I really need, and what kind of person do I want to be? These 12 short lessons take the most useful answers from the Stoics, Aristotle, Epicurus and Socrates and turn them into things you can do today. Read about one a day and try the tools as you go.",
+  "safety": "These ideas can steady you, but they don't replace professional help, and accepting what you can't control never means putting up with abuse or danger. If life feels hopeless or too heavy to carry, please talk with a doctor or counselor, or call or text 988 at any time. If someone is hurting or threatening you, call 911 or the National Domestic Violence Hotline at 1-800-799-7233.",
+  "lessons": [
+    {
+      "id": "philosophy-01",
+      "title": "Philosophy is something you do",
+      "minutes": 3,
+      "blocks": [
+        { "p": "The word philosophy can sound like a college class: big books, long arguments, nothing to do with your Tuesday. For the ancient Greeks and Romans it meant something else. It was training for living well." },
+        { "p": "The French scholar Pierre Hadot spent his career showing this. He described ancient philosophy as a way of life. Its schools taught practical exercises, such as preparing for the day ahead, examining your own conduct, and practicing going without." },
+        { "h": "The point was to change" },
+        { "p": "Aristotle said so plainly in his book on ethics. He was not studying goodness out of curiosity:" },
+        { "quote": "we are inquiring not in order to know what virtue is, but in order to become good", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross" },
+        { "p": "He also had a sharp picture of people who only read about it. They are like patients who listen closely to the doctor and then do none of what the doctor ordered. Listening alone won't make them well." },
+        { "p": "Seneca, a Roman Stoic, made the same point in a letter to a friend:" },
+        { "quote": "Philosophy is no trick to catch the public; it is not devised for show. It is a matter, not of words, but of facts.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 16", "translator": "Richard M. Gummere (1917)" },
+        { "example": "Jordan has read four books on quitting and follows three wellness accounts. He still vapes in the car every morning. The reading isn't wasted, but it hasn't touched his mornings yet. The day he leaves the vape in a kitchen drawer before his commute, he has done more philosophy than in a year of reading." },
+        { "h": "How to use this path" },
+        { "p": "Each lesson gives you one idea and one small thing to try. The idea will only make sense once you have tried it. Think of this as a gym for your choices." },
+        { "list": [
+          "**The Stoics** (Epictetus, Seneca, Marcus Aurelius) will help you stay steady when things go wrong.",
+          "**Aristotle** will show you how character gets built, one action at a time.",
+          "**Epicurus** will help you sort what you need from what you only crave.",
+          "**Socrates** will keep asking what you care about most."
+        ] },
+        { "p": "You don't have to agree with any of them. These thinkers disagreed with each other all the time. Take what helps you live better and test it in your own life." },
+        { "tip": "One idea you practice is worth more than ten you only agree with." }
+      ],
+      "practice": "Pick one thing you already know you should do today and haven't. Do just that one thing before you read anything else.",
+      "reflect": "What is one thing you already know would make your life better, but haven't put into practice yet? What gets in the way?",
+      "sources": [
+        { "label": "Internet Encyclopedia of Philosophy: Pierre Hadot", "url": "https://iep.utm.edu/hadot/" },
+        { "label": "Aristotle, Nicomachean Ethics, Book II (W. D. Ross translation)", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two" },
+        { "label": "Seneca, Moral Letters, Letter 16 (Richard M. Gummere translation)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_16" }
+      ]
+    },
+    {
+      "id": "philosophy-02",
+      "title": "What's up to you, and what isn't",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Epictetus was born into slavery in the Roman Empire. He was later freed and became one of the most respected teachers of his time. The short handbook of his teaching, written down by a student, opens with the idea he thought mattered most:" },
+        { "quote": "Of things some are in our power, and others are not.", "by": "Epictetus", "work": "Encheiridion, I", "translator": "George Long" },
+        { "p": "In his view, what is in your power is a short list: your opinions, your choices, and what you do. Almost everything else is not fully yours, including your body, your reputation, other people, the past and the weather." },
+        { "h": "Why the sorting matters" },
+        { "p": "Epictetus saw that most of our misery comes from mixing up the two lists. We pour energy into things we can't control, like what a coworker thinks of us. Then we neglect the things we can, like how we answer them." },
+        { "p": "When you put your effort where you have real say, two things happen. You get more done, and you feel less helpless." },
+        { "example": "You're stuck in traffic and will be late for work. Not up to you: the traffic, the clock, your boss's mood. Up to you: sending a quick heads-up before you drive on, what you listen to, whether you arrive calm or fuming, and leaving ten minutes earlier tomorrow." },
+        { "h": "It's also about how you see things" },
+        { "p": "Epictetus added a second point. He said people are upset less by events than by their opinions about events. The traffic is just cars. \"This always happens to me\" is an opinion, and opinions can be questioned." },
+        { "p": "That idea had a long life. Albert Ellis and Aaron Beck, two founders of cognitive behavioral therapy, both named the Stoics as an influence on their work. Therapy and Stoicism are not the same thing, but they share this starting point." },
+        { "h": "Three honest limits" },
+        { "list": [
+          "**Some things are partly up to you.** You can't control whether you get the job, but you can control how well you prepare. Aim at the part that is yours.",
+          "**This isn't about giving up.** \"Not in my control\" doesn't mean \"doesn't matter.\" It means you stop fighting the fact and start working on your response.",
+          "**It never means putting up with harm.** If someone is mistreating, threatening or hurting you, quietly accepting it is not the lesson. Getting safe, setting limits and asking for help are all in your power."
+        ] },
+        { "h": "Try it with a craving" },
+        { "p": "You can't control that an urge shows up. It's a feeling in your body, and it arrives on its own. What you do in the next ten minutes is yours." },
+        { "tip": "When you feel stuck or wound up, ask one question: \"What part of this is mine?\"" }
+      ],
+      "tool": "control-sort",
+      "practice": "The next time something annoys you today, sort it in your head: what's mine, what's not. Then do one small thing from the \"mine\" list.",
+      "reflect": "What is one thing you have been trying to control that isn't really up to you? What part of it is yours?",
+      "sources": [
+        { "label": "Epictetus, Encheiridion (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" },
+        { "label": "Internet Encyclopedia of Philosophy: Epictetus", "url": "https://iep.utm.edu/epictetu/" },
+        { "label": "Modern Stoicism: A blueprint for a philosophical CBT (Jules Evans, who interviewed Ellis and Beck)", "url": "https://modernstoicism.com/features-a-blueprint-for-a-philosophical-cbt/" }
+      ]
+    },
+    {
+      "id": "philosophy-03",
+      "title": "Prepare for the day",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Marcus Aurelius was emperor of Rome. He also kept a private notebook of reminders to himself, which we now call the *Meditations*. He never meant it to be published." },
+        { "p": "One entry describes how he got ready for a hard day:" },
+        { "quote": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.", "by": "Marcus Aurelius", "work": "Meditations, Book II, 1", "translator": "George Long" },
+        { "p": "That can sound gloomy, but look at what he does with it. He was one of the most powerful men in the world, and he still expected to deal with rude and difficult people before lunch. So he chose his response ahead of time." },
+        { "h": "The second half matters most" },
+        { "p": "Marcus doesn't stop at \"people will be awful.\" He goes on to remind himself that those people act badly because they are confused about what is good. He tells himself they can't drag him into acting badly, and that he can't be angry with them or hate them, because they are his own kind." },
+        { "p": "His reason is that humans are made to work together, like a pair of hands or the upper and lower rows of teeth. Getting angry and turning away only works against that." },
+        { "p": "This is for everyday rudeness and friction. It is not a reason to stay near someone who threatens or harms you." },
+        { "h": "Why this works" },
+        { "p": "Surprise makes everything harder. Seneca, another Stoic, noticed that the blows we don't expect land the heaviest. When you have already pictured the rude email or the craving at 3 p.m., it loses some of its force." },
+        { "p": "You also get to decide your response while you are calm. That is far easier than deciding in the heat of the moment." },
+        { "example": "Before work, Priya thinks it through. Her manager will probably change the plan again, and the afternoon slump is when she usually wants a cigarette. She decides to say \"Okay, which of these is the priority?\" and to walk a lap of the parking lot at 3. Both things happen. Neither one knocks her over." },
+        { "h": "How to do it in two minutes" },
+        { "steps": [
+          "Name what today might bring: a difficult person, a setback, a strong urge.",
+          "Decide how you want to respond. Keep it to one sentence.",
+          "Pick one quality to practice today, such as patience or honesty."
+        ] },
+        { "p": "This is a short rehearsal. Keep it brief and stop before it turns into worry. Once you have a plan for a problem, put it down and start your day." },
+        { "tip": "If picturing the day makes you more anxious, shrink it. Plan for just one likely bump." }
+      ],
+      "tool": "stoic-morning",
+      "practice": "Tomorrow morning, before you look at your phone, name one difficulty the day might bring and how you want to meet it.",
+      "reflect": "What kind of person or situation most often knocks you off balance? How would you like to respond the next time it shows up?",
+      "sources": [
+        { "label": "Marcus Aurelius, Meditations, Book II (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_II" },
+        { "label": "Stanford Encyclopedia of Philosophy: Marcus Aurelius", "url": "https://plato.stanford.edu/entries/marcus-aurelius/" },
+        { "label": "Daily Stoic: Premeditatio malorum", "url": "https://dailystoic.com/premeditatio-malorum/" }
+      ]
+    },
+    {
+      "id": "philosophy-04",
+      "title": "The view from above",
+      "minutes": 3,
+      "blocks": [
+        { "p": "When you are upset, the problem fills the whole screen. A sharp comment, a late fee or a bad day at work can feel like it's all there is." },
+        { "p": "The Stoics had an exercise for this. Scholars call it the view from above. You picture your situation from higher and higher up, until it shrinks back to its real size." },
+        { "p": "Marcus Aurelius used it often. In one note he pictures looking down on the whole human scene: crowds, ceremonies, voyages through storm and calm, people being born and dying. In another he writes:" },
+        { "quote": "Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe: all the present time is a point in eternity.", "by": "Marcus Aurelius", "work": "Meditations, Book VI, 36", "translator": "George Long" },
+        { "h": "Try it now" },
+        { "steps": [
+          "Bring to mind something small that is bothering you today.",
+          "Picture yourself from the ceiling of the room. Then from above the building, with the streets and cars around it.",
+          "Rise higher. See your whole town, with thousands of people each having their own good or bad day.",
+          "Go higher still, until the land is a patch of color and the earth is a ball.",
+          "Now look back at the thing that was bothering you. How big is it from here?"
+        ] },
+        { "h": "Zoom out in time, too" },
+        { "p": "You can do the same thing with a calendar. Ask yourself: will this matter in a week? In a year? In ten years? Most daily irritations fail that test fast." },
+        { "example": "A coworker makes a snide remark about Sam's report in front of the team. For an hour Sam can think of nothing else. On a break he tries the view from above. Seen from over the city, it is one sentence in one meeting on one Tuesday. He still plans to raise it with the coworker, calmly, but he no longer needs a drink to get through the evening." },
+        { "h": "What this is not" },
+        { "p": "The view from above doesn't say your life is unimportant. Marcus used it the other way. With the small stuff shrunk, he turned back to what was his to do: act well and treat the people in front of him fairly." },
+        { "p": "It also isn't meant for real losses. Grief, illness and serious trouble deserve care and time. Use this exercise for the small stuff that keeps stealing your peace." },
+        { "tip": "When a small thing feels huge, ask: \"How big is this from the top of the building? From a year from now?\"" }
+      ],
+      "practice": "Once today, when something small gets under your skin, take 60 seconds to picture it from high above before you respond.",
+      "reflect": "What is taking up more room in your head than it deserves right now? What looks truly important when you zoom all the way out?",
+      "sources": [
+        { "label": "Marcus Aurelius, Meditations, Book VI (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VI" },
+        { "label": "Marcus Aurelius, Meditations, Book IX (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_IX" },
+        { "label": "Internet Encyclopedia of Philosophy: Pierre Hadot (the view from above)", "url": "https://iep.utm.edu/hadot/" }
+      ]
+    },
+    {
+      "id": "philosophy-05",
+      "title": "You become what you repeatedly do",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Most of us think character comes first and actions follow. Brave people do brave things, and disciplined people stick to their habits. Aristotle thought it runs the other way." },
+        { "p": "He said we don't start out with good character, and we don't get it by thinking about it. We get it the way people learn any skill:" },
+        { "quote": "men become builders by building and lyre-players by playing the lyre; so too we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross" },
+        { "p": "You may have seen this idea summed up as \"we are what we repeatedly do.\" That line is a modern summary of his idea. You won't find those words in his book, but it is a fair summary." },
+        { "h": "What this means for your habits" },
+        { "p": "You don't have to feel like a patient person before you act patiently. You act patiently once, on purpose, even though it feels awkward. Then you do it again. The feeling and the identity come later, built by the repetitions." },
+        { "p": "This is good news if you are starting from a rough place. You don't need a new personality first. You need the next action." },
+        { "example": "Chris doesn't think of himself as someone with self-control. Tonight he drives past the liquor store and goes home. He hasn't become a different man. But he has done one thing a self-controlled man does, and next time it will be a little easier." },
+        { "h": "It cuts both ways" },
+        { "p": "Aristotle was clear that the same process builds bad character. Every time you snap at someone, you practice snapping. Every impulse buy trains the impulse. He wrote that the habits we form make \"all the difference.\"" },
+        { "p": "So every small choice counts twice. It has its effect today, and it trains you for tomorrow." },
+        { "h": "One slip doesn't define you" },
+        { "p": "Aristotle also said one swallow does not make a summer. He meant that a single good day doesn't make a good life. The same logic works in your favor on a bad day. One slip can't undo the person you are building, as long as you go back to practicing." },
+        { "h": "Make it practical" },
+        { "list": [
+          "Pick the trait you want, such as calm, honest or reliable.",
+          "Ask what a person like that would do in the next hour.",
+          "Do that one thing. Keep it small enough that you will do it again tomorrow."
+        ] },
+        { "tip": "When a choice feels too small to matter, remember that it is also practice." }
+      ],
+      "practice": "Choose one trait you want more of. Today, do one small action that a person with that trait would do, and notice that you did it.",
+      "reflect": "What are you practicing most often right now, on purpose or not? What would you rather be practicing?",
+      "sources": [
+        { "label": "Aristotle, Nicomachean Ethics, Book II (W. D. Ross translation)", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two" },
+        { "label": "Aristotle, Nicomachean Ethics, Book I (W. D. Ross translation)", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_One" },
+        { "label": "Stanford Encyclopedia of Philosophy: Aristotle's ethics", "url": "https://plato.stanford.edu/entries/aristotle-ethics/" }
+      ]
+    },
+    {
+      "id": "philosophy-06",
+      "title": "The golden mean",
+      "minutes": 4,
+      "blocks": [
+        { "p": "When you are trying to fix a problem, it's tempting to swing hard the other way. You go from spending too much to counting every penny, or from blowing up to never saying a word." },
+        { "p": "Aristotle would say you have traded one mistake for another. He thought most good qualities sit between two ways of getting it wrong: too much and too little. This idea is often called the golden mean." },
+        { "p": "Courage was one of his first examples:" },
+        { "quote": "the man who flies from and fears everything and does not stand his ground against anything becomes a coward, and the man who fears nothing at all but goes to meet every danger becomes rash", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross" },
+        { "p": "Courage is the point between cowardice and recklessness. A brave person still feels fear. They feel the right amount, about the right things, and act well anyway." },
+        { "h": "Apply it to your own life" },
+        { "p": "The first three below are virtues Aristotle himself described this way. The last is ours." },
+        { "list": [
+          "**Anger.** Too much is a hot temper. Too little is letting people walk on you. The mean is getting angry about the right things and expressing it firmly and fairly.",
+          "**Spending.** Too much is wasteful. Too little is stingy, with others or with yourself. The mean is spending freely on what matters and holding back on what doesn't.",
+          "**Pleasure.** Too much is giving in to every urge. Too little is never enjoying anything. The mean is enjoying good things without being run by them.",
+          "**Work.** This one is our own application. Aristotle didn't write about overwork, but the pattern fits. Too little effort is coasting, and too much is burning yourself out. The mean is steady work with real rest."
+        ] },
+        { "h": "The mean is not always the middle" },
+        { "p": "Aristotle said the right amount is \"relative to us.\" A portion of food that is right for a wrestler in training is too much for a beginner. Your mean depends on you and on the situation." },
+        { "p": "He also said some things have no right amount at all. His examples include theft, murder and spite. They are simply wrong, and a moderate dose doesn't fix that." },
+        { "p": "You can borrow that idea for a substance you can't use in moderation. If one drink always turns into six, your right amount may be none." },
+        { "h": "Lean away from your weak side" },
+        { "p": "Aristotle gave one more piece of advice. Notice which extreme you naturally drift toward, and pull a little the other way, the way you straighten a bent stick. If you tend to explode, practice pausing. If you tend to stay silent, practice speaking up." },
+        { "example": "Maria used to shout when her roommate left dishes in the sink. After a bad fight she swore off conflict and said nothing for weeks, quietly stewing. Neither worked. The mean was one calm sentence: \"I need the dishes done by the evening. Can we agree on that?\"" },
+        { "tip": "When you catch yourself at one extreme, don't jump to the other. Look for the response that is firm without being harsh." }
+      ],
+      "practice": "Pick one area: anger, spending, pleasure or work. Notice which extreme you lean toward, and take one small step toward the other side today.",
+      "reflect": "In which part of your life do you swing between extremes? What would the steady middle look like there?",
+      "sources": [
+        { "label": "Aristotle, Nicomachean Ethics, Book II (W. D. Ross translation)", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two" },
+        { "label": "Stanford Encyclopedia of Philosophy: Aristotle's ethics", "url": "https://plato.stanford.edu/entries/aristotle-ethics/" },
+        { "label": "Internet Encyclopedia of Philosophy: Aristotle's ethics", "url": "https://iep.utm.edu/aristotle-ethics/" }
+      ]
+    },
+    {
+      "id": "philosophy-07",
+      "title": "Epicurus on what you actually need",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Epicurus has a reputation problem. His name is used today for fine dining and luxury. In real life he lived simply with his friends at a school in Athens known as the Garden, and he praised plain food like bread and water." },
+        { "p": "He did teach that pleasure is the goal of life. But he meant something specific by it:" },
+        { "quote": "By pleasure we mean the absence of pain in the body and of trouble in the soul.", "by": "Epicurus", "work": "Letter to Menoeceus", "translator": "Robert Drew Hicks (1925)" },
+        { "p": "For Epicurus, the best life is a calm body and an untroubled mind. He said it does not come from an endless round of drinking and feasting. It comes from thinking clearly about what you choose and what you avoid." },
+        { "h": "Three kinds of desire" },
+        { "p": "His most useful tool is a way of sorting what you want:" },
+        { "list": [
+          "**Natural and necessary.** Food, water, shelter, safety, rest and good company. These are easy to satisfy, and satisfying them really does end the discomfort.",
+          "**Natural but not necessary.** Fancy food, a nicer couch, variety. These are fine to enjoy when they come easily. They aren't worth suffering or going into debt for.",
+          "**Neither natural nor necessary.** Status, fame, having more than the next person. Epicurus called these groundless. They have no finish line, so they never feel satisfied."
+        ] },
+        { "p": "He believed most unhappiness comes from chasing the third kind while neglecting the first. He also noticed that plain food gives as much pleasure as an expensive meal once you are no longer hungry." },
+        { "h": "Use it on a craving or a purchase" },
+        { "p": "When an urge hits, ask which kind of desire it is. Sometimes there is a real need underneath, and something else is being offered to fill it." },
+        { "example": "It's 11 p.m. and Dev has $180 sneakers in his cart. He stops and asks what he needs right now. The honest answer is that he's tired, a bit lonely, and wants to feel good about something. Shoes won't fix that. He closes the app, texts his brother, and goes to bed." },
+        { "p": "An urge to vape or drink can feel like a need, and the pull in your body is real. But it isn't like hunger or thirst. It tends to rise, peak and pass, even if you don't feed it. The need underneath is often rest, relief from stress, or company." },
+        { "h": "Weigh the whole cost" },
+        { "p": "Epicurus didn't say to avoid all pleasure. He said to count what comes after. Some pleasures cost more pain later than they are worth. Some discomforts, like a hard workout or an awkward honest talk, buy a lot of peace." },
+        { "tip": "Before you give in to a want, ask: \"What do I actually need right now?\"" }
+      ],
+      "practice": "Today, enjoy one simple pleasure on purpose and give it your full attention: a glass of cold water, a walk, a meal you cooked, or a talk with a friend.",
+      "reflect": "Think of something you have been craving or wanting to buy. What is the real need underneath it, and what is a simpler way to meet that need?",
+      "sources": [
+        { "label": "Epicurus, Letter to Menoeceus (Robert Drew Hicks translation)", "url": "https://en.wikisource.org/wiki/Letter_to_Menoeceus" },
+        { "label": "Stanford Encyclopedia of Philosophy: Epicurus", "url": "https://plato.stanford.edu/entries/epicurus/" },
+        { "label": "Internet Encyclopedia of Philosophy: Epicurus", "url": "https://iep.utm.edu/epicur/" }
+      ]
+    },
+    {
+      "id": "philosophy-08",
+      "title": "Meaning and responsibility",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Viktor Frankl was a psychiatrist in Vienna. During the Second World War he was held in Nazi concentration camps, where most of his family died. He survived, went back to his work, and spent the rest of his life writing and teaching about meaning." },
+        { "p": "His approach is called logotherapy. It rests on a few simple ideas, and they are worth knowing even if you never read his books." },
+        { "h": "People need a reason" },
+        { "p": "Frankl believed our deepest drive is the search for meaning, more than the search for pleasure or power. We want our days to be for something." },
+        { "p": "When that need goes unmet, he saw the frustration come out in other ways, including addiction, aggression and depression. If you have ever reached for a drink, your phone or more work to quiet an empty feeling, you know what he meant." },
+        { "h": "Three places to find meaning" },
+        { "list": [
+          "**What you give.** Your work, what you make, and the help you offer to someone else.",
+          "**What you take in.** Love, friendship, nature, music, and moments when you are fully present.",
+          "**The stance you take.** When something painful can't be changed, you can still choose how you face it."
+        ] },
+        { "p": "The third one needs care. Frankl did not say suffering is good or that you should seek it out. If you can change a painful situation or get out of it, do that first. His point was about what is left to you when you truly can't." },
+        { "h": "Meaning is specific" },
+        { "p": "Frankl didn't offer one grand meaning of life for everyone. He thought meaning shows up in each situation, for each person. He also turned the usual question around. He suggested that life is the one asking, and each day puts a question to you." },
+        { "p": "You answer with what you do. That is where responsibility comes in. Whatever your past or your circumstances, he held that you keep some freedom to choose your response. Because you have that freedom, the response is yours to own." },
+        { "example": "Tasha works 60-hour weeks and tells herself it's for her kids. But she misses most dinners and comes home too worn out to talk. When she asks what this evening is asking of her, the answer is plain: be at the table. She leaves at 5:30 and puts her phone in a drawer." },
+        { "h": "A question to carry" },
+        { "p": "You don't need your whole purpose figured out. On any given day, try asking a smaller question: \"What is this situation asking of me?\" Usually the answer is close by and quite ordinary." },
+        { "tip": "If life has felt empty or pointless for weeks, please talk with a doctor or counselor. That feeling is common, and there is real help for it." }
+      ],
+      "practice": "Once today, when you feel pulled toward an old habit, pause and ask: \"What is this moment asking of me?\" Do that thing first.",
+      "reflect": "Who or what are you getting your life back on track for? Name one person, one task or one cause that needs you.",
+      "sources": [
+        { "label": "Viktor Frankl Institute: Logotherapy and existential analysis", "url": "https://www.viktorfrankl.org/logotherapy.html" },
+        { "label": "Viktor Frankl Institute: Biography", "url": "https://www.viktorfrankl.org/biography.html" },
+        { "label": "Rediscovering meaning and purpose (Frankl's three sources of meaning)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9746258/" }
+      ]
+    },
+    {
+      "id": "philosophy-09",
+      "title": "Three lenses for a hard choice",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Some choices are hard because you don't know what is right. Others are hard because you do know, and it costs something. Either way, it helps to slow down and look at the choice from more than one side." },
+        { "p": "Philosophers have argued for centuries about what makes an action right. Three answers have lasted. You don't have to pick a winner. You can use each one as a lens." },
+        { "h": "Lens 1: consequences" },
+        { "p": "This lens asks what will happen. Who is helped and who is harmed by each option, counting everyone affected and not just you? Thinkers such as Jeremy Bentham and John Stuart Mill built whole theories on this question." },
+        { "p": "It's good at making you think past the next five minutes. Its weak spot is that you can talk yourself into almost anything by guessing the results in your own favor." },
+        { "h": "Lens 2: duties and rules" },
+        { "p": "This lens asks what you owe. What did you promise? What are the rules, and what are other people's rights? Immanuel Kant offered two tests: would it be okay if everyone did this, and am I treating this person as a person or just using them?" },
+        { "p": "It protects you from clever excuses. Its weak spot is that duties sometimes pull against each other." },
+        { "h": "Lens 3: character" },
+        { "p": "This is Aristotle's lens. You ask what an honest, fair and brave person would do here. Then you ask what this choice would make of you if you repeated it." },
+        { "p": "It keeps the long view of who you are becoming. Its weak spot is that it can be vague, so use it together with the other two." },
+        { "example": "Andre's expense report was approved with a $90 mistake in his favor. Money is tight. Consequences: nobody may ever notice, but if they do, he loses trust at work that is worth far more than $90. Duties: it isn't his money, and he signed the report as accurate. Character: the person he is trying to become doesn't keep what isn't his. He emails accounting." },
+        { "h": "When the lenses agree, and when they don't" },
+        { "p": "Often all three point the same way, as they did for Andre. That is a strong sign. The hard part then is doing it." },
+        { "p": "When they disagree, you have found the real difficulty. Name it honestly, and talk it through with someone you trust if you can. Then make the choice you could explain out loud to a person you respect." },
+        { "tip": "If you notice you only want to use the lens that gives you the answer you were hoping for, try the other two first." }
+      ],
+      "tool": "dilemma",
+      "practice": "Take one decision you are putting off, even a small one, and run it through the three lenses.",
+      "reflect": "Think of a choice you are facing or made recently. What does each lens say about it: consequences, duties and character?",
+      "sources": [
+        { "label": "Markkula Center for Applied Ethics: A framework for ethical decision making", "url": "https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/" },
+        { "label": "Stanford Encyclopedia of Philosophy: Consequentialism", "url": "https://plato.stanford.edu/entries/consequentialism/" },
+        { "label": "Stanford Encyclopedia of Philosophy: Kant's moral philosophy", "url": "https://plato.stanford.edu/entries/kant-moral/" }
+      ]
+    },
+    {
+      "id": "philosophy-10",
+      "title": "What you value",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Socrates spent his days in the marketplace of Athens asking people uncomfortable questions. At his trial, he explained what he had been asking them:" },
+        { "quote": "are you not ashamed of heaping up the greatest amount of money and honour and reputation, and caring so little about wisdom and truth and the greatest improvement of the soul, which you never regard or heed at all?", "by": "Socrates, in Plato", "work": "Apology", "translator": "Benjamin Jowett" },
+        { "p": "He wasn't against money or a good name. He thought people had their priorities backward. They were working hard for things that mattered less and neglecting what mattered most." },
+        { "p": "It's still a fair question. What are you working hardest for, and is that what you care about most?" },
+        { "h": "Values are directions" },
+        { "p": "A goal is something you can finish, like 30 days without vaping or paying off a credit card. A value is a direction you keep heading in, like health, honesty or being a present parent. You never finish it." },
+        { "p": "Goals matter, but values are what make them worth the effort. When you know which value a goal serves, it is easier to keep going on a bad day." },
+        { "h": "Two lists" },
+        { "p": "Most of us have two sets of values. One is the list we would say out loud. The other is the list our calendar and bank statement would show. This lesson is about the gap between them." },
+        { "example": "Ben says family comes first. Last week he worked late four nights and spent Saturday recovering from Friday. He isn't lying about what he values. His week just hasn't caught up with it yet. One change, dinner at home on Wednesday with his phone off, starts to close the gap." },
+        { "p": "Seeing the gap is not a reason to feel ashamed. It shows you where to put your effort." },
+        { "h": "How to find yours" },
+        { "list": [
+          "Think of a time you felt proud of how you acted. What were you standing for?",
+          "Think of what makes you angry or ashamed. Anger often points to a value that was crossed.",
+          "Imagine people you love describing you in ten years. What do you hope they say?"
+        ] },
+        { "p": "Choose a few. If you name fifteen values, none of them will guide you when two of them conflict. Three to five is plenty." },
+        { "tip": "A value only counts when it shows up in how you spend your time and money." }
+      ],
+      "tool": "values",
+      "practice": "Look at how you spent yesterday. Find one hour that matched what you care about, and one that didn't.",
+      "reflect": "If someone looked only at how you spent your time and money this past week, what would they say you value? What do you want them to see?",
+      "sources": [
+        { "label": "Plato, Apology (Benjamin Jowett translation)", "url": "https://en.wikisource.org/wiki/Apology_(Jowett)" },
+        { "label": "Stanford Encyclopedia of Philosophy: Socrates", "url": "https://plato.stanford.edu/entries/socrates/" }
+      ]
+    },
+    {
+      "id": "philosophy-11",
+      "title": "Your personal code",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Values tell you which way to head. But in the moment, with a craving in your chest or an angry reply half typed, \"I value health\" is too vague to help. You need something shorter and sharper." },
+        { "p": "The Stoics knew this. Epictetus told his students to hold their chosen principles as firmly as laws. Marcus Aurelius filled his notebook with short reminders he could reach for under pressure. Here is one of them:" },
+        { "quote": "If it is not right, do not do it: if it is not true, do not say it.", "by": "Marcus Aurelius", "work": "Meditations, Book XII, 17", "translator": "George Long" },
+        { "p": "That is a rule you can remember in a hard moment. A personal code is a handful of rules like it, written by you for the situations you know you will face." },
+        { "h": "What makes a good rule" },
+        { "list": [
+          "**Short.** One line you can recall when you are stressed.",
+          "**About your own actions.** \"I don't raise my voice at home\" works. \"People should respect me\" doesn't, because it isn't up to you.",
+          "**Specific enough to check.** At the end of the day you should be able to say yes or no.",
+          "**Tied to a value.** Each rule should protect something you care about.",
+          "**Yours.** Choose rules you believe in. Don't write them to impress anyone."
+        ] },
+        { "h": "Examples" },
+        { "list": [
+          "I wait ten minutes before I act on an urge.",
+          "I don't reply to anything while I'm angry.",
+          "I sleep on any purchase over $50.",
+          "I tell the truth, even when it's awkward.",
+          "I stop work at 6 and I'm home for dinner.",
+          "When I mess up, I own it the same day."
+        ] },
+        { "example": "Lena's hardest moment is the drive home, when she used to stop for wine. Her rule is \"I go straight home, and I decide after I've eaten.\" It is short, it is about her own actions, and she can check it every night. Most nights, after dinner, the urge is gone." },
+        { "h": "Keep it small and keep it alive" },
+        { "p": "Three to seven rules is enough. A long list is hard to remember, and you won't use what you can't remember." },
+        { "p": "You will break your own code sometimes. Everyone does, and Marcus wrote his reminders because he kept needing them. When it happens, use the evening review from the journal lessons. Look at what happened, decide what you will do differently, and start again the next morning." },
+        { "p": "Update your code as you grow. A rule you no longer need can be retired, and a new trouble spot may need a new rule." },
+        { "tip": "Write each rule for your hardest moment of the day. It will hold on the easy days too." }
+      ],
+      "tool": "personal-code",
+      "practice": "Write one rule today for the single situation that trips you up most. Put it where you will see it: your lock screen, a sticky note, or the fridge.",
+      "reflect": "What is one rule that, if you kept it every day for a year, would change your life the most?",
+      "sources": [
+        { "label": "Marcus Aurelius, Meditations, Book XII (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_XII" },
+        { "label": "Epictetus, Encheiridion (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" }
+      ]
+    },
+    {
+      "id": "philosophy-12",
+      "title": "Time is the one thing you can't get back",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Seneca was one of the richest men in Rome, and he understood money well. He thought people were careful with the wrong thing." },
+        { "p": "In his essay *On the Shortness of Life*, he points out that people guard their property fiercely and will fight over a boundary line. Yet they hand out their time to anyone who asks. He called time the one thing it is right to be stingy with." },
+        { "p": "His first letter to his friend Lucilius puts it in one line:" },
+        { "quote": "Nothing, Lucilius, is ours, except time.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 1", "translator": "Richard M. Gummere (1917)" },
+        { "h": "Life is long enough" },
+        { "p": "People have always complained that life is short. Seneca disagreed. His claim was that we don't get too little time. We waste much of what we get." },
+        { "p": "He described where it goes: drinking, chasing money and approval, endless busyness, and putting off real life until some later date. He was especially hard on the idea of saving your living for retirement, as if anyone were promised it." },
+        { "h": "Busy is not the same as living" },
+        { "p": "If overwork is one of your habits, Seneca saw it clearly. He wrote about people so occupied with tasks that life slipped past unnoticed. Long hours can come from fear or habit, or from wanting to avoid something. Those are different from the hours your values ask of you." },
+        { "p": "He also didn't want you to squeeze productivity out of every minute. The time he valued most was unhurried: study, reflection and attention to how you are living. The waste he had in mind was time you never chose and can't remember." },
+        { "example": "Marco checks his screen time on Sunday night: 31 hours this week, mostly short videos. He adds about eight hours lost to hangovers and two evenings of work he didn't need to do. That's more than a full work week. He doesn't beat himself up. He picks one hour a day to take back, and gives it to the gym and his daughter's bedtime." },
+        { "h": "Spend it on purpose" },
+        { "steps": [
+          "Look back over yesterday, hour by hour. Mark the hours you chose and the hours that just went.",
+          "Pick one block that went to something you don't value.",
+          "Decide what you will give that time to instead, and when.",
+          "Protect it the way you would protect your wallet."
+        ] },
+        { "p": "Seneca's advice to Lucilius was to take hold of today's task, so that he would depend less on tomorrow. He warned that life speeds by while we postpone." },
+        { "h": "Where this path leaves you" },
+        { "p": "You now have a set of tools. Sort what's yours, prepare for the day, zoom out, practice the person you want to be, find the mean, check what you need, use the three lenses, and keep your code. They only work if you use them, and today is a good day to start." },
+        { "tip": "Vaping, drinking and impulse spending cost money, but they cost hours too. Count both." }
+      ],
+      "practice": "Tonight, do the hour-by-hour look back. Choose one hour tomorrow and decide now what it is for.",
+      "reflect": "Where did your time go this past week? What would you do with one hour a day if you took it back?",
+      "sources": [
+        { "label": "Seneca, Moral Letters, Letter 1: On saving time (Richard M. Gummere translation)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1" },
+        { "label": "Seneca, On the Shortness of Life (John W. Basore translation)", "url": "https://en.wikisource.org/wiki/On_the_shortness_of_life" },
+        { "label": "Internet Encyclopedia of Philosophy: Seneca", "url": "https://iep.utm.edu/seneca/" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "control-sort",
+      "title": "Control sort",
+      "icon": "⚖️",
+      "summary": "Sort a problem into what's up to you and what isn't, then act",
+      "minutes": 4,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "Two lists", "text": "Epictetus taught that some things are up to you and some are not. Your choices, your effort and how you respond are yours. Other people, the past and how things turn out are not. Sorting a problem this way shows you where your energy will do some good." },
+        { "type": "text", "key": "situation", "title": "What's the situation?", "help": "Describe it in a sentence or two. Stick to the facts.", "placeholder": "My manager moved the deadline up and I'm stressed and angry", "long": true },
+        { "type": "list", "key": "mine", "title": "What's in my control?", "help": "Think of what you say and do, how you prepare, what you ask for, and where you put your attention.", "placeholder": "Ask which task matters most", "min": 1, "max": 6 },
+        { "type": "list", "key": "notMine", "title": "What's not in my control?", "help": "Other people's choices and moods, what already happened, and the final result. Naming these helps you set them down.", "placeholder": "That the deadline changed", "min": 1, "max": 6 },
+        { "type": "text", "key": "action", "title": "What will I do about the part I control?", "help": "Pick one concrete step you can take today.", "placeholder": "Email her by 10 to ask what I can drop", "long": false },
+        { "type": "info", "title": "Put the rest down", "text": "You have a next step for the part that is yours. The other list is not yours to carry. Each time your mind goes back to it, bring it gently to your step. One exception: if someone is harming or threatening you, make your step about getting safe and getting help." }
+      ]
+    },
+    {
+      "id": "stoic-morning",
+      "title": "Stoic morning",
+      "icon": "🌄",
+      "summary": "Picture today's bumps and decide now how you'll meet them",
+      "minutes": 3,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "A short rehearsal", "text": "Marcus Aurelius began his day by expecting difficult people and reminding himself how he wanted to treat them. You're going to do the same in two minutes. Keep it brief so it doesn't turn into worry." },
+        { "type": "text", "key": "expect", "title": "What might today bring?", "help": "Include the hard parts: a difficult person, a setback, a strong urge, a stressful hour.", "placeholder": "A tense meeting at 2, and wanting to vape afterward", "long": true },
+        { "type": "text", "key": "response", "title": "How do I want to respond?", "help": "Picture yourself handling it well. What do you say or do?", "placeholder": "Listen first, speak slowly, then walk around the block", "long": true },
+        { "type": "choice", "key": "virtue", "title": "The one virtue I'll practice today", "options": ["Patience", "Courage", "Honesty", "Fairness", "Self-control", "Kindness"], "multi": false, "other": true },
+        { "type": "info", "title": "You're ready", "text": "You've seen the hard part coming and you've chosen your response. If it happens, you have a plan. If it doesn't, even better. Tonight, check how it went in your evening review." }
+      ]
+    },
+    {
+      "id": "dilemma",
+      "title": "Three lenses",
+      "icon": "🔍",
+      "summary": "Look at a hard choice through consequences, duties and character",
+      "minutes": 6,
+      "save": "journal",
+      "steps": [
+        { "type": "text", "key": "situation", "title": "What's the choice in front of you?", "help": "Describe the situation and the options you are weighing.", "placeholder": "My friend asked me to tell his wife he was with me on Friday. He wasn't.", "long": true },
+        { "type": "text", "key": "consequences", "title": "Consequences lens", "help": "For each option, who is helped and who is harmed? Think about next week and next year too. Count everyone affected, including you.", "placeholder": "If I lie, he avoids a fight for now. If it comes out, she stops trusting both of us.", "long": true },
+        { "type": "text", "key": "duties", "title": "Duties and rules lens", "help": "What have you promised? What do you owe the people involved? Would it be okay if everyone did this?", "placeholder": "I owe my friend loyalty, but I also owe her the truth. I wouldn't want to be lied to like this.", "long": true },
+        { "type": "text", "key": "character", "title": "Character lens", "help": "What would the person you want to be do? What would this choice make of you if you repeated it?", "placeholder": "The person I'm trying to be doesn't lie to cover for someone.", "long": true },
+        { "type": "text", "key": "decision", "title": "My decision", "help": "Write what you will do and your first step. If the lenses disagree, say which one you are putting first and why.", "placeholder": "I'll tell him today that I won't lie for him, but I won't bring it up with her myself.", "long": true },
+        { "type": "info", "title": "One last check", "text": "Could you explain this decision out loud to someone you respect? If so, you're on solid ground. If it's a big decision, sleep on it or talk it over with someone you trust before you act." }
+      ]
+    },
+    {
+      "id": "values",
+      "title": "My values",
+      "icon": "🧭",
+      "summary": "Choose the few values you want your life to stand for",
+      "minutes": 6,
+      "save": "plan",
+      "steps": [
+        { "type": "info", "title": "Directions for your life", "text": "A value is a direction you want to keep heading in. It is different from a goal, which you can finish. There are no wrong answers here. Choose what matters to you, whether or not it's what you think you should pick. A short list is easier to live by, so aim for three to five." },
+        { "type": "choice", "key": "values", "title": "Choose your top three to five values", "options": ["Honesty", "Family", "Health", "Self-control", "Kindness", "Courage", "Fairness", "Freedom", "Responsibility", "Friendship", "Learning", "Hard work", "Patience", "Loyalty", "Peace of mind", "Being of service", "Creativity", "Gratitude", "Independence", "Financial security", "Humor"], "multi": true, "other": true },
+        { "type": "text", "key": "why", "title": "Why does each one matter to you?", "help": "Write a line for each value. Who taught it to you? What happens when you live by it, and when you don't?", "placeholder": "Honesty: I'm tired of hiding things from people I love.", "long": true },
+        { "type": "text", "key": "action", "title": "One action this week that honors them", "help": "Make it small and specific. Say what you'll do and when.", "placeholder": "Family: cook dinner with the kids on Thursday, phone in the other room", "long": true },
+        { "type": "info", "title": "Come back to this", "text": "Your values are saved to your plan. Reread them when you have a hard choice to make, and update them as you change. Next, turn them into a few short rules with the personal code tool." }
+      ]
+    },
+    {
+      "id": "personal-code",
+      "title": "My personal code",
+      "icon": "📜",
+      "summary": "Write three to seven short rules you live by",
+      "minutes": 6,
+      "save": "plan",
+      "steps": [
+        { "type": "info", "title": "Rules for your hardest moments", "text": "A good rule is short, is about your own actions, and is specific enough to check at the end of the day. For example: \"I wait ten minutes before I act on an urge.\" Write the rules in your own words." },
+        { "type": "list", "key": "rules", "title": "The rules I live by", "help": "Write three to seven. Start each one with \"I\". Think about the situations that trip you up most.", "placeholder": "I don't reply while I'm angry", "min": 3, "max": 7 },
+        { "type": "text", "key": "becoming", "title": "Who I'm becoming", "help": "Describe the person these rules are building, in a few sentences. Write in the present tense if you can.", "placeholder": "I'm someone my family can count on. I stay calm, tell the truth and keep my word.", "long": true },
+        { "type": "info", "title": "Keep it close", "text": "Your code is saved to your plan. Read it in the morning for the next week. You will break a rule now and then. When you do, note it in your evening review and start again the next day." }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "philosophy-p01", "text": "What is one thing on your mind today that isn't up to you? What part of it is?", "when": "morning", "tags": ["philosophy", "control", "values"] },
+    { "id": "philosophy-p02", "text": "What difficult person or moment might today bring, and how do you want to meet it?", "when": "morning", "tags": ["philosophy", "morning", "purpose"] },
+    { "id": "philosophy-p03", "text": "Which one quality do you want to practice today: patience, courage, honesty, fairness, self-control or kindness? Where will you need it?", "when": "morning", "tags": ["philosophy", "morning", "values"] },
+    { "id": "philosophy-p04", "text": "What is today asking of you? Name the one thing that most needs you to show up.", "when": "morning", "tags": ["philosophy", "purpose"] },
+    { "id": "philosophy-p05", "text": "Which hour of today matters most to you, and how will you protect it?", "when": "morning", "tags": ["philosophy", "time", "purpose"] },
+    { "id": "philosophy-p06", "text": "What did you practice today, on purpose or by accident? Is that who you want to become?", "when": "evening", "tags": ["philosophy", "habits", "values"] },
+    { "id": "philosophy-p07", "text": "Where did you act like the person you want to be today? What did it take?", "when": "evening", "tags": ["philosophy", "values", "progress"] },
+    { "id": "philosophy-p08", "text": "Which rule from your personal code was hardest to keep today? What made it hard?", "when": "evening", "tags": ["philosophy", "values", "personal-code"] },
+    { "id": "philosophy-p09", "text": "What upset you today that will look small in a year? What will still matter?", "when": "evening", "tags": ["philosophy", "perspective", "values"] },
+    { "id": "philosophy-p10", "text": "Where did your time go today? Which hour would you spend differently?", "when": "evening", "tags": ["philosophy", "time", "purpose"] },
+    { "id": "philosophy-p11", "text": "Did you chase anything today that you didn't really need? What was the need underneath?", "when": "evening", "tags": ["philosophy", "cravings", "values"] },
+    { "id": "philosophy-p12", "text": "Who are you getting your life back on track for? What do you want to be able to give them?", "when": "any", "tags": ["philosophy", "purpose"] },
+    { "id": "philosophy-p13", "text": "Where do you tend to go to extremes: anger, spending, work or pleasure? What would the steady middle look like?", "when": "any", "tags": ["philosophy", "balance", "values"] },
+    { "id": "philosophy-p14", "text": "What simple pleasure did you enjoy recently that cost little or nothing? How could you have more of it?", "when": "any", "tags": ["philosophy", "pleasure", "values"] },
+    { "id": "philosophy-p15", "text": "Think of someone you admire. What qualities do you see in them, and which one could you practice this week?", "when": "any", "tags": ["philosophy", "character", "values"] },
+    { "id": "philosophy-p16", "text": "What do your calendar and bank statement say you value? What would you like them to say?", "when": "any", "tags": ["philosophy", "values", "spending"] },
+    { "id": "philosophy-p17", "text": "Describe the person you want to be one year from now. What do they do on an ordinary Tuesday?", "when": "any", "tags": ["philosophy", "purpose", "values"] },
+    { "id": "philosophy-p18", "text": "What choice are you putting off? What do consequences, duties and character each say about it?", "when": "any", "tags": ["philosophy", "ethics", "values"] }
+  ],
+  "quotes": [
+    { "id": "q-epictetus-p01", "text": "Of things some are in our power, and others are not.", "by": "Epictetus", "work": "Encheiridion, I", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" },
+    { "id": "q-epictetus-p02", "text": "Men are disturbed not by the things which happen, but by the opinions about the things", "by": "Epictetus", "work": "Encheiridion, V", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" },
+    { "id": "q-epictetus-p03", "text": "Disease is an impediment to the body, but not to the will, unless the will itself chooses.", "by": "Epictetus", "work": "Encheiridion, IX", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" },
+    { "id": "q-epictetus-p04", "text": "The condition and characteristic of a philosopher is this: he expects all advantage and all harm from himself.", "by": "Epictetus", "work": "Encheiridion, XLVIII", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual" },
+    { "id": "q-marcus-p01", "text": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.", "by": "Marcus Aurelius", "work": "Meditations, Book II, 1", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_II" },
+    { "id": "q-marcus-p02", "text": "Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good.", "by": "Marcus Aurelius", "work": "Meditations, Book IV, 17", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_IV" },
+    { "id": "q-marcus-p03", "text": "the mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act; and that which is an obstacle on the road helps us on this road.", "by": "Marcus Aurelius", "work": "Meditations, Book V, 20", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_V" },
+    { "id": "q-marcus-p04", "text": "Asia, Europe, are corners of the universe; all the sea a drop in the universe; Athos a little clod of the universe: all the present time is a point in eternity.", "by": "Marcus Aurelius", "work": "Meditations, Book VI, 36", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VI" },
+    { "id": "q-marcus-p05", "text": "The best way of avenging thyself is not to become like [the wrong-doer].", "by": "Marcus Aurelius", "work": "Meditations, Book VI, 6", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VI" },
+    { "id": "q-marcus-p06", "text": "If it is not right, do not do it: if it is not true, do not say it.", "by": "Marcus Aurelius", "work": "Meditations, Book XII, 17", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_XII" },
+    { "id": "q-seneca-p01", "text": "Nothing, Lucilius, is ours, except time.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 1", "translator": "Richard M. Gummere (1917)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1" },
+    { "id": "q-seneca-p02", "text": "Lay hold of to-day’s task, and you will not need to depend so much upon to-morrow’s. While we are postponing, life speeds by.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 1", "translator": "Richard M. Gummere (1917)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1" },
+    { "id": "q-seneca-p03", "text": "It is not the man who has too little, but the man who craves more, that is poor.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 2", "translator": "Richard M. Gummere (1917)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2" },
+    { "id": "q-seneca-p04", "text": "Philosophy is no trick to catch the public; it is not devised for show. It is a matter, not of words, but of facts.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 16", "translator": "Richard M. Gummere (1917)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_16" },
+    { "id": "q-seneca-p05", "text": "When a man does not know what harbour he is making for, no wind is the right wind.", "by": "Seneca", "work": "Moral Letters to Lucilius, Letter 71", "translator": "Richard M. Gummere (1920)", "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_71" },
+    { "id": "q-aristotle-p01", "text": "men become builders by building and lyre-players by playing the lyre; so too we become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two" },
+    { "id": "q-aristotle-p02", "text": "It makes no small difference, then, whether we form habits of one kind or of another from our very youth; it makes a very great difference, or rather all the difference.", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two" },
+    { "id": "q-aristotle-p03", "text": "For one swallow does not make a summer, nor does one day; and so too one day, or a short time, does not make a man blessed and happy.", "by": "Aristotle", "work": "Nicomachean Ethics, Book I", "translator": "W. D. Ross", "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_One" },
+    { "id": "q-epicurus-p01", "text": "Plain fare gives as much pleasure as a costly diet, when once the pain of want has been removed, while bread and water confer the highest possible pleasure when they are brought to hungry lips.", "by": "Epicurus", "work": "Letter to Menoeceus", "translator": "Robert Drew Hicks (1925)", "url": "https://en.wikisource.org/wiki/Letter_to_Menoeceus" },
+    { "id": "q-epicurus-p02", "text": "Let no one be slow to seek wisdom when he is young nor weary in the search thereof when he is grown old. For no age is too early or too late for the health of the soul.", "by": "Epicurus", "work": "Letter to Menoeceus", "translator": "Robert Drew Hicks (1925)", "url": "https://en.wikisource.org/wiki/Letter_to_Menoeceus" }
+  ]
+}
