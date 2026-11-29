@@ -192,6 +192,10 @@
       b: 'A review of 138 studies found that keeping track of progress helps people reach goals. It helped more when progress was written down or shared with others.',
       app: 'one-tap logging, and a daily report you can text to your partner.',
       src: [['Harkin et al. 2016, Psychological Bulletin', 'https://doi.org/10.1037/bul0000025']] },
+    { g: 'build', t: 'Specific goals beat "do your best"',
+      b: 'Decades of goal-setting research found that clear, specific and challenging goals lead to better results than vague goals like "do your best", especially when you get regular feedback on how you are doing.',
+      app: 'your life plan turns "get my life on track" into specific one-year goals with small steps, and the weekly review gives you that feedback.',
+      src: [['Locke & Latham 2002, American Psychologist', 'https://doi.org/10.1037/0003-066X.57.9.705']] },
     { g: 'build', t: 'Moving beats cravings',
       b: 'A review of 14 studies found that even short, easy exercise cut cigarette cravings quickly, and the effect lasted up to 50 minutes.',
       app: 'SOS suggests a walk or a glass of water as a swap, and counts it toward that habit.',
@@ -635,6 +639,76 @@
     for (let ws = weekStart(start); ws < cur; ws = addDays(ws, 7)) { const w = spendWeek(h, ws); total++; if (w.on) { ok++; run++; } else run = 0; }
     for (let i = 1; i <= 4; i++) { const ws = addDays(cur, -7 * i); if (ws < weekStart(start)) break; sum += spendWeek(h, ws).spent; n++; }
     return { ok, total, run, avg: n ? sum / n : null };
+  }
+
+  /* ---------- weekly summaries and suggestions (used by the weekly review) ---------- */
+  function weekSummary(h, ws) {
+    const t = today(), days = [];
+    for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d <= t && d >= h.created) days.push(d); }
+    if (!days.length) return null;
+    if (h.kind === 'cut') {
+      if (h.phase === 'measure') {
+        const tot = days.reduce((a, d) => a + countOn(h, d), 0);
+        return { status: 'none', text: `Counting your normal amount · about ${Math.round(tot / days.length)} a day` };
+      }
+      const rows = days.map(d => ({ L: limitFor(h, d), c: countOn(h, d) })).filter(r => r.L != null);
+      if (!rows.length) return null;
+      const under = rows.filter(r => r.c <= r.L).length, sum = rows.reduce((a, r) => a + r.c, 0), avg = Math.round(sum / rows.length);
+      const status = under === rows.length ? 'good' : rows.length - under <= 2 ? 'ok' : 'bad';
+      if (rows.every(r => r.L === 0)) return { status, hits: under, target: rows.length, over: rows.length - under, text: sum ? `${plural(sum, 'slip')} this week` : 'None all week 🎉' };
+      return { status, hits: under, target: rows.length, over: rows.length - under, text: `${under} of ${rows.length} days under your limit · about ${avg} ${uWord(h, avg)} a day` };
+    }
+    if (h.kind === 'clock') {
+      const wd = days.filter(d => isWorkday(h, d));
+      const ok = wd.filter(d => clockStatus(h, d) === 'ok').length, late = wd.filter(d => clockStatus(h, d) === 'late').length;
+      const worked = days.filter(d => clockStatus(h, d) === 'worked').length;
+      if (!wd.length && !worked) return { status: 'good', text: 'No work days this week' };
+      return { status: !late && !worked && ok === wd.length ? 'good' : late + worked <= 1 ? 'ok' : 'bad', hits: ok, target: wd.length, over: late + worked,
+        text: `On time ${ok} of ${wd.length} work days${worked ? ` · worked ${plural(worked, 'day')} off` : ''}` };
+    }
+    if (h.kind === 'spend') {
+      const w = spendWeek(h, ws);
+      if (w.budget == null) return null;
+      return { status: w.on ? 'good' : w.spent <= w.budget * 1.15 ? 'ok' : 'bad', over: w.on ? 0 : 1, text: `${cash(w.spent)} of ${cash(w.budget)} budget` };
+    }
+    const end = addDays(ws, 6) < t ? addDays(ws, 6) : t, g = goalFor(h, end);
+    if (!g) return null;
+    const w = weekInfo(h, ws);
+    if (!w.perWeek) return null;
+    const open = addDays(ws, 6) > t, need = open ? Math.min(w.perWeek, days.length) : w.perWeek;
+    return { status: w.hits >= need ? 'good' : w.hits >= need - 1 ? 'ok' : 'bad', hits: w.hits, target: w.perWeek,
+      text: `${w.hits} of ${w.perWeek} days${open ? ' so far' : ''}${h.type !== 'check' ? ` · goal ${g.goal} ${bUnit(h, g.goal)} a day` : ''}` };
+  }
+  function suggestFor(h, ws) {
+    const cur = weekSummary(h, ws), prev = weekSummary(h, addDays(ws, -7));
+    if (!cur) return null;
+    if (h.kind === 'build') {
+      const p = curPlan(h), g = goalFor(h, today());
+      if (!p || !g) return null;
+      const check = h.type === 'check', now = check ? g.perWeek : g.goal, growing = p.step > 0 && now < p.to;
+      const word = v => (check ? `${plural(v, 'day')} a week` : `${v} ${bUnit(h, v)} a day`);
+      if (cur.status === 'good' && prev && prev.status === 'good' && !growing) {
+        const next = check ? Math.min(7, now + 1) : h.type === 'min' ? now + 5 : now + 1;
+        if (next > now) return { h: h.id, tone: 'up', text: `${h.name}: two weeks on target. Ready to raise it to ${word(next)}?`, label: 'Raise it', value: next };
+      }
+      if (cur.status === 'bad' && prev && prev.status === 'bad') {
+        const next = check ? Math.max(1, now - 1) : h.type === 'min' ? Math.max(5, now - 5) : Math.max(1, now - 1);
+        if (next < now) return { h: h.id, tone: 'down', text: `${h.name} has been hard two weeks running. Make it easier for now: ${word(next)}? A goal you hit beats one you skip.`, label: 'Make it easier', value: next };
+      }
+      return null;
+    }
+    if (cur.status !== 'bad') return null;
+    if (h.kind === 'cut') return { h: h.id, tone: 'warn', text: `${h.name} went over your limit ${plural(cur.over, 'day')}. Think about holding this step, or add an if-then plan for your top trigger.`, label: `Open ${h.name}`, open: true };
+    if (h.kind === 'spend') return { h: h.id, tone: 'warn', text: `${h.name} went over budget. See where it went and pick one thing to skip next week.`, label: `Open ${h.name}`, open: true };
+    if (h.kind === 'clock') return { h: h.id, tone: 'warn', text: `You worked late ${plural(cur.over, 'time')}. A boundary plan can help you stop on time.`, label: 'Make a boundary plan', tool: 'boundary-plan' };
+    return null;
+  }
+  function setGoal(h, value) {
+    if (!h || h.kind !== 'build') return;
+    const d = draftFromHabit(h);
+    d.from = h.type === 'check' ? clamp(Math.round(value), 1, 7) : Math.max(1, Math.round(value));
+    d.grow = !!(d.grow && num(d.to) > d.from);
+    commitDraft(h, d);
   }
 
   /* ---------- timers ---------- */
@@ -1248,6 +1322,7 @@
     const list = active(), arch = S.habits.filter(h => h.archived);
     const groups = [['cut', 'Cutting down'], ['clock', 'Limiting'], ['spend', 'Spending'], ['build', 'Building']];
     return `<div class="hdr"><div><div class="eyebrow">Since ${esc(fmtDate(trackStart()))}</div><h1>Habits</h1></div><div class="hdr-r"><span class="chip-s">${list.length} active</span>${gearBtn()}</div></div>
+      ${EXT.habitsTop.map(f => { try { return f() || ''; } catch (e) { return ''; } }).join('')}
       ${progressHTML()}
       ${groups.map(([kd, label]) => { const g = list.filter(h => h.kind === kd); return g.length ? `<div class="sec">${label}</div><div class="card list-card">${g.map(h => `<button class="hrow" data-act="openHabit" data-h="${h.id}"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>${esc(habitStatus(h))}</small></span><span class="chev">›</span></button>`).join('')}</div>` : ''; }).join('')}
       ${list.length ? '' : '<div class="empty"><h2>No habits yet</h2></div>'}
@@ -1838,7 +1913,7 @@
   }
 
   /* ---------- render ---------- */
-  const EXT = { views: {}, tabs: {}, acts: {}, ticks: [], sos: [], backups: [], resets: [], today: [], after: [], habit: [] };
+  const EXT = { views: {}, tabs: {}, acts: {}, ticks: [], sos: [], backups: [], resets: [], today: [], after: [], habit: [], habitsTop: [] };
   function render() {
     const root = $('#view');
     document.body.classList.toggle('setup', !S.setupDone);
@@ -2290,7 +2365,10 @@
     onReset(f) { EXT.resets.push(f); },
     addTodayCard(f) { EXT.today.push(f); },
     onRender(f) { EXT.after.push(f); },
-    addHabitCard(f) { EXT.habit.push(f); }
+    addHabitCard(f) { EXT.habit.push(f); },
+    addHabitsTop(f) { EXT.habitsTop.push(f); },
+    weekSummary, suggestFor, smsLink, totalSaved, cash,
+    setGoal(id, v) { setGoal(H(id), v); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => render());
   else setTimeout(render, 0);

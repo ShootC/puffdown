@@ -477,3 +477,39 @@ blockquote.pdq cite { font-style: normal; font-size: 13px; color: var(--muted); 
 .jsearch { margin: 14px 0 4px; }
 .lockcard input { text-align: center; }
 .sos-mind { border-color: var(--accent); }
+
+/* ---------- Stage C: life plan and weekly review ---------- */
+.wheel { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.wgrid { fill: none; stroke: var(--line); stroke-width: 1; }
+.wnow { fill: rgba(52, 211, 153, .22); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.wstart { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.wlbl { fill: var(--text); font-size: 14px; font-weight: 800; font-family: inherit; }
+.rate-row { display: grid; grid-template-columns: 1fr 30px; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rate-row:last-child { border-bottom: 0; }
+.rate-row label { display: block; }
+.rate-row label b { display: block; font-size: 15px; }
+.rate-row label small { display: block; color: var(--muted); font-size: 12.5px; }
+.rate-row input[type="range"] { grid-column: 1 / -1; }
+.rate-val { font-weight: 850; font-size: 20px; text-align: right; color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: auto; appearance: auto; padding: 0; border: 0; background: none; accent-color: var(--accent); height: 28px; }
+.goalrow { display: block; width: 100%; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+.goalrow:last-of-type { border-bottom: 0; }
+.goalrow b { font-size: 15px; }
+.gstep { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.gstep .chk { width: 40px; height: 40px; font-size: 17px; }
+.sdot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--line); }
+.sdot.good { background: var(--accent); }
+.sdot.ok { background: var(--warn); }
+.sdot.bad { background: var(--bad); }
+.sugg.up { border-color: var(--accent); }
+.sugg.down { border-color: var(--warn); }
+.sugg.warn { border-color: var(--bad); }
+.rvgoal { padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+.rvgoal:last-child { border-bottom: 0; }
+.rvstep { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 8px 0 0; color: var(--text); font-size: 14.5px; }
+.rvstep .ck { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 900; flex: none; color: var(--accent-ink); }
+.rvstep.on .ck { background: var(--accent); border-color: var(--accent); }
+.rvstep.on { color: var(--muted); text-decoration: line-through; }
+.lifecard { border-color: var(--accent); }
+.focuscard { border-left: 4px solid var(--accent); }
+button.ychip { font: inherit; font-size: 13px; color: var(--text); }

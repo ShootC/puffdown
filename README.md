@@ -24,6 +24,8 @@ It runs fully in the browser and works offline once installed. All data stays in
 - **SOS.** Pick what's going on: an urge (vape, drinks, caffeine, junk food, spending), working late, anger, anxiety or a low mood. Use a breathing timer, healthy swaps that count toward good habits, for anger your own cool-down plan and a time-out timer, and for anxiety or low mood grounding, muscle relaxation, a thought record, one small step or self-compassion.
 - **Grow.** Eight paths of short daily lessons with exercises that save to your journal: Anger toolkit, Journaling, Mental health, Eating well, Money, Communication, Assertiveness, and Philosophy and ethics. Matching habits link to their path.
 - **Journal.** Daily prompts for morning and evening, guided exercises, moods, search, and an optional passcode that encrypts entries on the phone (AES-GCM).
+- **Life plan ("where I want to be").** Rate six areas of your life (health, mind, money, relationships, work and rest, growth) on a life wheel, pick one to three to focus on, describe where you want to be in a year, and set goals with small steps. Habits and lessons link to their area, and the wheel shows how your ratings change.
+- **Weekly review.** About five minutes, nudged on Sundays: a scorecard for every habit, what went well and what got in the way, one-tap suggestions to raise a goal you hit two weeks running or ease one you keep missing, a check-in on your life plan, one focus for next week, and a summary you can text to your partner. It saves to your journal.
 - **Accountability.** Text a daily report covering every habit to a partner in one tap, plus a reward you save toward.
 - **Backup and restore.** Saves everything, including the journal (still encrypted if it has a passcode), as a JSON file.
 
@@ -31,7 +33,8 @@ It runs fully in the browser and works offline once installed. All data stays in
 
 - `app.js`: habits, plans, Today, Habits, SOS, settings, and the `window.Stepwise` hooks the other modules use.
 - `journal.js`: the Journal tab, encryption, and the content loader.
-- `grow.js`: the Grow tab, lesson reader, step-by-step exercise engine, and the SOS anger option.
+- `grow.js`: the Grow tab, lesson reader, step-by-step exercise engine, and the SOS anger, anxious and low options.
+- `life.js`: the life plan, life wheel, goals, and the weekly review.
 - `content/*.json`: lesson content, one file per area. The format is in [content/README.md](content/README.md). Check a file with `node scripts/validate-content.js content/<file>.json`.
 
 ## Install on your phone
@@ -44,6 +47,7 @@ It runs fully in the browser and works offline once installed. All data stays in
 - New habits took a median of 66 days to become automatic, and a single missed day didn't matter: [Lally et al.](https://doi.org/10.1002/ejsp.674)
 - If-then plans have a medium-to-large effect on reaching goals: [Gollwitzer & Sheeran 2006](https://doi.org/10.1016/S0065-2601(06)38002-1); for quitting smoking: [McWilliams et al. 2019](https://eprints.whiterose.ac.uk/154864/).
 - Tracking progress helps people reach goals, more so when it's recorded or shared: [Harkin et al. 2016](https://doi.org/10.1037/bul0000025).
+- Specific, challenging goals with regular feedback beat "do your best": [Locke & Latham 2002](https://doi.org/10.1037/0003-066X.57.9.705).
 - Short bouts of exercise reduce cravings: [Taylor et al. 2007](https://pubmed.ncbi.nlm.nih.gov/17286639/).
 - Cutting down before quitting worked about as well as quitting abruptly: Cochrane review [CD013183](https://doi.org/10.1002/14651858.CD013183.pub2).
 - Scheduled reduction: [Cinciripini 1995](https://quittingschedule.mdanderson.org/Pdf/Smoking_1995.pdf) and a [2023 RCT](https://formative.jmir.org/2023/1/e39487).
