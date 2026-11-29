@@ -125,7 +125,7 @@
     eatout: ['When I feel like ordering takeout', 'check what I have at home and make something simple first'],
     extras: ["When I want to buy something that isn't planned", 'put it in my cart and wait 48 hours'],
     water: ['After I wake up', 'drink a full glass of water'],
-    walk: ['After lunch', 'walk for 10 minutes'],
+    walk: ['After lunch', 'walk for 20 minutes'],
     workout: ['When I get home on workout days', 'change into my gym clothes right away'],
     yoga: ['After my morning coffee', 'do 5 minutes of yoga'],
     read: ['When I get into bed', 'read for 10 minutes before I pick up my phone'],
@@ -152,7 +152,7 @@
     extras: { kind: 'spend', name: 'Extras', icon: '🛍️', desc: 'Shopping, impulse buys, subscriptions', cats: ['Shopping', 'Impulse buy', 'Entertainment', 'Subscriptions', 'Other'] },
     water: { kind: 'build', name: 'Water', icon: '💧', desc: 'Glasses a day', type: 'count', unit: 'glass', units: 'glasses', from: 5, to: 8, step: 1, every: 7, perWeek: 7, quick: 1, swap: 'Drink a glass of water', swapAmt: 1 },
     fruitveg: { kind: 'build', name: 'Fruits and veggies', icon: '🥦', desc: 'Servings a day', type: 'count', unit: 'serving', units: 'servings', from: 3, to: 5, step: 1, every: 14, perWeek: 7, quick: 1, swap: 'Eat a piece of fruit', swapAmt: 1, note: 'One serving: a piece of fruit, a cup of salad or half a cup of cooked veggies.' },
-    walk: { kind: 'build', name: 'Walk', icon: '🚶', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 7, perWeek: 7, quick: 10, timer: true, swap: 'Walk for 5 minutes', swapAmt: 5 },
+    walk: { kind: 'build', name: 'Walk', icon: '🚶', desc: 'More walking days each week', type: 'min', from: 20, to: 30, step: 5, every: 14, perWeek: 3, growBy: 'days', daysTo: 5, quick: 10, timer: true, swap: 'Walk for 5 minutes', swapAmt: 5 },
     workout: { kind: 'build', name: 'Workout', icon: '🏋️', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 10 squats or push-ups', swapAmt: 0 },
     yoga: { kind: 'build', name: 'Yoga', icon: '🧘', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 5 minutes of yoga stretches', swapAmt: 1 },
     read: { kind: 'build', name: 'Read', icon: '📖', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 14, perWeek: 7, quick: 10, timer: true, swap: 'Read for 5 minutes', swapAmt: 5 },
@@ -192,6 +192,10 @@
       b: 'A review of 138 studies found that keeping track of progress helps people reach goals. It helped more when progress was written down or shared with others.',
       app: 'one-tap logging, and a daily report you can text to your partner.',
       src: [['Harkin et al. 2016, Psychological Bulletin', 'https://doi.org/10.1037/bul0000025']] },
+    { g: 'build', t: 'Any movement counts, and 150 minutes a week is the goal',
+      b: 'The World Health Organization recommends adults get 150 to 300 minutes of moderate activity, like brisk walking, every week. It also says doing some is better than none, and that starting small and building up is the way to get there.',
+      app: 'the Walk habit grows how many days you walk each week, so your minutes add up toward that goal one day at a time.',
+      src: [['WHO guidelines on physical activity and sedentary behaviour, 2020', 'https://www.who.int/publications/i/item/9789240015128']] },
     { g: 'build', t: 'Specific goals beat "do your best"',
       b: 'Decades of goal-setting research found that clear, specific and challenging goals lead to better results than vague goals like "do your best", especially when you get regular feedback on how you are doing.',
       app: 'your life plan turns "get my life on track" into specific one-year goals with small steps, and the weekly review gives you that feedback.',
@@ -557,7 +561,7 @@
     if (!p) return null;
     const steps = p.step > 0 ? Math.floor(daysBetween(p.start, k) / Math.max(1, p.every)) : 0;
     const v = p.step > 0 ? Math.min(p.to, p.from + p.step * steps) : p.from;
-    return p.grow === 'days' ? { goal: 1, perWeek: clamp(v, 1, 7) } : { goal: Math.max(1, v), perWeek: clamp(p.perWeek || 7, 1, 7) };
+    return p.grow === 'days' ? { goal: Math.max(1, Math.round(num(p.goal, 1))), perWeek: clamp(v, 1, 7) } : { goal: Math.max(1, v), perWeek: clamp(p.perWeek || 7, 1, 7) };
   }
   const valOn = (h, k) => num(h.days[k], 0);
   function hitOn(h, k) { const g = goalFor(h, k); return !!g && valOn(h, k) >= g.goal; }
@@ -572,7 +576,7 @@
       const d = addDays(ws, i), hit = d <= t && hitOn(h, d);
       if (hit) hits++;
       if (d >= t && d >= start && !hit) open++;
-      days.push({ k: d, hit, fut: d > t, today: d === t });
+      days.push({ k: d, hit, v: d <= t ? valOn(h, d) : 0, fut: d > t, today: d === t, pre: d < start });
     }
     const left = Math.max(0, target - hits);
     return { hits, perWeek: target, full: g.perWeek, on: target > 0 && hits >= target, days, left, reachable: left <= open };
@@ -685,7 +689,7 @@
     if (h.kind === 'build') {
       const p = curPlan(h), g = goalFor(h, today());
       if (!p || !g) return null;
-      const check = h.type === 'check', now = check ? g.perWeek : g.goal, growing = p.step > 0 && now < p.to;
+      const check = h.type === 'check' || p.grow === 'days', now = check ? g.perWeek : g.goal, growing = p.step > 0 && now < p.to;
       const word = v => (check ? `${plural(v, 'day')} a week` : `${v} ${bUnit(h, v)} a day`);
       if (cur.status === 'good' && prev && prev.status === 'good' && !growing) {
         const next = check ? Math.min(7, now + 1) : h.type === 'min' ? now + 5 : now + 1;
@@ -706,8 +710,9 @@
   function setGoal(h, value) {
     if (!h || h.kind !== 'build') return;
     const d = draftFromHabit(h);
-    d.from = h.type === 'check' ? clamp(Math.round(value), 1, 7) : Math.max(1, Math.round(value));
-    d.grow = !!(d.grow && num(d.to) > d.from);
+    if (h.type === 'check') { d.from = clamp(Math.round(value), 1, 7); d.grow = !!(d.grow && num(d.to) > d.from); }
+    else if (d.growBy === 'days') { d.perWeek = clamp(Math.round(value), 1, 7); d.grow = !!(d.grow && num(d.daysTo) > d.perWeek); }
+    else { d.from = Math.max(1, Math.round(value)); d.grow = !!(d.grow && num(d.to) > d.from); }
     commitDraft(h, d);
   }
 
@@ -820,7 +825,7 @@
       Object.assign(d, {
         type: t.type, unit: t.unit || '', units: t.units || '', from: t.from, perWeek: t.perWeek || 7,
         to: t.to > t.from ? t.to : check ? Math.min(7, t.from + 1) : t.from * 2,
-        step: t.step || (t.type === 'min' ? 5 : 1), every: t.every || 14, grow: t.to > t.from, timer: !!t.timer, quick: t.quick || 1
+        step: t.step || (t.type === 'min' ? 5 : 1), every: t.every || 14, grow: t.growBy === 'days' ? t.daysTo > (t.perWeek || 7) : t.to > t.from, growBy: t.growBy || 'goal', daysTo: t.daysTo || Math.min(7, (t.perWeek || 7) + 1), timer: !!t.timer, quick: t.quick || 1
       });
     }
     return d;
@@ -848,10 +853,11 @@
       Object.assign(d, { cutoff: toHHMM(c), earlier: down, to: toHHMM(down ? p.to : c - 30), step: p && p.step > 0 ? p.step : 15, every: p ? p.every : 7, workdays: h.workdays.slice() });
     } else {
       const g = goalFor(h, k) || { goal: 1, perWeek: 7 }, check = h.type === 'check', cur = check ? g.perWeek : g.goal;
-      const grow = !!(p && p.step > 0 && p.to > cur);
+      const byDays = !check && !!p && p.grow === 'days', grow = !!(p && p.step > 0 && p.to > (byDays ? g.perWeek : cur));
       Object.assign(d, {
         type: h.type, unit: h.unit, units: h.units, from: cur, perWeek: g.perWeek, grow, timer: h.timer, quick: h.quick,
-        to: grow ? p.to : check ? Math.min(7, cur + 1) : cur * 2, step: p && p.step > 0 ? p.step : d.step, every: p ? p.every : 14
+        growBy: byDays ? 'days' : 'goal', daysTo: byDays && grow ? p.to : Math.min(7, g.perWeek + 1),
+        to: grow && !byDays ? p.to : check ? Math.min(7, cur + 1) : cur * 2, step: p && p.step > 0 && !byDays ? p.step : d.step, every: p ? p.every : 14
       });
     }
     return d;
@@ -886,7 +892,10 @@
       if (!preview && d.ctx !== 'plan' && d.type === 'count' && !String(d.units || '').trim()) return 'Say what you count (for example: pages).';
       const f = num(d.from);
       if (!(f >= 1)) return d.type === 'check' ? 'Pick at least 1 day a week.' : 'Set a daily goal of at least 1.';
-      if (d.grow) {
+      if (d.grow && d.type !== 'check' && d.growBy === 'days') {
+        if (!(num(d.perWeek) < 7)) return "You're already at every day. Pick fewer days to start, or grow the minutes instead.";
+        if (!(num(d.daysTo) > num(d.perWeek))) return 'The days you grow to have to be more than where you start.';
+      } else if (d.grow) {
         if (!(num(d.to) > f)) return 'The goal you grow to has to be bigger than where you start.';
         if (d.type !== 'check' && !(num(d.step) >= 1)) return 'Grow by at least 1 each step.';
       }
@@ -908,6 +917,9 @@
       const c = hm(d.cutoff);
       pushPlan(h, { from: c, to: d.earlier ? Math.min(c, hm(d.to)) : c, step: d.earlier ? num(d.step, 15) : 0, every: Math.max(1, num(d.every, 7)) });
       h.workdays = d.workdays.slice();
+    } else if (h.type !== 'check' && d.grow && d.growBy === 'days') {
+      const from = clamp(Math.round(num(d.perWeek, 3)), 1, 7), to = clamp(Math.round(num(d.daysTo, from)), from, 7);
+      pushPlan(h, { grow: 'days', from, to, step: to > from ? 1 : 0, every: Math.max(1, Math.round(num(d.every, 14))), goal: Math.max(1, Math.round(num(d.from, 1))) });
     } else {
       const check = h.type === 'check';
       const from = check ? clamp(Math.round(num(d.from)), 1, 7) : Math.max(1, Math.round(num(d.from)));
@@ -1054,36 +1066,49 @@
     return `<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${fmtMin(r.m)}</b></li>`).join('')}</ul>${note}`;
   }
   function buildEditorHTML(d) {
-    const isNew = d.ctx !== 'plan', check = d.type === 'check';
+    const isNew = d.ctx !== 'plan', check = d.type === 'check', byDays = !check && d.grow && d.growBy === 'days';
     const uw = d.type === 'min' ? 'minutes' : esc(d.units || 'times');
-    const evs = [7, 14, 21, 28];
+    const evs = [7, 14, 21, 28], wk = n => (n === 7 ? 'Every day' : n);
+    const gm = d.grow ? (byDays ? 'days' : 'goal') : 'steady';
     return `${isNew && d.tpl === 'buildOther' ? `<label class="fld"><span>Name</span><input data-plan="name" value="${esc(d.name)}" placeholder="Stretch"></label>
         <div class="fld"><span>How you track it</span>${segHTML('type', d.type, [['check', 'Done or not'], ['min', 'Minutes'], ['count', 'Count']])}</div>
         ${d.type === 'count' ? `<label class="fld"><span>What you count</span><input data-plan="units" value="${esc(d.units)}" placeholder="pages"></label>` : ''}` : ''}
       ${check ? `<label class="fld"><span>Days a week${d.grow ? ' to start' : ''}</span><select data-plan="from" data-num="1">${optsHTML([1, 2, 3, 4, 5, 6, 7], d.from)}</select></label>`
-        : `<label class="fld"><span>Daily goal${d.grow ? ' to start' : ''} (${uw})</span><input type="number" inputmode="numeric" min="1" data-plan="from" value="${esc(d.from)}"></label>`}
-      <div class="fld"><span>Over time</span>${segHTML('grow', d.grow, [[false, 'Keep it steady'], [true, 'Grow it']])}</div>
+        : `<div class="grid2"><label class="fld"><span>Daily goal${d.grow && !byDays ? ' to start' : ''} (${uw})</span><input type="number" inputmode="numeric" min="1" data-plan="from" value="${esc(d.from)}"></label>
+          <label class="fld"><span>Days a week${byDays ? ' to start' : ''}</span><select data-plan="perWeek" data-num="1">${optsHTML([1, 2, 3, 4, 5, 6, 7], d.perWeek, wk)}</select></label></div>`}
+      <div class="fld"><span>Over time</span>${check ? segHTML('grow', d.grow, [[false, 'Keep it steady'], [true, 'Grow it']])
+        : segHTML('gm', gm, [['steady', 'Keep it steady'], ['goal', d.type === 'min' ? 'More minutes' : 'More each day'], ['days', 'More days']])}</div>
       ${d.grow ? (check
         ? `<div class="grid2"><label class="fld"><span>Grow to (days a week)</span><select data-plan="to" data-num="1">${optsHTML([2, 3, 4, 5, 6, 7], d.to)}</select></label>
+            <label class="fld"><span>Add a day</span><select data-plan="every" data-num="1">${optsHTML(evs, d.every, evLabel)}</select></label></div>`
+        : byDays
+        ? `<div class="grid2"><label class="fld"><span>Grow to (days a week)</span><select data-plan="daysTo" data-num="1">${optsHTML([2, 3, 4, 5, 6, 7], d.daysTo, wk)}</select></label>
             <label class="fld"><span>Add a day</span><select data-plan="every" data-num="1">${optsHTML(evs, d.every, evLabel)}</select></label></div>`
         : `<div class="grid2"><label class="fld"><span>Grow to (${uw})</span><input type="number" inputmode="numeric" min="1" data-plan="to" value="${esc(d.to)}"></label>
             <label class="fld"><span>Add each step</span><input type="number" inputmode="numeric" min="1" data-plan="step" value="${esc(d.step)}"></label></div>
             <label class="fld"><span>How often</span><select data-plan="every" data-num="1">${optsHTML(evs, d.every, evLabel)}</select></label>`) : ''}
-      ${!check ? `<label class="fld"><span>Days a week</span><select data-plan="perWeek" data-num="1">${optsHTML([1, 2, 3, 4, 5, 6, 7], d.perWeek, n => (n === 7 ? 'Every day' : n))}</select></label>` : ''}
       <div class="preview" id="pe-preview">${buildPreviewHTML(d)}</div>`;
   }
   function buildPreviewHTML(d) {
     const err = draftErrors(d, true);
     if (err) return `<p class="warnmsg">${esc(err)}</p>`;
-    const check = d.type === 'check', from = Math.round(num(d.from)), to = d.grow ? Math.round(num(d.to)) : from;
-    const step = check ? 1 : Math.round(num(d.step, 1)), every = num(d.every, 14);
+    const check = d.type === 'check', byDays = !check && d.grow && d.growBy === 'days';
+    const from = Math.round(num(d.from)), pw = Math.round(num(d.perWeek, 7)), every = num(d.every, 14);
     const u = d.type === 'min' ? 'min' : null;
-    const word = v => (check ? `${plural(v, 'day')} a week` : `${v} ${u || (v === 1 ? (d.unit || singular(d.units) || 'time') : (d.units || 'times'))} a day`);
-    const days = !check && +d.perWeek < 7 ? `, ${d.perWeek} days a week` : '';
-    if (!d.grow) return `<p>Goal: <b>${word(from)}</b>${days}.</p><p class="small muted">A goal you can hit on a bad day is the right size.</p>`;
-    const rows = [];
-    for (let i = 0, v = from; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), v }); if (v >= to) break; v = Math.min(to, v + step); }
-    return `<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${word(r.v)}</b></li>`).join('')}</ul>${days ? `<p class="small">${d.perWeek} days a week.</p>` : ''}<p class="small muted">Start small on purpose. You can change the pace any time.</p>`;
+    const amt = v => `${v} ${u || (v === 1 ? (d.unit || singular(d.units) || 'time') : (d.units || 'times'))}`;
+    const word = v => (check ? `${plural(v, 'day')} a week` : `${amt(v)} a day`);
+    const list = rows => `<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${r.w}</b></li>`).join('')}</ul>`;
+    const guide = d.tpl === 'walk' && u ? '<p class="small muted">Health guidelines suggest at least 150 minutes a week of brisk walking or other moderate activity. Any amount is better than none.</p>' : '';
+    if (byDays) {
+      const to = Math.round(num(d.daysTo)), rows = [];
+      for (let i = 0, v = pw; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), w: `${plural(v, 'day')} a week` }); if (v >= to) break; v++; }
+      return `<p>A day counts once you reach <b>${amt(from)}</b>. Any days of the week work.</p>${list(rows)}${u ? `<p class="small">That's ${from * pw} minutes a week to start and ${from * to} at the end.</p>` : ''}${guide}<p class="small muted">Start small on purpose. You can change the pace any time.</p>`;
+    }
+    const days = !check && pw < 7 ? `, ${plural(pw, 'day')} a week` : '';
+    if (!d.grow) return `<p>Goal: <b>${word(from)}</b>${days}.</p>${u ? `<p class="small">That's ${from * pw} minutes a week.</p>` : ''}${guide}<p class="small muted">A goal you can hit on a bad day is the right size.</p>`;
+    const to = Math.round(num(d.to)), step = check ? 1 : Math.round(num(d.step, 1)), rows = [];
+    for (let i = 0, v = from; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), w: word(v) }); if (v >= to) break; v = Math.min(to, v + step); }
+    return `${list(rows)}${days ? `<p class="small">${plural(pw, 'day')} a week.</p>` : ''}${guide}<p class="small muted">Start small on purpose. You can change the pace any time.</p>`;
   }
 
   /* ---------- shared fragments ---------- */
@@ -1123,7 +1148,32 @@
   }
   function weekDots(h) {
     const w = weekInfo(h, today());
-    return `<div class="wk" aria-label="${w.hits} of ${w.perWeek} days this week">${w.days.map((d, i) => `<span class="${d.hit ? 'on' : ''}${d.today ? ' today' : ''}">${WD[i][1]}</span>`).join('')}</div>`;
+    return `<div class="wk" aria-label="${w.hits} of ${w.perWeek} days this week">${w.days.map((d, i) => `<span class="${d.hit ? 'on' : d.v > 0 ? 'part' : ''}${d.today ? ' today' : ''}">${WD[i][1]}</span>`).join('')}</div>`;
+  }
+  const DAYN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayCls = d => (d.pre ? 'none' : d.fut ? 'fut' : d.hit ? 'ok' : d.v > 0 ? 'part' : 'zero');
+  function weekStripHTML(h, w) {
+    const check = h.type === 'check';
+    return `<div class="wks">${w.days.map((d, i) => {
+      const blank = d.pre || d.fut, val = blank ? '' : check ? (d.v ? '✓' : '–') : d.v ? String(d.v) : '–';
+      return `<div class="${dayCls(d)}${d.today ? ' today' : ''}" role="img" aria-label="${esc(fmtDay(d.k))}: ${esc(blank ? 'not yet' : amtText(h, d.v))}"><b>${WD[i][1]}</b><span>${val}</span></div>`;
+    }).join('')}</div>`;
+  }
+  function weekHistoryHTML(h) {
+    const ws0 = weekStart(today()), start = h.plans[0] ? h.plans[0].start : h.created, hits = [0, 0, 0, 0, 0, 0, 0], seen = [0, 0, 0, 0, 0, 0, 0], rows = [];
+    for (let j = 1; j <= 8; j++) {
+      const ws = addDays(ws0, -7 * j);
+      if (addDays(ws, 6) < start) break;
+      const w = weekInfo(h, ws);
+      w.days.forEach((d, i) => { if (!d.pre) { seen[i]++; if (d.hit) hits[i]++; } });
+      if (j <= 5) rows.push(`<div class="wkr" role="img" aria-label="Week of ${esc(fmtDate(ws))}: ${w.hits} of ${w.perWeek} days"><span class="wl">${esc(fmtDate(ws))}</span>${w.days.map(d => `<i class="${dayCls(d)}"></i>`).join('')}<span class="wn${w.on ? ' on' : ''}">${w.hits}/${w.perWeek}${w.on ? ' ✓' : ''}</span></div>`);
+    }
+    if (!rows.length) return '';
+    const usual = [0, 1, 2, 3, 4, 5, 6].filter(i => seen[i] >= 2 && hits[i] / seen[i] >= 0.5).sort((a, b) => hits[b] / seen[b] - hits[a] / seen[a] || a - b);
+    const g = goalFor(h, today()), enough = !!g && g.perWeek < 7 && seen.some(n => n >= 2);
+    const tip = !enough ? '' : usual.length ? `<p class="small">Your usual days: <b>${usual.map(i => DAYN[i]).join(', ')}</b>. Keeping the same days and time each week helps it become automatic.</p>`
+      : enough ? '<p class="small">No set days yet. Picking the same days and time each week helps it become automatic.</p>' : '';
+    return `<div class="lbl wkh">Past weeks</div><div class="wkr hd" aria-hidden="true"><span class="wl"></span>${WD.map(x => `<i>${x[1]}</i>`).join('')}<span class="wn"></span></div>${rows.join('')}${tip}`;
   }
 
   /* ---------- Today: habit cards ---------- */
@@ -1211,7 +1261,7 @@
     if (check || g.perWeek < 7) visual = weekDots(h);
     else if (h.type === 'count' && g.goal <= 12) visual = `<div class="gdots">${Array.from({ length: g.goal }, (_, i) => `<i class="${i < v ? 'on' : ''}"></i>`).join('')}</div>`;
     else visual = `<div class="hbar"><i style="width:${(clamp(v / g.goal, 0, 1) * 100).toFixed(1)}%;background:var(--accent)"></i></div>`;
-    if (!check && g.perWeek < 7) sub = `${w.hits} of ${w.perWeek} days this week${sub ? ` · ${sub}` : ''}`;
+    if (!check && g.perWeek < 7) sub = `${w.hits} of ${w.perWeek} days this week${w.on ? ' ✓' : ''}${sub ? ` · ${sub}` : ''}`;
     let act;
     if (check) act = `<button class="chk${v >= 1 ? ' on' : ''}" data-act="bCheck" data-h="${h.id}" aria-label="${v >= 1 ? 'Mark not done' : 'Mark done'}">✓</button>`;
     else if (run) act = `<button class="qbtn stop" data-act="timerStop" data-h="${h.id}" aria-label="Stop timer"><span class="tm" data-tm="${h.id}">${mmss(Date.now() - run)}</span> ■</button>`;
@@ -1238,7 +1288,7 @@
         if (s === 'pre') return;
         const label = { ok: 'on time ✓', late: 'late ✗', off: 'day off ✓', worked: 'worked ✗', none: 'not logged' }[s];
         items.push(`<span class="ychip ${clockHit(s) ? 'ok' : s === 'none' ? '' : 'bad'}">${esc(h.icon)} ${label}</span>`);
-      } else {
+      } else if (h.kind === 'build') {
         const g = goalFor(h, y);
         if (!g) return;
         const hit = hitOn(h, y);
@@ -1576,22 +1626,28 @@
     const k = today(), g = goalFor(h, k), p = curPlan(h);
     if (!g) return `${pageHead(h, 'Building')}<button class="primary block" data-act="editPlan" data-h="${h.id}">Set a goal</button>${settingsCard(h)}`;
     const v = valOn(h, k), w = weekInfo(h, k), st = buildStreak(h), check = h.type === 'check';
+    const dayGoal = check || !!(p && p.grow === 'days');
     const total = Object.values(h.days).reduce((a, b) => a + num(b), 0);
-    const totalTxt = check ? plural(total, 'day') : h.type === 'min' ? (total >= 120 ? `${(total / 60).toFixed(1)} hours` : `${total} min`) : `${total} ${esc(bUnit(h, total))}`;
+    const mins = m => (m >= 120 ? `${(m / 60).toFixed(1)} hours` : `${m} min`);
+    const totalTxt = check ? plural(total, 'day') : h.type === 'min' ? mins(total) : `${total} ${esc(bUnit(h, total))}`;
     const word = val => (check ? `${plural(val, 'day')} a week` : `${val} ${bUnit(h, val)} a day`);
+    const sWord = val => (dayGoal ? `${plural(val, 'day')} a week` : word(val));
+    const growing = !!(p && p.step > 0 && p.to > (dayGoal ? g.perWeek : g.goal));
     let steps = '';
     if (p && p.step > 0) {
       const rows = [];
-      const i0 = Math.floor(daysBetween(p.start, k) / p.every);
+      const i0 = Math.min(Math.floor(daysBetween(p.start, k) / p.every), Math.ceil((p.to - p.from) / p.step));
       for (let i = Math.max(0, i0 - 1); rows.length < 8; i++) {
         const val = Math.min(p.to, p.from + p.step * i), kk = addDays(p.start, i * p.every);
-        rows.push(`<li class="${i === i0 ? 'now' : i < i0 ? 'done' : ''}"><span class="sl">${val}</span><span>${i === i0 ? 'Now' : `From ${fmtDate(kk)}`}</span><span class="sr">${esc(word(val))}</span></li>`);
+        rows.push(`<li class="${i === i0 ? 'now' : i < i0 ? 'done' : ''}"><span class="sl">${val}</span><span>${i === i0 ? 'Now' : `From ${fmtDate(kk)}`}</span><span class="sr">${esc(sWord(val))}</span></li>`);
         if (val >= p.to) break;
       }
       steps = `<ul class="steps">${rows.join('')}</ul>`;
     }
     const days = [];
     if (!check) for (let d = addDays(k, -13); d <= k; d = addDays(d, 1)) if (d >= h.created) { const gg = goalFor(h, d); days.push({ k: d, c: valOn(h, d), L: gg ? gg.goal : null }); }
+    const wkSum = w.days.reduce((a, d) => a + d.v, 0);
+    const weekMsg = w.on ? 'Weekly goal hit ✓ Anything more is a bonus.' : w.reachable ? `${plural(w.left, 'more day')} to hit this week's goal${w.perWeek < w.full ? ` (${w.perWeek} this first week)` : ''}.` : "This week's goal is out of reach. Next week is a fresh start.";
     return `${pageHead(h, 'Building', `<span class="chip-s accent">${streakText(st)}</span>`)}
       <div class="tiles2">
         <div class="tile"><div class="tv">${check ? (v ? '✓' : '—') : v}<span class="muted" style="font-size:15px">${check ? '' : `/${g.goal}`}</span></div><div class="tl">today${check ? '' : ` (${esc(bUnit(h, g.goal))})`}</div></div>
@@ -1599,8 +1655,11 @@
         <div class="tile"><div class="tv">${st.n}</div><div class="tl">${st.unit} streak${g.perWeek >= 7 ? ' (one day off allowed)' : ''}</div></div>
         <div class="tile"><div class="tv">${totalTxt}</div><div class="tl">total so far</div></div>
       </div>
-      <div class="card"><div class="lbl">This week</div>${weekDots(h)}<p class="small">${w.on ? 'Weekly goal hit ✓ Anything more is a bonus.' : w.reachable ? `${plural(w.left, 'more day')} to hit this week's goal${w.perWeek < w.full ? ` (${w.perWeek} this first week)` : ''}.` : "This week's goal is out of reach. Next week is a fresh start."}</p></div>
-      <div class="card"><div class="lbl">Your goal</div><p><b>${esc(check ? word(g.perWeek) : word(g.goal))}</b>${!check && g.perWeek < 7 ? `, ${g.perWeek} days a week` : ''}${p && p.step > 0 && p.to > (check ? g.perWeek : g.goal) ? `, growing to ${esc(word(p.to))}` : ''}.</p>${steps}
+      <div class="card"><div class="lbl">Week by week</div>${weekStripHTML(h, w)}
+        <p class="small"><b>${w.hits} of ${w.perWeek} days</b>${h.type === 'min' && wkSum ? ` · ${mins(wkSum)} this week` : ''}. ${weekMsg}</p>
+        ${!check && g.perWeek < 7 ? `<p class="small muted">A day counts once you reach ${g.goal} ${esc(bUnit(h, g.goal))}. Any days of the week work.</p>` : ''}
+        ${weekHistoryHTML(h)}</div>
+      <div class="card"><div class="lbl">Your goal</div><p><b>${esc(check ? word(g.perWeek) : word(g.goal))}</b>${!check && g.perWeek < 7 ? `, ${plural(g.perWeek, 'day')} a week` : ''}${growing ? `, growing to ${esc(sWord(p.to))}` : ''}.</p>${steps}
         <button class="ghost block" data-act="editPlan" data-h="${h.id}">✎ Change goal</button></div>
       ${days.length ? `<div class="card"><div class="lbl">Last ${plural(days.length, 'day')}</div>${barsSVG(days, true)}<div class="legend"><span><i style="background:var(--accent)"></i>Goal hit</span><span><i style="background:var(--muted)"></i>Under goal</span><span><i style="background:var(--text);height:2px"></i>Goal</span></div></div>` : ''}
       <div class="card"><div class="lbl">Calendar · tap a day to fix it</div>${calendarHTML(h)}</div>
@@ -2073,6 +2132,14 @@
       const f = el.dataset.f, raw = el.dataset.v;
       const v = raw === 'true' ? true : raw === 'false' ? false : /^\d+$/.test(raw) ? +raw : raw;
       draft[f] = v;
+      if (f === 'gm') {
+        draft.grow = v !== 'steady';
+        if (v !== 'steady') draft.growBy = v;
+        if (v === 'days') {
+          if (num(draft.perWeek, 7) >= 7) Object.assign(draft, { perWeek: 3, daysTo: 5 });
+          else if (!(num(draft.daysTo) > num(draft.perWeek))) draft.daysTo = Math.min(7, num(draft.perWeek) + 2);
+        }
+      }
       if (f === 'type') Object.assign(draft, v === 'check' ? { from: 3, to: 4, step: 1 } : v === 'min' ? { from: 10, to: 20, step: 5 } : { from: 1, to: 3, step: 1 });
       const w = $('#pe-wrap');
       if (w) w.innerHTML = editorHTML(draft);

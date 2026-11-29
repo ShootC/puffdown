@@ -513,3 +513,27 @@ input[type="range"] { -webkit-appearance: auto; appearance: auto; padding: 0; bo
 .lifecard { border-color: var(--accent); }
 .focuscard { border-left: 4px solid var(--accent); }
 button.ychip { font: inherit; font-size: 13px; color: var(--text); }
+
+/* ---------- week-by-week tracker (build habits) ---------- */
+.wk span.part { background: var(--accent-soft); color: var(--text); }
+.wks { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 4px 0 10px; }
+.wks > div { border-radius: 11px; padding: 7px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--card2); }
+.wks b { font-size: 11px; font-weight: 800; color: var(--muted); }
+.wks span { font-size: 15px; font-weight: 800; min-height: 20px; }
+.wks .ok { background: var(--accent); }
+.wks .ok b, .wks .ok span { color: var(--accent-ink); }
+.wks .part { background: var(--accent-soft); }
+.wks .zero span { color: var(--muted); }
+.wks .fut, .wks .none { opacity: .45; }
+.wks .today { box-shadow: inset 0 0 0 2px var(--accent); }
+.wks .ok.today { box-shadow: inset 0 0 0 2px var(--text); }
+.wkh { margin-top: 16px; }
+.wkr { display: grid; grid-template-columns: 50px repeat(7, 1fr) 44px; gap: 5px; align-items: center; margin-top: 5px; }
+.wkr i { height: 18px; border-radius: 5px; background: var(--card2); }
+.wkr i.ok { background: var(--accent); }
+.wkr i.part { background: var(--accent-soft); }
+.wkr i.none { opacity: .35; }
+.wkr.hd i { background: none; height: auto; font-style: normal; font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; }
+.wkr .wl { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.wkr .wn { font-size: 12px; font-weight: 750; text-align: right; color: var(--muted); white-space: nowrap; }
+.wkr .wn.on { color: var(--accent); }

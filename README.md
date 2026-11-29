@@ -18,7 +18,8 @@ It runs fully in the browser and works offline once installed. All data stays in
 
 - **Step-down plans for bad habits.** Pick a date, or drop by a set amount or a percentage, every day, every few days or weekly. Plans end at zero on a quit day, or at a daily goal you choose (for example, 2 cups of coffee). Optional dry-day goals. You can hold a step once if it's too hard.
 - **Weekly spending budgets.** Log what you spend on eating out or extras. The budget can step down over time, and money you don't spend counts toward your savings.
-- **Grow plans for good habits.** Start small, for example 3 servings of fruits and veggies, then add one every two weeks.
+- **Grow plans for good habits.** Start small, for example 3 servings of fruits and veggies, then add one every two weeks. Minute habits can grow either way: more minutes a day, or more days a week at the same minutes. Walk starts at 20 minutes, 3 days a week, and adds a day every two weeks.
+- **Week by week.** Each good habit shows a Monday-to-Sunday tracker with your minutes for each day, your past weeks, and which days you usually manage.
 - **Work clock-out.** Set a stop time on your work days, optionally moving it earlier over time. Clocking out can start your Me time timer.
 - **Streaks that forgive.** Daily habits survive one missed day but not two in a row. Weekly habits count weeks on target.
 - **SOS.** Pick what's going on: an urge (vape, drinks, caffeine, junk food, spending), working late, anger, anxiety or a low mood. Use a breathing timer, healthy swaps that count toward good habits, for anger your own cool-down plan and a time-out timer, and for anxiety or low mood grounding, muscle relaxation, a thought record, one small step or self-compassion.
@@ -48,6 +49,7 @@ It runs fully in the browser and works offline once installed. All data stays in
 - If-then plans have a medium-to-large effect on reaching goals: [Gollwitzer & Sheeran 2006](https://doi.org/10.1016/S0065-2601(06)38002-1); for quitting smoking: [McWilliams et al. 2019](https://eprints.whiterose.ac.uk/154864/).
 - Tracking progress helps people reach goals, more so when it's recorded or shared: [Harkin et al. 2016](https://doi.org/10.1037/bul0000025).
 - Specific, challenging goals with regular feedback beat "do your best": [Locke & Latham 2002](https://doi.org/10.1037/0003-066X.57.9.705).
+- Adults should aim for 150 to 300 minutes of moderate activity, like brisk walking, a week, and some is better than none: [WHO 2020 guidelines](https://www.who.int/publications/i/item/9789240015128).
 - Short bouts of exercise reduce cravings: [Taylor et al. 2007](https://pubmed.ncbi.nlm.nih.gov/17286639/).
 - Cutting down before quitting worked about as well as quitting abruptly: Cochrane review [CD013183](https://doi.org/10.1002/14651858.CD013183.pub2).
 - Scheduled reduction: [Cinciripini 1995](https://quittingschedule.mdanderson.org/Pdf/Smoking_1995.pdf) and a [2023 RCT](https://formative.jmir.org/2023/1/e39487).
