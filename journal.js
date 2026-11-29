@@ -1,0 +1,292 @@
+/* Stepwise journal. Entries stay on this device, in their own storage key.
+   With a passcode they are encrypted with AES-GCM using a key derived from the passcode (PBKDF2, SHA-256).
+   Also hosts the shared content loader used by Grow. */
+'use strict';
+(function () {
+  const A = window.Stepwise;
+  if (!A) return;
+  const JKEY = 'stepwise:journal';
+  const ITER = 310000;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const { esc, toast, modal, closeModal, confirmModal, today, dayKey, fmtDay, fmtTime, addDays, plural } = A;
+  const MOODS = ['Calm', 'Grateful', 'Hopeful', 'Proud', 'Tired', 'Stressed', 'Anxious', 'Angry', 'Low'];
+  const KIND = { free: 'Free write', prompt: 'Prompt', tool: 'Exercise', lesson: 'Lesson reflection' };
+
+  /* ---------- content loader (shared with Grow) ---------- */
+  const FILES = { anger: 'content/anger.json', journal: 'content/journal.json' };
+  const cache = {}, pending = {};
+  A.content = {
+    files: FILES,
+    get: id => cache[id] || null,
+    load(id) {
+      if (cache[id]) return Promise.resolve(cache[id]);
+      if (!FILES[id]) return Promise.reject(new Error('unknown content ' + id));
+      if (!pending[id]) {
+        pending[id] = fetch(FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(d => { cache[id] = d; return d; })
+          .catch(e => { delete pending[id]; throw e; });
+      }
+      return pending[id];
+    },
+    loadAll() { return Promise.all(Object.keys(FILES).map(id => A.content.load(id).catch(() => null))); },
+    all: () => Object.values(cache)
+  };
+
+  /* ---------- storage + crypto ---------- */
+  let store, entries, key = null, hiddenAt = 0, query = '', promptBump = 0, jdraft = null;
+  function readStore() {
+    try { const raw = localStorage.getItem(JKEY); store = raw ? JSON.parse(raw) : null; } catch (e) { store = null; }
+    if (!store || typeof store !== 'object') store = { v: 1, enc: false, entries: [] };
+    entries = store.enc ? null : (Array.isArray(store.entries) ? store.entries : []);
+    key = null;
+  }
+  readStore();
+  const isLocked = () => !!store.enc && !entries;
+  const hasPass = () => !!store.enc;
+  const canCrypto = () => !!(window.crypto && crypto.subtle && window.isSecureContext !== false);
+  function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+  function unb64(str) { const s = atob(str), out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+  async function derive(pass, salt, iter) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter || ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function writeNow() {
+    if (store.enc) {
+      if (!key || !entries) return;
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(entries))));
+      store = { v: 1, enc: true, it: store.it || ITER, salt: store.salt, iv: b64(iv), data: b64(data) };
+    } else store = { v: 1, enc: false, entries };
+    try { localStorage.setItem(JKEY, JSON.stringify(store)); } catch (e) { toast('Could not save the journal. Is storage full?'); }
+  }
+  let chain = Promise.resolve();
+  const persist = () => (chain = chain.then(writeNow).catch(e => { console.error(e); toast('Could not save the journal'); }));
+  async function unlock(pass) {
+    try {
+      const k = await derive(pass, unb64(store.salt), store.it);
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(store.iv) }, k, unb64(store.data));
+      entries = JSON.parse(new TextDecoder().decode(pt));
+      if (!Array.isArray(entries)) entries = [];
+      key = k;
+      return true;
+    } catch (e) { return false; }
+  }
+  function lock() { if (store.enc) { entries = null; key = null; } }
+  async function setPass(pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    key = await derive(pass, salt, ITER);
+    store = { v: 1, enc: true, it: ITER, salt: b64(salt) };
+    await persist();
+  }
+  async function removePass() { store = { v: 1, enc: false, entries: entries || [] }; key = null; await persist(); }
+
+  /* ---------- entries ---------- */
+  const newId = () => 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  function withUnlocked(fn) {
+    if (!isLocked()) return fn();
+    unlockModal(fn);
+  }
+  function addEntry(e) {
+    return new Promise(resolve => withUnlocked(() => {
+      const entry = Object.assign({ id: newId(), t: Date.now(), kind: 'free', text: '' }, e);
+      entries.push(entry);
+      persist();
+      const h = A.markDone('journal');
+      resolve(entry);
+      if (A.view === 'journal' || A.view === 'today') A.render();
+      toast(h ? 'Saved. Journal checked off for today ✓' : 'Saved to your journal');
+    }));
+  }
+  function streak() {
+    if (!entries || !entries.length) return 0;
+    const days = new Set(entries.map(e => dayKey(e.t)));
+    let k = today(), n = 0;
+    if (!days.has(k)) k = addDays(k, -1);
+    while (days.has(k)) { n++; k = addDays(k, -1); }
+    return n;
+  }
+
+  /* ---------- prompts ---------- */
+  function partOfDay() { const h = new Date().getHours(); return h < 12 ? 'morning' : h >= 17 ? 'evening' : 'any'; }
+  function promptPool() {
+    const all = [];
+    A.content.all().forEach(c => (c.prompts || []).forEach(p => all.push(Object.assign({ area: c.title }, p))));
+    const pod = partOfDay();
+    const pool = all.filter(p => pod === 'any' ? p.when === 'any' : p.when === pod || p.when === 'any');
+    return pool.length ? pool : all;
+  }
+  function todaysPrompt() {
+    const pool = promptPool();
+    if (!pool.length) return null;
+    let h = 0; const s = today() + partOfDay();
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return pool[(h + promptBump) % pool.length];
+  }
+
+  /* ---------- modals ---------- */
+  function unlockModal(then) {
+    modal(`<h2>🔒 Unlock your journal</h2><p class="muted small">Enter your journal passcode.</p>
+      <input id="jp-in" type="password" autocomplete="current-password" placeholder="Passcode">
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="jp-ok">Unlock</button></div>`);
+    const inp = $('#jp-in');
+    setTimeout(() => inp && inp.focus(), 60);
+    const go = async () => {
+      $('#jp-ok').disabled = true;
+      const ok = await unlock(inp.value);
+      if (!ok) { $('#jp-ok').disabled = false; inp.value = ''; return toast('That passcode is not right'); }
+      closeModal();
+      if (then) then(); else A.render();
+    };
+    $('#jp-ok').onclick = go;
+    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+  function editor(opts) {
+    opts = opts || {};
+    const same = jdraft && jdraft.prompt === (opts.prompt || '') && jdraft.ref === (opts.ref || '');
+    const d = same ? jdraft : { prompt: opts.prompt || '', ref: opts.ref || '', text: opts.text || '', mood: opts.mood || '', editId: opts.editId || '' };
+    jdraft = d;
+    modal(`<h2>${esc(opts.title || (d.prompt ? 'Write' : 'Free write'))}</h2>
+      ${d.prompt ? `<p class="jprompt">${esc(d.prompt)}</p>` : '<p class="muted small">Anything on your mind. No rules, and no one else reads it.</p>'}
+      <textarea id="j-text" rows="9" placeholder="Start writing…">${esc(d.text)}</textarea>
+      <div class="lbl" style="margin-top:12px">How are you feeling? (optional)</div>
+      <div class="chips" id="j-moods">${MOODS.map(m => `<button class="chip${d.mood === m ? ' on' : ''}" data-m="${m}">${m}</button>`).join('')}</div>
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Close</button><button class="primary" id="j-ok">Save</button></div>`);
+    const ta = $('#j-text');
+    ta.oninput = () => { d.text = ta.value; };
+    setTimeout(() => ta.focus(), 80);
+    $('#j-moods').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; d.mood = d.mood === b.dataset.m ? '' : b.dataset.m; $$('#j-moods .chip').forEach(x => x.classList.toggle('on', x.dataset.m === d.mood)); };
+    $('#j-ok').onclick = () => {
+      const text = ta.value.trim();
+      if (!text) return toast('Write at least a few words first');
+      if (d.editId) {
+        withUnlocked(() => {
+          const e = entries.find(x => x.id === d.editId);
+          if (e) { e.text = text; e.mood = d.mood; e.edited = Date.now(); persist(); }
+          jdraft = null; closeModal(); A.render(); toast('Entry updated');
+        });
+        return;
+      }
+      jdraft = null; closeModal();
+      addEntry({ kind: opts.kind || (d.prompt ? 'prompt' : 'free'), title: opts.title || '', prompt: d.prompt, ref: d.ref, text, mood: d.mood });
+    };
+  }
+  function entryHTML(e, full) {
+    const ans = Array.isArray(e.answers) ? e.answers : [];
+    const body = full
+      ? `${e.prompt ? `<p class="jprompt">${esc(e.prompt)}</p>` : ''}${e.text ? `<p class="jtext">${esc(e.text)}</p>` : ''}${ans.map(a => `<div class="jqa"><div class="muted small">${esc(a.q)}</div><div>${esc(a.a)}</div></div>`).join('')}`
+      : esc((e.text || ans.map(a => a.a).join(' · ') || '').slice(0, 140)) + ((e.text || '').length > 140 ? '…' : '');
+    return body;
+  }
+  function viewModal(id) {
+    const e = entries && entries.find(x => x.id === id);
+    if (!e) return;
+    modal(`<div class="eyebrow">${esc(fmtDay(dayKey(e.t)))} · ${esc(fmtTime(e.t))}${e.mood ? ` · ${esc(e.mood)}` : ''}</div>
+      <h2 style="margin-top:4px">${esc(e.title || KIND[e.kind] || 'Entry')}</h2>${entryHTML(e, true)}
+      <div class="setup-nav"><button class="ghost danger" id="jv-del">Delete</button>${e.kind !== 'tool' ? '<button class="ghost" id="jv-edit">Edit</button>' : ''}<button class="primary" data-act="closeModal">Done</button></div>`);
+    $('#jv-del').onclick = () => confirmModal('Delete this entry?', '<p>It will be gone for good.</p>', 'Delete', () => {
+      entries = entries.filter(x => x !== e); persist(); A.render(); toast('Entry deleted');
+    }, true);
+    const ed = $('#jv-edit');
+    if (ed) ed.onclick = () => editor({ prompt: e.prompt, text: e.text, mood: e.mood, editId: e.id, title: 'Edit entry', ref: 'edit:' + e.id });
+  }
+  function passModal(change) {
+    if (!canCrypto()) return toast('This browser cannot encrypt. Open the app from its https address.');
+    modal(`<h2>${change ? 'Change passcode' : 'Lock your journal'}</h2>
+      <p class="muted small">Your entries will be encrypted on this phone. You'll need the passcode to read them.</p>
+      <p class="warnmsg">If you forget the passcode, your entries can't be recovered by anyone, including you.</p>
+      <label class="fld"><span>New passcode (at least 4 characters)</span><input id="ps-1" type="password" autocomplete="new-password"></label>
+      <label class="fld"><span>Type it again</span><input id="ps-2" type="password" autocomplete="new-password"></label>
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="ps-ok">Lock it</button></div>`);
+    $('#ps-ok').onclick = async () => {
+      const a = $('#ps-1').value, b = $('#ps-2').value;
+      if (a.length < 4) return toast('Use at least 4 characters');
+      if (a !== b) return toast("Those don't match");
+      $('#ps-ok').disabled = true;
+      await setPass(a);
+      closeModal(); A.render(); toast('Journal locked with your passcode');
+    };
+  }
+
+  /* ---------- view ---------- */
+  function lockedHTML() {
+    return `<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(today()))}</div><h1>Journal</h1></div></div>
+      <div class="card center lockcard"><div style="font-size:40px">🔒</div><h2>Your journal is locked</h2>
+        <p class="muted small">Enter your passcode to read and write.</p>
+        <input id="jl-in" type="password" autocomplete="current-password" placeholder="Passcode" style="margin:8px 0">
+        <button class="primary block" data-act="jUnlock">Unlock</button>
+        <button class="ghost sm" style="margin-top:14px" data-act="jForgot">Forgot it?</button></div>`;
+  }
+  function journalHTML() {
+    if (isLocked()) return lockedHTML();
+    if (!A.content.all().length) A.content.loadAll().then(() => { if (A.view === 'journal') A.render(); });
+    const p = todaysPrompt(), pod = partOfDay(), st = streak();
+    const q = query.trim().toLowerCase();
+    const list = entries.slice().sort((a, b) => b.t - a.t).filter(e => !q || JSON.stringify([e.text, e.prompt, e.title, e.mood, e.answers]).toLowerCase().includes(q));
+    let groups = '', last = '';
+    list.slice(0, 60).forEach(e => {
+      const k = dayKey(e.t);
+      if (k !== last) { groups += `<div class="sec">${esc(fmtDay(k))}</div>`; last = k; }
+      groups += `<button class="jentry" data-act="jOpen" data-id="${e.id}"><div class="muted small">${esc(fmtTime(e.t))} · ${esc(e.title || KIND[e.kind] || 'Entry')}${e.mood ? ` · ${esc(e.mood)}` : ''}</div><div class="jpre">${entryHTML(e, false)}</div></button>`;
+    });
+    const tools = [['morning-intention', '☀️ Morning intention'], ['evening-review', '🌙 Evening review'], ['three-good-things', '✨ Three good things'], ['expressive-writing', '✍️ Write it out'], ['anger-log', '🔥 Anger log']];
+    return `<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(today()))}</div><h1>Journal</h1></div><div class="hdr-r">${st ? `<span class="chip-s accent">${plural(st, 'day')} in a row</span>` : ''}${hasPass() ? '<button class="gear" data-act="jLock" aria-label="Lock journal">🔒</button>' : ''}</div></div>
+      <div class="card"><div class="lbl">${pod === 'morning' ? "This morning's prompt" : pod === 'evening' ? "Tonight's prompt" : "Today's prompt"}</div>
+        ${p ? `<p class="jprompt" style="margin-top:0">${esc(p.text)}</p>` : '<p class="muted">Loading prompts…</p>'}
+        <div class="row-btns" style="justify-content:flex-start"><button class="primary sm" data-act="jWrite"${p ? '' : ' disabled'}>Write</button><button class="ghost sm" data-act="jAnother">Another prompt</button><button class="ghost sm" data-act="jFree">Free write</button></div></div>
+      <div class="lbl" style="margin:14px 2px 6px">Guided</div>
+      <div class="chips">${tools.map(([id, l]) => `<button class="chip" data-act="growTool" data-tool="${id}" data-from="journal">${l}</button>`).join('')}</div>
+      ${entries.length ? `<input class="jsearch" id="j-search" type="search" placeholder="Search your entries" value="${esc(query)}">` : ''}
+      ${list.length ? groups : entries.length ? '<p class="muted center">Nothing matches that search.</p>' : `<div class="empty" style="padding:24px 10px"><h2>Your first entry</h2><p class="muted">Pick the prompt above or just write. A few lines is plenty.</p></div>`}
+      ${list.length > 60 ? `<p class="muted small center">Showing the latest 60. Search to find older entries.</p>` : ''}
+      <div class="card"><div class="lbl">Privacy</div>
+        <p class="small">Entries stay on this phone and are never uploaded. ${hasPass() ? 'They are encrypted with your passcode.' : 'Add a passcode to encrypt them.'}</p>
+        <p class="small muted">Backups from Settings include your journal${hasPass() ? ', still encrypted' : ' as plain text'}.</p>
+        <div class="row-btns" style="justify-content:flex-start">${hasPass() ? '<button class="ghost sm" data-act="jPassChange">Change passcode</button><button class="ghost sm" data-act="jPassRemove">Remove passcode</button>' : '<button class="ghost sm" data-act="jPassSet">🔒 Add a passcode</button>'}</div></div>
+      <p class="muted small center" style="margin:16px 8px">If writing brings up thoughts of harming yourself, stop and call or text <a href="tel:988">988</a>.</p>`;
+  }
+  A.addView('journal', journalHTML, 'journal');
+  A.addActs({
+    jWrite: () => { const p = todaysPrompt(); editor({ prompt: p ? p.text : '' }); },
+    jAnother: () => { promptBump++; A.render(); },
+    jFree: () => editor({}),
+    jOpen: el => viewModal(el.dataset.id),
+    jLock: () => { lock(); A.render(); toast('Journal locked'); },
+    jUnlock: async () => {
+      const inp = $('#jl-in');
+      if (!inp || !inp.value) return toast('Enter your passcode');
+      const ok = await unlock(inp.value);
+      if (!ok) { inp.value = ''; return toast('That passcode is not right'); }
+      A.render();
+    },
+    jForgot: () => confirmModal('Forgot your passcode?', '<p>There is no way to recover it. The only option is to delete the locked journal and start a new one. Your habits and everything else stay.</p>', 'Delete journal', () => {
+      localStorage.removeItem(JKEY); readStore(); A.render(); toast('Journal deleted. You can start fresh.');
+    }, true),
+    jPassSet: () => passModal(false),
+    jPassChange: () => withUnlocked(() => passModal(true)),
+    jPassRemove: () => withUnlocked(() => confirmModal('Remove the passcode?', '<p>Your entries will be stored without encryption on this phone.</p>', 'Remove', async () => { await removePass(); A.render(); toast('Passcode removed'); }))
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'j-search') {
+      query = e.target.value;
+      const pos = e.target.selectionStart;
+      A.render();
+      const s = $('#j-search');
+      if (s) { s.focus(); try { s.setSelectionRange(pos, pos); } catch (err) { /* ignore */ } }
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'jl-in') { const b = document.querySelector('[data-act="jUnlock"]'); if (b) b.click(); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hasPass() && !isLocked() && hiddenAt && Date.now() - hiddenAt > 5 * 60000) { lock(); if (A.view === 'journal') A.render(); }
+  });
+
+  A.addBackup({
+    key: 'journal',
+    get: () => (store.enc ? store : { v: 1, enc: false, entries: entries || [] }),
+    set: v => { if (v && typeof v === 'object') { localStorage.setItem(JKEY, JSON.stringify(v)); readStore(); } }
+  });
+  A.onReset(() => { localStorage.removeItem(JKEY); readStore(); });
+
+  A.journal = { add: addEntry, write: editor, isLocked, hasPass, prompt: todaysPrompt, count: () => (entries ? entries.length : null) };
+})();

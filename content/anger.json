@@ -1,0 +1,912 @@
+{
+  "id": "anger",
+  "title": "Anger toolkit",
+  "icon": "🔥",
+  "summary": "Catch anger early, cool down, and handle conflict without blowing up",
+  "intro": "Anger is a normal feeling. What you do with it is a skill, and skills can be learned. These 12 short lessons teach you to notice anger early, cool your body and your thoughts, take a proper time-out, and repair things when you slip. Read about one a day and try the tools as you go.",
+  "safety": "If you think you might hurt someone or yourself, leave the situation and call 911. You can call or text 988 (the 988 Suicide & Crisis Lifeline) at any time. If anger is turning into violence or fear at home, call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788.",
+  "lessons": [
+    {
+      "id": "anger-01",
+      "title": "Anger is a signal, not the enemy",
+      "minutes": 3,
+      "blocks": [
+        { "p": "You are not here because you feel anger. Everyone does. It is a normal human emotion, and it can be anything from a flicker of irritation to full rage." },
+        { "p": "Anger is a signal. It tells you something feels unfair, threatening or blocked. That signal is often worth listening to." },
+        { "h": "Anger and aggression are different things" },
+        { "p": "**Anger** is a feeling. **Aggression** is a behavior: yelling in someone's face, throwing things, threats, insults, hitting. You can feel very angry and still choose not to be aggressive." },
+        { "p": "This matters because you can't switch a feeling off. But you can learn to steer what you do next. That is the whole point of this toolkit." },
+        { "h": "What blow-ups cost" },
+        { "p": "Blowing up can seem to work in the moment. The tension drops. People back off. Those are short-term payoffs, and they come with a long-term bill:" },
+        { "list": [
+          "People you love start to feel on edge around you.",
+          "Trust at work drops, and you can get passed over or written up.",
+          "You carry guilt and shame afterward.",
+          "The original problem is still there, now with a fight on top of it.",
+          "Your body pays too. Anger raises your heart rate and blood pressure."
+        ] },
+        { "example": "Marcus snaps at his teenage son over a messy kitchen. The kitchen gets cleaned. But his son stops telling him things, and Marcus spends the evening feeling like a bad dad. The yelling got him a clean counter and cost him a week of closeness." },
+        { "h": "Two myths to drop" },
+        { "p": "**\"I just need to let it out.\"** Venting hard, punching a wall or screaming does not drain anger. It tends to make anger and aggression grow, and it does nothing to solve the problem." },
+        { "p": "**\"This is just how I am.\"** How you express anger is learned. What is learned can be relearned, one situation at a time." },
+        { "quote": "any one can get angry—that is easy—or give or spend money; but to do this to the right person, to the right extent, at the right time, with the right motive, and in the right way, that is not for every one, nor is it easy", "by": "Aristotle", "work": "Nicomachean Ethics, Book II", "translator": "W. D. Ross" },
+        { "p": "You don't have to become a calm person overnight. You only have to get a little better at the gap between feeling it and acting on it." },
+        { "tip": "If your anger has led to violence, or people close to you are afraid of you, please also talk with a counselor. This app can support that work but can't replace it." }
+      ],
+      "practice": "Today, each time you feel irritated, say to yourself: \"That's anger. It's a signal.\" Don't try to fix it yet. Just name it.",
+      "reflect": "What has losing your temper cost you so far, and what would you most like to protect or get back?",
+      "sources": [
+        { "label": "APA: Control anger before it controls you", "url": "https://www.apa.org/topics/anger/control" },
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" }
+      ]
+    },
+    {
+      "id": "anger-02",
+      "title": "Your anger meter",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Anger rarely goes from zero to explosion in one step. It climbs. If you can tell how high you are, you can do something before you reach the top." },
+        { "p": "The anger meter is a simple 1 to 10 scale. A 1 means you are completely calm. A 10 means you have lost control and are doing things you will regret." },
+        { "h": "The four zones" },
+        { "list": [
+          "**1 to 3, low.** Calm to annoyed. You can think clearly. Your job here is just to notice.",
+          "**4 to 6, rising.** Frustrated to angry. Your body is heating up and your patience is thin. This is the best time to use a cool-down skill.",
+          "**7 to 9, hot.** Very angry to furious. Thinking clearly gets hard. This is time-out territory. Step away now.",
+          "**10, out of control.** The explosion. The goal of everything in this toolkit is to never get here."
+        ] },
+        { "h": "Find your point of no return" },
+        { "p": "Somewhere on the scale there is a number where your good sense stops working. Past it, you say the cruel thing or slam the door. For some people that is an 8. For others it is a 6." },
+        { "p": "Think back to your last few blow-ups and guess where yours is. Then set your action point two numbers below it. If you lose it at 8, you act at 6." },
+        { "example": "Dana gets an email from her manager moving a deadline up. She checks in: tight jaw, typing hard, already writing a sharp reply in her head. That's a 6. Her point of no return is around 8, so 6 is her cue. She closes the laptop, walks to the kitchen for water, and answers ten minutes later." },
+        { "h": "Why a number helps" },
+        { "p": "Putting a number on anger makes you step back and look at it for a second. That small pause is often enough to give you a choice." },
+        { "p": "It also shows you patterns. Check your number a few times a day for a week and you will start to see when and where you run hot." },
+        { "tip": "As long as you are below 10, you still have a choice. The earlier you use it, the easier it is." }
+      ],
+      "tool": "anger-meter",
+      "practice": "Check your number three times today: mid-morning, mid-afternoon and evening. Use the anger meter tool to log the highest one.",
+      "reflect": "Where is your point of no return on the 1 to 10 scale, and what number will be your signal to act?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "SAMHSA: Anger management CBT manual", "url": "https://library.samhsa.gov/sites/default/files/anger_management_manual_508_compliant.pdf" }
+      ]
+    },
+    {
+      "id": "anger-03",
+      "title": "Spot it early: your warning signs",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Anger feels like it comes out of nowhere. It doesn't. Your body and mind send warning signs first. They are easy to miss until you know what to look for." },
+        { "p": "Warning signs come in four types. Most people have a few favorites in each." },
+        { "h": "Physical: what your body does" },
+        { "list": [
+          "Heart beating faster",
+          "Tight chest, jaw or shoulders",
+          "Feeling hot or flushed",
+          "Clenched fists, shaky hands"
+        ] },
+        { "h": "Behavioral: what you start doing" },
+        { "list": [
+          "Raising your voice or going icy quiet",
+          "Pacing, staring, pointing",
+          "Slamming doors, cupboards or keys",
+          "Typing or driving harder than usual"
+        ] },
+        { "h": "Emotional: what is under the anger" },
+        { "p": "Anger often arrives with other feelings, or covers them up. Hurt, fear, embarrassment, jealousy, or feeling disrespected are common ones. Naming the feeling underneath can take a lot of heat out." },
+        { "h": "Thoughts: what you tell yourself" },
+        { "list": [
+          "\"They're doing this on purpose.\"",
+          "\"Nobody respects me.\"",
+          "Replaying the insult again and again",
+          "Picturing how you will get back at them"
+        ] },
+        { "example": "Luis is stuck behind a slow driver in the left lane. He notices his hands gripping the wheel (physical), that he is tailgating (behavioral), a flash of feeling disrespected (emotional), and the thought \"this guy is doing it on purpose\" (thought). Four warning signs before anything has actually happened." },
+        { "h": "Your earliest sign is your best one" },
+        { "p": "Try to find the sign that shows up first for you. For a lot of people it is physical, like a tight jaw or a hot face. That is your early alarm." },
+        { "p": "When the alarm goes off, check your anger meter and pick one cool-down action. You will build your list of those in the next few lessons." },
+        { "tip": "Ask someone you trust what they see just before you get angry. Other people often spot your signs before you do." }
+      ],
+      "tool": "cooldown-plan",
+      "practice": "Open your cool-down plan and fill in your warning signs. Leave the other parts for later lessons if you like.",
+      "reflect": "What is the very first sign that you are getting angry, and where in your body do you feel it?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "NHS: Get help with anger", "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/" }
+      ]
+    },
+    {
+      "id": "anger-04",
+      "title": "The time-out, done right",
+      "minutes": 4,
+      "blocks": [
+        { "p": "The time-out is one of the most useful anger skills there is. When you are heading toward your point of no return, you stop, leave, cool down, and come back. It can work even when your anger is climbing fast." },
+        { "p": "Done badly, though, it looks like storming off. So the details matter." },
+        { "h": "Set it up before you need it" },
+        { "p": "Pick a calm moment and tell the people you live or work closely with what you are doing. Agree on a short phrase that means \"I need a break, and I will come back.\" Either of you can call it." },
+        { "example": "\"I'm working on my temper. When I say 'I need a time-out,' it means I'm getting too angry to talk well. I'll step out for about twenty minutes, and then I'll come back so we can finish. It's not me walking out on you.\"" },
+        { "h": "The four steps" },
+        { "steps": [
+          "**Say it.** Use your phrase, calmly, as an \"I\" statement. Not \"you're impossible, I'm leaving.\"",
+          "**Leave.** Go to another room or outside. No parting shot, no slammed door.",
+          "**Cool down.** Give yourself time to really settle. About 20 minutes is a good place to start. Walk, breathe slowly, splash water on your face, call someone steady.",
+          "**Come back.** Return when you said you would. Either finish the talk or agree on a time to finish it."
+        ] },
+        { "h": "What a time-out is not" },
+        { "list": [
+          "It is not the silent treatment. Stonewalling has no return time. A time-out always does.",
+          "It is not a way to win, punish or dodge a topic for good.",
+          "It is not time to stew. Rehearsing your comeback keeps you hot.",
+          "It is not a drive or a drink. Don't get behind the wheel while enraged, and don't use alcohol to calm down."
+        ] },
+        { "quote": "The greatest remedy for anger is delay: beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it: if it delays, it will come to an end.", "by": "Seneca", "work": "On Anger, Book II", "translator": "Aubrey Stewart (1900)" },
+        { "h": "If the other person won't let you go" },
+        { "p": "Say once more, calmly, that you will be back, and then go. Coming back every time is what builds trust in the time-out. Each time you return, it looks less like walking out." },
+        { "tip": "At work, a time-out can be as simple as \"Let me think about that and get back to you this afternoon.\"" }
+      ],
+      "tool": "time-out",
+      "practice": "Choose your time-out phrase today and explain it to one person who needs to know. Run through the time-out tool once while you are calm.",
+      "reflect": "Who do you need to explain your time-out to, and what exactly will you say to them?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "Mayo Clinic: Anger management, 10 tips", "url": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/anger-management/art-20045434" }
+      ]
+    },
+    {
+      "id": "anger-05",
+      "title": "Cool your body first",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Anger is physical. Your heart speeds up, your blood pressure rises, and your body floods with stress hormones like adrenaline. You are primed to fight." },
+        { "p": "It is very hard to think your way out of that state. So start with the body. When the body settles, the mind follows." },
+        { "h": "Slow breathing" },
+        { "p": "This is one of the fastest tools you have, and nobody can see you doing it." },
+        { "steps": [
+          "Breathe in slowly through your nose. Let the air go low, so your belly moves more than your chest.",
+          "Hold for a second.",
+          "Breathe out slowly, as if through a straw.",
+          "Repeat at least three times. A couple of minutes is better."
+        ] },
+        { "p": "You can add a calm word on each out-breath, like \"easy\" or \"slow down.\" It gives your mind something to do besides argue." },
+        { "h": "Tense and release" },
+        { "p": "Anger hides in your muscles. Tightening a muscle on purpose and then letting go helps you feel the difference and drop the tension." },
+        { "steps": [
+          "Clench your fists hard for about five seconds. Let go and feel your hands loosen.",
+          "Lift your shoulders toward your ears. Hold. Drop them.",
+          "Scrunch up your face and jaw. Hold. Release.",
+          "Scan your body for any tension that is left and let it soften."
+        ] },
+        { "p": "If anything hurts, ease off, or skip the tensing and just relax the muscle." },
+        { "h": "Move" },
+        { "p": "That rush of energy wants to go somewhere. Give it a safe exit. Take a brisk walk, climb some stairs, do push-ups, or tackle a chore that uses your arms and legs." },
+        { "p": "Skip the punching bag and the angry workout where you picture someone's face. Acting out aggression tends to keep anger going." },
+        { "example": "Priya's mother criticizes her parenting on the phone. Priya feels her face go hot. She says, \"Mom, I'll call you back in a bit,\" walks around the block twice while breathing slowly, and calls back feeling like a 3 and not a 7." },
+        { "tip": "Practice slow breathing once a day while you are calm. Skills you have practiced are the ones that show up under pressure." }
+      ],
+      "practice": "Do three slow breaths right now. Then choose one moment today, such as a red light or a loading screen, to do them again.",
+      "reflect": "Which body skill fits you best: breathing, relaxing your muscles, or moving? When will you practice it?",
+      "sources": [
+        { "label": "APA: Control anger before it controls you", "url": "https://www.apa.org/topics/anger/control" },
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "Mayo Clinic: Anger management, 10 tips", "url": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/anger-management/art-20045434" }
+      ]
+    },
+    {
+      "id": "anger-06",
+      "title": "Hot thoughts and how to cool them",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Two people get cut off in traffic. One shrugs. One is furious for an hour. The event was the same. What each person told themselves about it was different." },
+        { "p": "This is good news. You can't control other drivers, your boss or your family. You can learn to catch what you tell yourself." },
+        { "quote": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.", "by": "Marcus Aurelius", "work": "Meditations, Book VIII", "translator": "George Long" },
+        { "h": "Four common thinking traps" },
+        { "list": [
+          "**Shoulds and demands.** \"He should know better.\" \"People must treat me fairly.\" Wanting fairness is normal. Demanding it turns every letdown into an outrage.",
+          "**Always and never.** \"You never listen.\" \"This always happens to me.\" These are rarely true, and they make the problem feel unsolvable.",
+          "**Mind reading.** \"She did that to make me look stupid.\" You are guessing at a motive and then reacting as if you know.",
+          "**Labeling.** \"What an idiot.\" Once a person becomes a label, it gets easier to treat them badly."
+        ] },
+        { "h": "Cooling a hot thought" },
+        { "steps": [
+          "**Catch it.** Write down the exact sentence in your head.",
+          "**Name the trap.** Is it a should, an always or never, mind reading, or a label?",
+          "**Check the facts.** What supports this thought? What doesn't fit it? What else could explain what happened?",
+          "**Write a cooler, fairer thought.** Not a fake happy one. One that is true and that you can live with."
+        ] },
+        { "example": "Hot thought: \"My partner left the dishes again. She doesn't care about me at all.\" Trap: always or never, plus mind reading. Facts: she worked a double shift, and she did the laundry yesterday. Cooler thought: \"I'm annoyed about the dishes. She's worn out, not out to get me. I'll ask about it tomorrow.\"" },
+        { "p": "Notice the cooler thought still includes being annoyed. You are not pretending everything is fine. You are trading an exaggerated thought for an accurate one." },
+        { "h": "When there's no time to think" },
+        { "p": "In the heat of the moment, use a short stop phrase: \"Don't go there,\" or \"Not worth it.\" Then do the fuller check later, when you are below a 4." },
+        { "tip": "Try swapping \"should\" for \"I'd like.\" \"I'd like him to be on time\" is a preference you can talk about. \"He should be on time\" is a verdict." }
+      ],
+      "tool": "cool-thoughts",
+      "practice": "Next time you notice a hot thought, write it down word for word. Then run it through the cool thoughts tool.",
+      "reflect": "Which thinking trap do you fall into most, and what is a recent example?",
+      "sources": [
+        { "label": "APA: Control anger before it controls you", "url": "https://www.apa.org/topics/anger/control" },
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" }
+      ]
+    },
+    {
+      "id": "anger-07",
+      "title": "How anger escalates",
+      "minutes": 3,
+      "blocks": [
+        { "p": "A blow-up is not one moment. It has a shape, and the shape tends to repeat. When you can see the whole cycle, you can see where to step in." },
+        { "h": "Phase 1: the build-up" },
+        { "p": "This is everything before the explosion. Something sets you off, your warning signs appear, and your number climbs. It can take seconds, or it can simmer for days." },
+        { "p": "The build-up is where all your skills live. Checking your number, breathing, cooling a hot thought and calling a time-out only work here." },
+        { "h": "Phase 2: the explosion" },
+        { "p": "This is a 10 on your meter. Yelling, insults, threats, breaking things, or violence. Once you are here, there is very little you can do except stop and leave." },
+        { "h": "Phase 3: the aftermath" },
+        { "p": "Then come the consequences. Guilt, shame and regret. A partner who won't look at you, kids who go quiet, trouble at work, sometimes legal or money problems." },
+        { "p": "Many people make sincere promises here. But promises made in the aftermath don't hold on their own, because they don't change what happens in the next build-up." },
+        { "h": "Where to step in" },
+        { "p": "Early, every time. The cycle only breaks during the build-up. The earlier you act, the less effort it takes." },
+        { "example": "Jamal's pattern at work: a coworker misses a handoff (trigger). He says nothing but stews all morning (build-up). At 3 p.m. he tears into the coworker in front of the team (explosion). He spends the evening dreading a talk with his manager (aftermath). His best step-in point was at 10 a.m., when he first noticed his jaw clenching." },
+        { "quote": "A dispute nourishes itself as it proceeds, and takes hold of those who plunge too deeply into it: it is easier to stand aloof than to extricate oneself from a struggle.", "by": "Seneca", "work": "On Anger, Book III", "translator": "Aubrey Stewart (1900)" },
+        { "h": "Slow burns count too" },
+        { "p": "If you tend to hold things in and then erupt, your build-up is just long and quiet. Your step-in point is the first time you notice you are replaying something. Deal with it then, while it is still small." },
+        { "tip": "After any flare-up, ask one question: \"When was the earliest moment I could have done something different?\"" }
+      ],
+      "practice": "Sketch your last blow-up as three phases: build-up, explosion, aftermath. Circle the earliest point where you could have used a skill.",
+      "reflect": "Think of your most recent blow-up. What happened in the build-up, and where could you have stepped in?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "SAMHSA: Anger management CBT manual", "url": "https://library.samhsa.gov/sites/default/files/anger_management_manual_508_compliant.pdf" }
+      ]
+    },
+    {
+      "id": "anger-08",
+      "title": "Triggers and patterns",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Some situations light you up again and again. Those are your triggers. You can't plan for anger in general, but you can plan for a specific trigger." },
+        { "h": "Common triggers" },
+        { "list": [
+          "Feeling disrespected, ignored or talked down to",
+          "Being treated unfairly and feeling powerless to change it",
+          "Being interrupted or blocked when you are trying to get something done",
+          "Waiting: traffic, lines, hold music",
+          "Certain topics with certain people, such as money, chores or the past"
+        ] },
+        { "h": "Stress stacks" },
+        { "p": "The thing you blow up at is often not the real cause. It is just the last item on the pile. A bad night's sleep, a tense meeting and a late bill come first, and then somebody leaves a wet towel on the floor." },
+        { "p": "When you are already carrying a lot, your starting number is higher. You might begin the day at a 4 and not a 1, so it takes much less to push you over." },
+        { "h": "Check your state" },
+        { "p": "Before you decide someone is being impossible, run a quick check on yourself:" },
+        { "list": [
+          "**Tired?** Too little sleep can leave you irritable and easily frustrated.",
+          "**Hungry?** Notice whether your flare-ups tend to come when you have gone a long time without eating.",
+          "**Been drinking?** Alcohol can make some people more aggressive.",
+          "**Cutting down on nicotine?** Feeling irritable or on edge is a common withdrawal symptom. It fades with time.",
+          "**Overloaded?** Long hours and no breaks leave you with nothing in reserve."
+        ] },
+        { "p": "This is not about excuses. It is about knowing when you are running at higher risk, so you can go easier on the people around you and on yourself." },
+        { "example": "Three days into cutting back on vaping, Erin notices she has snapped at her partner every evening around 6. She is tired, hungry and craving at the same time. She starts eating a snack on the way home and tells her partner, \"The first half hour after work is my rough patch right now. It's not about you.\"" },
+        { "h": "Track it to see it" },
+        { "p": "Patterns are hard to see from the inside. A short log after each flare-up shows them quickly. Note what happened, your number, your warning signs, what you did, and what you would try next time." },
+        { "tip": "Once you know a trigger, you can plan around it. Change the time you have hard talks, take a different route, or put ten quiet minutes between work and home." }
+      ],
+      "tool": "anger-log",
+      "practice": "Log one flare-up today with the anger log, even a small one. Small ones are the easiest to learn from.",
+      "reflect": "What are your top three triggers, and what state are you usually in when they get to you?",
+      "sources": [
+        { "label": "NHS: Get help with anger", "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/" },
+        { "label": "Smokefree.gov: Managing nicotine withdrawal", "url": "https://smokefree.gov/challenges-when-quitting/withdrawal/managing-nicotine-withdrawal" },
+        { "label": "NHLBI: Sleep deprivation and deficiency", "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation" }
+      ]
+    },
+    {
+      "id": "anger-09",
+      "title": "Conflict without combat",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Managing anger does not mean swallowing it. If something is wrong, you get to say so. The skill is saying it in a way that solves the problem and doesn't start a war." },
+        { "h": "Three ways to handle a conflict" },
+        { "list": [
+          "**Aggressive:** my needs matter and yours don't. Yelling, blaming, threatening. You may win the moment and lose the relationship.",
+          "**Passive:** your needs matter and mine don't. You say nothing, resentment builds, and it leaks out later or explodes.",
+          "**Assertive:** my needs matter and so do yours. You say what you feel and what you need, clearly and with respect."
+        ] },
+        { "p": "Assertive is the target. It is not a softer kind of aggression. It is a different thing." },
+        { "h": "Respond, don't react" },
+        { "p": "Reacting is blurting out whatever comes up first. Responding is slowing down, thinking about what you want to say, and listening before you answer. If you are above a 3, you are not ready for this talk. Take a time-out first." },
+        { "h": "Before you bring it up" },
+        { "steps": [
+          "**Name the problem.** What exactly happened? Stick to one issue.",
+          "**Name the feeling.** Frustrated, hurt, worried, embarrassed?",
+          "**Name the impact.** What did it cause for you?",
+          "**Decide if it's worth raising.** Some things are. Some you can let go.",
+          "**Pick a time and talk it through.** Say how you see it, how you feel, and what you would like to change. Then listen."
+        ] },
+        { "h": "Use \"I\" statements" },
+        { "p": "\"You\" statements sound like attacks and get a defense back. \"I\" statements describe your side. A simple shape: *I feel ... when ... because ... I'd like ...*" },
+        { "example": "\"You\" version: \"You're always late. You don't care about anyone's time but your own.\" \"I\" version: \"I get frustrated when I'm waiting twenty minutes, because we missed the start of the movie. I'd like you to text me if you're running behind.\"" },
+        { "h": "Listen for what is underneath" },
+        { "p": "When someone criticizes you, it is natural to get defensive. Try to hear the message under the words. A partner who complains that you are never home may be saying \"I miss you.\"" },
+        { "tip": "Skip sarcasm. It feels like humor to you and lands like an insult on everyone else." }
+      ],
+      "practice": "Pick one small annoyance from this week and write it as an \"I\" statement. Say it out loud once before you use it for real.",
+      "reflect": "In conflict, do you lean more aggressive or more passive? What would the assertive version sound like in one situation you are facing?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "Mayo Clinic: Anger management, 10 tips", "url": "https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/anger-management/art-20045434" },
+        { "label": "APA: Control anger before it controls you", "url": "https://www.apa.org/topics/anger/control" }
+      ]
+    },
+    {
+      "id": "anger-10",
+      "title": "Repair after you lose your temper",
+      "minutes": 4,
+      "blocks": [
+        { "p": "You will slip. Everyone learning this does. A slip does not erase your progress, but what you do afterward matters a great deal." },
+        { "p": "The aftermath of a blow-up usually brings guilt and shame. Guilt about what you did can be useful when it points you toward repair. Deciding you are simply a bad person repairs nothing." },
+        { "h": "First, cool all the way down" },
+        { "p": "Don't try to repair at a 6. Take your time-out. A rushed apology that turns into round two makes things worse." },
+        { "h": "Own it" },
+        { "p": "Say what you did, in plain words, without softening it. \"I yelled at you and called you lazy\" is ownership. \"Things got heated\" is not." },
+        { "h": "Apologize without excuses" },
+        { "p": "Keep the other person's behavior out of your apology. The moment you say \"I'm sorry, but you...\" it sounds like blame, not an apology." },
+        { "list": [
+          "Skip: \"I'm sorry if you were upset.\"",
+          "Skip: \"I'm sorry, but you pushed my buttons.\"",
+          "Say: \"I'm sorry I yelled. That was not okay, and it's on me.\""
+        ] },
+        { "p": "You may still have a real complaint. Keep it for a separate, calm conversation. Mixing it in weakens the apology." },
+        { "h": "Make it right" },
+        { "p": "Ask what the other person needs, and listen without defending yourself. Fix what can be fixed. Then say what you will do differently next time, and make it specific." },
+        { "example": "\"I'm sorry I snapped at you in the meeting this morning. You didn't deserve that, especially in front of the team. Next time I disagree, I'll bring it to you one on one. Is there anything I can do to set it right with the group?\"" },
+        { "h": "Give it time" },
+        { "p": "The other person does not owe you instant forgiveness. If you have blown up many times, they have good reason to wait and see. Trust comes back through changed behavior, repeated." },
+        { "h": "Then learn from it" },
+        { "p": "Once things are calmer, run the slip through your anger log. Look for the earliest point where you could have stepped in, and add what you learn to your cool-down plan." },
+        { "quote": "Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat.", "by": "Seneca", "work": "On Anger, Book III", "translator": "Aubrey Stewart (1900)" },
+        { "tip": "If you have been violent, or the people close to you are afraid of you, an apology is not enough. Please reach out to a counselor or an anger management program. See the safety note on this path's main page." }
+      ],
+      "practice": "Is there one apology you still owe? Write it out using the three parts: what I did, I'm sorry, what I'll do differently.",
+      "reflect": "Think of a time you lost your temper and never really repaired it. What would owning it sound like?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "Harvard Health: The art of a heartfelt apology", "url": "https://www.health.harvard.edu/blog/the-art-of-a-heartfelt-apology-2021041322366" }
+      ]
+    },
+    {
+      "id": "anger-11",
+      "title": "Anger and the rest of your life",
+      "minutes": 4,
+      "blocks": [
+        { "p": "The skills so far are for the moment anger shows up. This lesson is about making it show up less. How you live day to day sets your starting number." },
+        { "p": "If you are already working on other habits in this app, you are doing some of this without knowing it." },
+        { "h": "Sleep" },
+        { "p": "Not getting enough sleep can leave you short-tempered, and it can make other people's moods and reactions harder to read. That is a rough combination for anyone with a temper." },
+        { "p": "Protecting your sleep is part of managing anger. A regular bedtime is a good place to start." },
+        { "h": "Alcohol" },
+        { "p": "Alcohol can make some people more aggressive. If your worst blow-ups tend to happen after drinking, that is important to know." },
+        { "p": "Using a drink to calm down after a fight is also a trap. It is better to cool down with a walk, slow breathing or a phone call. And never have a hard conversation while drinking." },
+        { "h": "Nicotine and caffeine" },
+        { "p": "Cutting down on nicotine can leave you irritable for a while. That is withdrawal, and it fades. Warn the people close to you and lean on your cool-down plan." },
+        { "p": "Too much caffeine can leave you jittery and anxious, and it can get in the way of sleep. If you are on edge by mid-afternoon, look at how much coffee or energy drink you have had." },
+        { "h": "Overwork" },
+        { "p": "Long hours with no breaks keep your stress high, and stress makes anger harder to keep in check. You then bring home whatever patience is left, which is often not much." },
+        { "p": "Build in small gaps. Take a real lunch, ten minutes alone between work and home, and one evening a week with nothing in it." },
+        { "h": "Movement" },
+        { "p": "Regular physical activity can lower the stress that feeds anger. It doesn't have to be the gym. A brisk daily walk counts." },
+        { "example": "Tom mapped his worst week. He slept about five hours a night, had four coffees before noon, had no lunch, and had two beers when he got home. Every blow-up happened between 6 and 8 p.m. He didn't need a new anger skill for that week. He needed lunch and a bedtime." },
+        { "h": "Pick one lever" },
+        { "p": "Don't try to change everything at once. Choose the one thing above that most often comes before your bad days and start there." },
+        { "tip": "If you feel angry most of the time, or it comes with feeling low or hopeless, talk with a doctor or counselor. Anger can be part of something else that is treatable." }
+      ],
+      "practice": "Choose one lever (sleep, alcohol, caffeine, workload or movement) and make one small change to it today.",
+      "reflect": "Which daily habit has the biggest effect on your temper, and what is one small change you could make this week?",
+      "sources": [
+        { "label": "NHS: Get help with anger", "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anger/" },
+        { "label": "NHLBI: Sleep deprivation and deficiency", "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation" },
+        { "label": "FDA: How much caffeine is too much?", "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" }
+      ]
+    },
+    {
+      "id": "anger-12",
+      "title": "Your plan for next time",
+      "minutes": 4,
+      "blocks": [
+        { "p": "You now have a full set of tools. This last lesson puts them into one plan that you can follow when you are too angry to think." },
+        { "p": "That is the reason for a written plan. At a 7, you won't come up with good ideas. You will do whatever you have already decided and practiced." },
+        { "h": "What you have learned" },
+        { "list": [
+          "Anger is a signal. Aggression is a choice.",
+          "The anger meter tells you how close you are to your point of no return.",
+          "Your warning signs are your early alarm.",
+          "A time-out means leave, cool down and come back.",
+          "Cool the body first, then the thoughts.",
+          "The cycle breaks in the build-up, not after.",
+          "Triggers and your state (tired, hungry, drinking, withdrawing, overworked) can raise your starting number.",
+          "Say what you need with \"I\" statements.",
+          "When you slip, own it and repair it."
+        ] },
+        { "h": "Update your cool-down plan" },
+        { "p": "Open your plan and go through each part with what you know now:" },
+        { "steps": [
+          "**My warning signs.** Put your earliest one first.",
+          "**My time-out phrase.** Have the people who need to know heard it?",
+          "**My cool-down actions.** Keep the ones that worked. Drop the ones you never use.",
+          "**People I can call.** Choose steady people who calm you down, not ones who wind you up.",
+          "**Why this matters to me.** Write the real reason. This is what you will read at a 7."
+        ] },
+        { "example": "Ana's plan. Signs: hot face, talking fast. Phrase: \"I need twenty minutes.\" Actions: walk the dog, slow breathing, cold water on my wrists. Call: my sister. Why: \"I want my kids to feel safe coming to me with bad news.\"" },
+        { "h": "Expect slips and count progress" },
+        { "p": "Progress here is not never getting angry. It is fewer blow-ups, lower peaks, quicker recovery and better repair. If you used to hit 10 every week and now it is once a month, that is real change." },
+        { "quote": "If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry.", "by": "Epictetus", "work": "Discourses, Book II, Chapter 18", "translator": "George Long" },
+        { "h": "Keep going" },
+        { "p": "Check your anger meter each day, log your flare-ups, and look at your plan again every few weeks. Come back to any lesson when you need it." },
+        { "p": "If you want more support, an anger management class or a counselor who uses cognitive behavioral therapy can take you further. Asking for that is a sign you are taking this seriously." },
+        { "tip": "Keep your plan where you can reach it in ten seconds. You can reopen it any time from the tools list." }
+      ],
+      "tool": "cooldown-plan",
+      "practice": "Update your cool-down plan now, then tell one person on your call list that they are on it.",
+      "reflect": "What has changed in how you handle anger since you started, and what is the one skill you most want to keep practicing?",
+      "sources": [
+        { "label": "SAMHSA: Anger management participant workbook", "url": "https://library.samhsa.gov/sites/default/files/anger_management_workbook_508_compliant.pdf" },
+        { "label": "APA: Control anger before it controls you", "url": "https://www.apa.org/topics/anger/control" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "anger-meter",
+      "title": "Anger meter",
+      "icon": "🌡️",
+      "summary": "Rate your anger from 1 to 10 and see what to do next",
+      "minutes": 2,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "scale",
+          "key": "level",
+          "title": "How angry are you right now?",
+          "min": 1,
+          "max": 10,
+          "labels": {
+            "1": "Calm",
+            "2": "Slightly bothered",
+            "3": "Annoyed",
+            "4": "Frustrated",
+            "5": "Angry",
+            "6": "Very angry",
+            "7": "Heated, hard to think",
+            "8": "Furious",
+            "9": "About to explode",
+            "10": "Out of control"
+          },
+          "advice": [
+            { "upTo": 3, "text": "Low. Just notice it. Name what set it off and what you feel. If it isn't climbing, you don't need to do anything else." },
+            { "upTo": 6, "text": "Rising. Use a cool-down skill now, while it is still easy: three slow breaths, drop your shoulders, take a short walk. Hold off on any hard conversation." },
+            { "upTo": 9, "text": "Hot. Take a time-out now. Say your phrase, leave calmly, and give yourself at least 20 minutes before you go back." },
+            { "upTo": 10, "text": "Stop and leave the situation right now. Don't drive. If you might hurt someone or yourself, call 911, or call or text 988." }
+          ]
+        },
+        {
+          "type": "choice",
+          "key": "signs",
+          "title": "What do you notice in yourself?",
+          "options": [
+            "Fast heartbeat",
+            "Tight jaw, chest or shoulders",
+            "Feeling hot",
+            "Raised voice",
+            "Pacing or restless",
+            "Replaying what happened",
+            "Wanting to get back at someone",
+            "Nothing much"
+          ],
+          "multi": true,
+          "other": true
+        },
+        {
+          "type": "text",
+          "key": "trigger",
+          "title": "What set it off?",
+          "help": "A few words is enough.",
+          "placeholder": "For example: comment from my boss in the meeting",
+          "long": false
+        },
+        {
+          "type": "choice",
+          "key": "next",
+          "title": "What will you do next?",
+          "options": [
+            "Just keep an eye on it",
+            "Slow breathing",
+            "Relax my muscles",
+            "Take a walk",
+            "Take a time-out",
+            "Cool a hot thought",
+            "Call someone steady"
+          ],
+          "multi": true,
+          "other": true
+        }
+      ]
+    },
+    {
+      "id": "time-out",
+      "title": "Time-out",
+      "icon": "⏸️",
+      "summary": "Step away, cool down, and come back to finish the talk",
+      "minutes": 25,
+      "save": "none",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Say your time-out phrase",
+          "text": "Say it calmly, one time: \"I need a time-out. I'll be back in about 20 minutes and we can finish.\" No last word. No blame."
+        },
+        {
+          "type": "info",
+          "title": "Leave calmly",
+          "text": "Go to another room or step outside. Close the door gently. If you might hurt someone or yourself, get farther away and call 911."
+        },
+        {
+          "type": "timer",
+          "title": "Cool down for 20 minutes",
+          "seconds": 1200,
+          "text": "Do: breathe slowly with the circle, walk, drink water, loosen your jaw and shoulders, or call someone steady. Don't: replay the argument, plan your comeback, send texts about it, drive while enraged, or drink alcohol. If you are still above a 3 when the timer ends, take more time and let the other person know.",
+          "breathe": true
+        },
+        {
+          "type": "info",
+          "title": "Check your number",
+          "text": "Where are you on the 1 to 10 scale now? If you are at 3 or below, you are ready to go back. If not, send a short message, \"I need a bit longer. I'll be back by ...\" and keep cooling down."
+        },
+        {
+          "type": "info",
+          "title": "Go back and finish",
+          "text": "Go back when you said you would. Start with \"Thanks for giving me a minute.\" Use \"I\" statements, stay on one issue and listen. If it heats up again, call another time-out or agree on a time to finish later. Always come back."
+        }
+      ]
+    },
+    {
+      "id": "cooldown-plan",
+      "title": "My cool-down plan",
+      "icon": "🧊",
+      "summary": "Your personal plan for what to do when anger starts to climb",
+      "minutes": 8,
+      "save": "plan",
+      "steps": [
+        {
+          "type": "info",
+          "title": "Decide now, so you don't have to later",
+          "text": "When you are angry, it is hard to think. This plan does the thinking ahead of time. Fill in what you can today. You can reopen and edit it whenever you learn something new."
+        },
+        {
+          "type": "list",
+          "key": "signs",
+          "title": "My warning signs",
+          "help": "What do you notice first in your body, actions, feelings and thoughts? Put the earliest sign at the top.",
+          "placeholder": "For example: tight jaw",
+          "min": 1,
+          "max": 6
+        },
+        {
+          "type": "text",
+          "key": "phrase",
+          "title": "My time-out phrase",
+          "help": "A short, calm sentence that tells people you are stepping away and will come back.",
+          "placeholder": "I need a time-out. I'll be back in 20 minutes.",
+          "long": false
+        },
+        {
+          "type": "list",
+          "key": "actions",
+          "title": "My cool-down actions",
+          "help": "Things that bring your number down, and that you can do almost anywhere.",
+          "placeholder": "For example: walk around the block",
+          "min": 2,
+          "max": 6
+        },
+        {
+          "type": "list",
+          "key": "people",
+          "title": "People I can call",
+          "help": "Steady people who help you calm down, not people who will take your side and wind you up.",
+          "placeholder": "Name and number",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "text",
+          "key": "why",
+          "title": "Why this matters to me",
+          "help": "Write the real reason you want to handle anger differently. You will read this when it is hard.",
+          "placeholder": "For example: I want my kids to feel safe around me",
+          "long": true
+        }
+      ]
+    },
+    {
+      "id": "anger-log",
+      "title": "Anger log",
+      "icon": "📝",
+      "summary": "Look back at a flare-up and find what to try next time",
+      "minutes": 5,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "situation",
+          "title": "What happened?",
+          "help": "Just the facts: where you were, who was there, what was said or done.",
+          "placeholder": "For example: got home, sink full of dishes, I'd asked twice",
+          "long": true
+        },
+        {
+          "type": "scale",
+          "key": "level",
+          "title": "How high did your anger get?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Calm", "4": "Frustrated", "7": "Heated, hard to think", "10": "Out of control" },
+          "advice": [
+            { "upTo": 3, "text": "A low one. These are good practice for noticing your earliest signs." },
+            { "upTo": 6, "text": "Mid-range. This is the zone where cool-down skills work best. Which one could you have used?" },
+            { "upTo": 9, "text": "This was time-out territory. Look for the moment you passed a 6. That is your signal for next time." },
+            { "upTo": 10, "text": "A 10 is hard to look back on. Go easy on yourself and stay honest. If anyone was hurt or frightened, think about talking with a counselor." }
+          ]
+        },
+        {
+          "type": "choice",
+          "key": "signs",
+          "title": "Which warning signs did you notice?",
+          "options": [
+            "Fast heartbeat",
+            "Tight jaw, chest or shoulders",
+            "Feeling hot or flushed",
+            "Clenched fists",
+            "Raised voice",
+            "Went silent",
+            "Pacing",
+            "Felt hurt or disrespected",
+            "Felt scared or embarrassed",
+            "Replaying it in my head",
+            "Thoughts of getting even",
+            "Didn't notice any until too late"
+          ],
+          "multi": true,
+          "other": true
+        },
+        {
+          "type": "choice",
+          "key": "state",
+          "title": "What state were you in beforehand?",
+          "options": [
+            "Tired",
+            "Hungry",
+            "Stressed or overloaded",
+            "Had been drinking",
+            "Craving nicotine",
+            "Too much caffeine",
+            "Already upset about something else",
+            "Feeling fine"
+          ],
+          "multi": true,
+          "other": true
+        },
+        {
+          "type": "text",
+          "key": "thoughts",
+          "title": "What were you thinking?",
+          "help": "Write the exact words that went through your head.",
+          "placeholder": "For example: she never listens to me",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "did",
+          "title": "What did you do?",
+          "help": "Include anything you did that helped, as well as what didn't.",
+          "placeholder": "For example: raised my voice, then walked out for ten minutes",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "next",
+          "title": "What will you try next time?",
+          "help": "One specific thing, at the earliest point you could have stepped in.",
+          "placeholder": "For example: call a time-out when my jaw gets tight",
+          "long": true
+        }
+      ]
+    },
+    {
+      "id": "cool-thoughts",
+      "title": "Cool thoughts",
+      "icon": "💭",
+      "summary": "Catch a hot thought, check it, and write a fairer one",
+      "minutes": 6,
+      "save": "journal",
+      "steps": [
+        {
+          "type": "text",
+          "key": "hot",
+          "title": "What is the hot thought?",
+          "help": "Write it exactly as it sounds in your head. Don't clean it up.",
+          "placeholder": "For example: he did that on purpose to make me look bad",
+          "long": true
+        },
+        {
+          "type": "scale",
+          "key": "before",
+          "title": "How angry does this thought make you?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Calm", "5": "Angry", "10": "Out of control" },
+          "advice": [
+            { "upTo": 3, "text": "Good. You are calm enough to look at this thought clearly." },
+            { "upTo": 6, "text": "There is some heat here. Take three slow breaths first, then carry on." },
+            { "upTo": 10, "text": "You are running hot. Take a few slow breaths or a time-out first, then come back to this." }
+          ]
+        },
+        {
+          "type": "choice",
+          "key": "trap",
+          "title": "Which thinking trap is it?",
+          "options": [
+            "Should or must: demanding how things have to be",
+            "Always or never: turning one event into a rule",
+            "Mind reading: assuming I know why they did it",
+            "Labeling: reducing a person to an insult",
+            "Blowing it up: treating it as a disaster",
+            "Not sure"
+          ],
+          "multi": true,
+          "other": false
+        },
+        {
+          "type": "text",
+          "key": "for",
+          "title": "What supports this thought?",
+          "help": "Facts only. What would a camera have recorded?",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "against",
+          "title": "What doesn't fit it?",
+          "help": "Other explanations, times it wasn't true, things you might be missing. What would a fair friend point out?",
+          "long": true
+        },
+        {
+          "type": "text",
+          "key": "cool",
+          "title": "A cooler, fairer thought",
+          "help": "Not a fake happy thought. One that is true and that you can live with. It can still include being annoyed.",
+          "placeholder": "For example: I don't know why he did it. I'm annoyed and I'll ask him about it.",
+          "long": true
+        },
+        {
+          "type": "scale",
+          "key": "after",
+          "title": "How angry do you feel now?",
+          "min": 1,
+          "max": 10,
+          "labels": { "1": "Calm", "5": "Angry", "10": "Out of control" },
+          "advice": [
+            { "upTo": 3, "text": "That is a real drop. Keep the cooler thought handy. You will probably need it again." },
+            { "upTo": 6, "text": "Still some heat, and that's okay. Add a body skill, such as slow breathing or a short walk." },
+            { "upTo": 10, "text": "Still very hot. Thoughts are hard to shift at this level. Take a time-out and cool your body first." }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "anger-p01", "text": "What was your highest number on the anger meter today, and what was going on?", "when": "evening", "tags": ["anger", "anger-meter"] },
+    { "id": "anger-p02", "text": "What warning sign did you catch today? What did you do once you noticed it?", "when": "evening", "tags": ["anger", "warning-signs"] },
+    { "id": "anger-p03", "text": "Did you handle something today better than you would have a month ago? What did you do differently?", "when": "evening", "tags": ["anger", "progress"] },
+    { "id": "anger-p04", "text": "Was there a moment today when you reacted and wish you had responded? What would responding have looked like?", "when": "evening", "tags": ["anger", "conflict"] },
+    { "id": "anger-p05", "text": "How did sleep, food, caffeine, alcohol or nicotine affect your temper today?", "when": "evening", "tags": ["anger", "habits", "triggers"] },
+    { "id": "anger-p06", "text": "Is there anything from today you need to repair? What would owning it sound like?", "when": "evening", "tags": ["anger", "repair"] },
+    { "id": "anger-p07", "text": "What hot thought kept replaying today? Write a cooler, fairer version of it.", "when": "evening", "tags": ["anger", "thoughts"] },
+    { "id": "anger-p08", "text": "What are you still carrying from today that you could set down before bed?", "when": "evening", "tags": ["anger", "letting-go"] },
+    { "id": "anger-p09", "text": "What feeling most often sits underneath your anger: hurt, fear, embarrassment, or something else?", "when": "any", "tags": ["anger", "feelings"] },
+    { "id": "anger-p10", "text": "Who taught you how to be angry? What did anger look like in the home you grew up in?", "when": "any", "tags": ["anger", "patterns"] },
+    { "id": "anger-p11", "text": "What does blowing up get you in the short term, and what does it cost you later?", "when": "any", "tags": ["anger", "motivation"] },
+    { "id": "anger-p12", "text": "Which situation or person sets you off most reliably? What could you plan ahead of time for it?", "when": "any", "tags": ["anger", "triggers"] },
+    { "id": "anger-p13", "text": "Describe a time you stayed calm when you could have exploded. What made that possible?", "when": "any", "tags": ["anger", "progress"] },
+    { "id": "anger-p14", "text": "What \"should\" do you hold most tightly about how other people ought to behave? How would it sound as a preference?", "when": "any", "tags": ["anger", "thoughts"] },
+    { "id": "anger-p15", "text": "Who feels the effects of your anger most? What do you want that person to feel around you?", "when": "any", "tags": ["anger", "relationships", "motivation"] },
+    { "id": "anger-p16", "text": "Is there something you have been holding in that needs saying? Write it as an \"I\" statement.", "when": "any", "tags": ["anger", "conflict"] },
+    { "id": "anger-p17", "text": "What is one ongoing frustration you could solve or step around, so you don't have to keep getting angry about it?", "when": "any", "tags": ["anger", "problem-solving"] },
+    { "id": "anger-p18", "text": "What would the calmer version of you do in the situation that is bothering you most right now?", "when": "any", "tags": ["anger", "values"] }
+  ],
+  "quotes": [
+    {
+      "id": "q-seneca-01",
+      "text": "The greatest remedy for anger is delay: beg anger to grant you this at the first, not in order that it may pardon the offence, but that it may form a right judgment about it: if it delays, it will come to an end.",
+      "by": "Seneca",
+      "work": "On Anger, Book II",
+      "translator": "Aubrey Stewart (1900)",
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_II"
+    },
+    {
+      "id": "q-seneca-02",
+      "text": "No one will postpone his anger: yet delay is the best remedy for it, because it allows its first glow to subside, and gives time for the cloud which darkens the mind either to disperse or at any rate to become less dense.",
+      "by": "Seneca",
+      "work": "On Anger, Book III",
+      "translator": "Aubrey Stewart (1900)",
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III"
+    },
+    {
+      "id": "q-seneca-03",
+      "text": "A dispute nourishes itself as it proceeds, and takes hold of those who plunge too deeply into it: it is easier to stand aloof than to extricate oneself from a struggle.",
+      "by": "Seneca",
+      "work": "On Anger, Book III",
+      "translator": "Aubrey Stewart (1900)",
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III"
+    },
+    {
+      "id": "q-seneca-04",
+      "text": "Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat.",
+      "by": "Seneca",
+      "work": "On Anger, Book III",
+      "translator": "Aubrey Stewart (1900)",
+      "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III"
+    },
+    {
+      "id": "q-marcus-01",
+      "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it. And it is in thy power to wipe out this judgment now.",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book VIII",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VIII"
+    },
+    {
+      "id": "q-marcus-02",
+      "text": "Consider that everything is opinion, and opinion is in thy power. Take away then, when thou choosest, thy opinion, and like a mariner who has doubled the promontory, thou wilt find calm, everything stable, and a waveless bay.",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book XII",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_XII"
+    },
+    {
+      "id": "q-marcus-03",
+      "text": "The best way of avenging thyself is not to become like [the wrong-doer].",
+      "by": "Marcus Aurelius",
+      "work": "Meditations, Book VI",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VI"
+    },
+    {
+      "id": "q-epictetus-01",
+      "text": "If then you wish not to be of an angry temper, do not feed the habit: throw nothing on it which will increase it: at first keep quiet, and count the days on which you have not been angry.",
+      "by": "Epictetus",
+      "work": "Discourses, Book II, Chapter 18",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/Book_2/Chapter_18"
+    },
+    {
+      "id": "q-epictetus-02",
+      "text": "When then a man irritates you, you must know that it is your own opinion which has irritated you. Therefore especially try not to be carried away by the appearance.",
+      "by": "Epictetus",
+      "work": "Encheiridion, XX",
+      "translator": "George Long",
+      "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/The_Encheiridion_or_Manual"
+    },
+    {
+      "id": "q-aristotle-01",
+      "text": "The man who is angry at the right things and with the right people, and, further, as he ought, when he ought, and as long as he ought, is praised.",
+      "by": "Aristotle",
+      "work": "Nicomachean Ethics, Book IV",
+      "translator": "W. D. Ross",
+      "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Four"
+    },
+    {
+      "id": "q-aristotle-02",
+      "text": "any one can get angry—that is easy—or give or spend money; but to do this to the right person, to the right extent, at the right time, with the right motive, and in the right way, that is not for every one, nor is it easy",
+      "by": "Aristotle",
+      "work": "Nicomachean Ethics, Book II",
+      "translator": "W. D. Ross",
+      "url": "https://en.wikisource.org/wiki/Nicomachean_Ethics_(Ross)/Book_Two"
+    }
+  ]
+}

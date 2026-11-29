@@ -1,0 +1,387 @@
+{
+  "id": "journal",
+  "title": "Journaling",
+  "icon": "📓",
+  "summary": "A few honest minutes of writing to clear your head and see your progress",
+  "intro": "Writing things down helps you see what's really going on: what sets off an urge, what a good day looks like, and where you want to go next. You don't need to be a writer, and nobody else reads it. These six short lessons show you four simple ways to journal, each with a tool you can use in a few minutes.",
+  "safety": "If writing brings up thoughts of harming yourself, stop and call or text 988 (Suicide & Crisis Lifeline) right away. Journaling is a self-help habit, not a substitute for professional help.",
+  "lessons": [
+    {
+      "id": "journal-01",
+      "title": "Why writing things down helps",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Your head is a noisy place to think. Worries loop, plans blur, and the same thought can come back twenty times without getting any clearer. Writing moves it out to where you can look at it." },
+        { "h": "What the research found" },
+        { "p": "In 1986, psychologists James Pennebaker and Sandra Beall asked 46 college students to write for 15 minutes a night, four nights in a row. Some wrote about a painful experience. Others wrote about everyday topics." },
+        { "p": "The students who wrote about both what happened and how they felt about it felt worse right after writing. But over the next six months, they made fewer visits to the student health center than the others." },
+        { "p": "That was one small study, but many more followed. A 2006 review by Joanne Frattaroli pooled 146 randomized studies of this kind of writing. It found a real benefit on average, but a small one." },
+        { "p": "So keep your hopes realistic. Journaling is not a cure for anything. It's a free, low-risk habit that helps many people a little and some people a lot." },
+        { "h": "Why it might work" },
+        { "p": "Nobody knows for sure. Two ideas come up often:" },
+        { "list": [
+          "Holding things in takes effort. Putting them into words may lighten that load.",
+          "Writing forces a messy feeling into sentences, which can make it easier to organize and understand."
+        ] },
+        { "h": "What it means for you" },
+        { "p": "You're changing a lot at once: cutting down, building new habits, handling anger in a new way. A journal gives you a place to spot patterns you would miss otherwise. You start to see when urges hit, what sets off your temper and what your good days have in common." },
+        { "example": "Tuesday. Really wanted to vape after the call with my boss. Walked around the block instead. Still annoyed, but the urge passed in about ten minutes. I think it's being talked down to that gets me." },
+        { "p": "That entry takes two minutes to write. It records a win, and it names a trigger. Next time that feeling shows up, you'll know what it is and what worked." },
+        { "tip": "You don't have to write every day to get something out of it. A few honest lines when something is on your mind is a good start." }
+      ],
+      "practice": "Today, write three sentences about whatever is taking up the most room in your head. Stop there if you want to.",
+      "reflect": "What is one thing on your mind right now that might feel lighter if you wrote it down?",
+      "sources": [
+        { "label": "Pennebaker & Beall (1986), Journal of Abnormal Psychology", "url": "https://doi.org/10.1037/0021-843X.95.3.274" },
+        { "label": "Frattaroli (2006), Psychological Bulletin: review of 146 studies", "url": "https://pubmed.ncbi.nlm.nih.gov/17073523/" },
+        { "label": "Duke Psychiatry: Healing on paper", "url": "https://psychiatry.duke.edu/blog/healing-paper" }
+      ]
+    },
+    {
+      "id": "journal-02",
+      "title": "How to start",
+      "minutes": 3,
+      "blocks": [
+        { "p": "A lot of people give up on journaling because they think they're doing it wrong. You can't do it wrong." },
+        { "h": "Three things to know" },
+        { "list": [
+          "**Five minutes is enough.** You can stop after two sentences. A short entry you actually write beats a long one you keep putting off.",
+          "**There are no rules.** Spelling, grammar and neat sentences don't matter. Lists are fine. Half-finished thoughts are fine.",
+          "**No one reads it.** This is for you. You don't have to sound smart, positive or fair."
+        ] },
+        { "h": "Your entries stay private" },
+        { "p": "Stepwise keeps your journal entries on your phone. You can also lock the journal with a passcode in the app. It's much easier to be honest when you know nobody will see it." },
+        { "h": "A simple way to begin" },
+        { "steps": [
+          "Pick a time that's already part of your day, like with your morning coffee or right after you brush your teeth at night.",
+          "Open the Journal tab and choose a prompt, or just start with \"Right now I feel...\"",
+          "Write for five minutes. If you run out of things to say, write \"I don't know what to write\" until something comes.",
+          "Stop. You're done. Don't go back and fix it."
+        ] },
+        { "example": "Right now I feel tired and kind of flat. Slept badly. I had two coffees before 9 and I'm already thinking about a third. Not sure what I need. Probably lunch away from my desk. I'm going to try that." },
+        { "p": "Notice what happened in that entry. It started with nothing much to say and ended with a small plan. That happens a lot, because writing can slow your thinking down enough for you to hear it." },
+        { "h": "When you miss a day" },
+        { "p": "You will miss days. Missing a day doesn't mean you failed, and you don't need to catch up. Just write the next entry." },
+        { "p": "If you don't know where to begin, use the prompts. The next four lessons each teach one simple way to journal: a morning intention, an evening review, three good things and writing through hard feelings. Try each one, then keep whatever helps." },
+        { "tip": "Tie journaling to something you already do every day, so you don't have to remember it." }
+      ],
+      "practice": "Decide when your five minutes will be. Then write your first entry today, even if it's two lines.",
+      "reflect": "What has stopped you from journaling before, and what would make it easier this time?",
+      "sources": []
+    },
+    {
+      "id": "journal-03",
+      "title": "Morning intention",
+      "minutes": 3,
+      "blocks": [
+        { "p": "Most days don't go wrong because of one big choice. They drift. You wake up, check your phone, react to whatever comes at you, and by evening you're not sure where the day went." },
+        { "p": "A morning intention takes about two minutes. You pick one thing that matters today and decide how you'll protect it." },
+        { "quote": "In the morning when thou risest unwillingly, let this thought be present,—I am rising to the work of a human being.", "by": "Marcus Aurelius", "work": "Meditations, Book V", "translator": "George Long" },
+        { "p": "Marcus Aurelius ran the Roman Empire, and he still had trouble getting out of bed. His answer was to remind himself each morning what the day was for." },
+        { "h": "Pick one focus" },
+        { "p": "Just one. A list of ten goals is a wish list, and it sets you up to feel behind by lunch. One focus is something you can actually keep in mind." },
+        { "p": "Link it to a habit you're working on. Good ones are small and clear:" },
+        { "list": [
+          "\"Walk for 20 minutes at lunch.\"",
+          "\"No vaping before noon.\"",
+          "\"Leave work by 5:30.\"",
+          "\"Stay calm in the meeting with Dana.\""
+        ] },
+        { "h": "Plan for the bump in the road" },
+        { "p": "Next, ask what could get in the way, and decide now what you'll do about it. Researchers call this an if-then plan: \"If X happens, then I will do Y.\"" },
+        { "p": "It sounds almost too simple. But a review of 94 studies found that people who made if-then plans were clearly more likely to reach their goals than people who only set the goal. The plan means you don't have to decide in the heat of the moment." },
+        { "example": "Feeling: tired but okay. My one focus: no drinks tonight. What might get in the way: Mike will ask me to come out after work. If that happens, I'll say \"not tonight, I'm heading to the gym\" and go straight there." },
+        { "h": "Check in with how you feel" },
+        { "p": "The tool also asks how you're feeling. This matters more than it seems. A tired, stressed day needs a different plan than a rested one, and it's better to know that at 7 a.m. than to find out at 4 p.m." },
+        { "tip": "Keep your focus small enough that you could do it on a bad day." }
+      ],
+      "tool": "morning-intention",
+      "practice": "Tomorrow morning, before you open any other app, set your one focus and your if-then plan.",
+      "reflect": "What is the one thing that, if you did it tomorrow, would make the day feel worthwhile?",
+      "sources": [
+        { "label": "National Cancer Institute: Implementation intentions", "url": "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions" },
+        { "label": "Marcus Aurelius, Meditations, Book V (George Long translation)", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_V" }
+      ]
+    },
+    {
+      "id": "journal-04",
+      "title": "The evening review",
+      "minutes": 4,
+      "blocks": [
+        { "p": "About two thousand years ago, the Roman philosopher Seneca wrote a book about anger. Near the end, he describes a habit he used every night. He learned it from an older philosopher named Sextius." },
+        { "quote": "It was the custom of Sextius when the day was over, and he had betaken himself to rest, to inquire of his spirit: \"What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?\"", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)" },
+        { "p": "Seneca did the same thing. When the lamp was out and the house was quiet, he went back over his whole day, everything he had said and done. He says he hid nothing from himself." },
+        { "h": "Honest, but not harsh" },
+        { "p": "This is the part people get wrong. Seneca was not beating himself up. He writes that he had no reason to fear his own mistakes, because he could tell himself, \"I pardon you this time: see that you never do that anymore.\"" },
+        { "p": "He gives real examples, too. In one argument he spoke too sharply. Another time he corrected someone so bluntly that it only offended them, so he made a note to think about whether a person can bear to hear the truth." },
+        { "p": "So the review works like a coach watching the game tape. You look at what happened, you learn from it and you move on. Seneca says the sleep that follows is calm and sound." },
+        { "h": "Three questions" },
+        { "p": "The evening review tool uses three questions based on this practice:" },
+        { "steps": [
+          "**What went well?** Start here. Name what you did, even if it was small.",
+          "**Where did I fall short?** Say it plainly, the way you would to a friend. Leave out the insults.",
+          "**What will I do differently tomorrow?** Choose one specific thing."
+        ] },
+        { "example": "Went well: drank water all day and walked at lunch. Fell short: snapped at Sam when he asked about the bill. I was hungry and stressed about money, but that's not his fault. Tomorrow: eat before we talk about money, and tell him I'm sorry." },
+        { "p": "The third question matters most. Without it, a review is just a list of regrets. With it, each rough day gives you one thing to try tomorrow." },
+        { "tip": "If you notice name-calling in your review, rewrite that line as something you'd say to a friend." }
+      ],
+      "tool": "evening-review",
+      "practice": "Tonight, once things are quiet, do the three-question review. Give it five minutes, then let the day go.",
+      "reflect": "Looking back on today, what is one thing you would repeat and one thing you would change?",
+      "sources": [
+        { "label": "Seneca, On Anger, Book III, ch. 36 (Aubrey Stewart translation, 1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." }
+      ]
+    },
+    {
+      "id": "journal-05",
+      "title": "Three good things",
+      "minutes": 3,
+      "blocks": [
+        { "p": "It's easy to notice what went wrong and miss what went right. One rude comment can outweigh a whole day of things going fine. When you're working hard to change, that habit can hide your own progress from you." },
+        { "p": "Three good things is a short exercise that pushes back on it." },
+        { "h": "How to do it" },
+        { "steps": [
+          "Each night, write down three things that went well today.",
+          "For each one, write why it happened.",
+          "Do this every night for one week."
+        ] },
+        { "p": "The things can be small. A good coffee counts. So does a text from a friend, or an urge you rode out." },
+        { "p": "Don't skip the \"why.\" It's what makes this more than a list. It gets you looking for causes, and you'll often find the cause was something you did." },
+        { "example": "1. Got through the afternoon without a vape. Why: I had gum in my pocket and went outside when the urge hit. 2. My sister called. Why: I've been better about calling her back. 3. Cooked dinner instead of ordering. Why: I bought groceries on Sunday." },
+        { "h": "What the study found" },
+        { "p": "In 2005, Martin Seligman and his colleagues tested five happiness exercises in an online study. People were randomly given one of the five, or a comparison exercise, to do for one week." },
+        { "p": "Three good things was one of the exercises that worked. On average, people who did it reported more happiness and fewer symptoms of depression than the comparison group, and the difference lasted through the six-month follow-up." },
+        { "h": "The honest caveats" },
+        { "p": "It was one study, and later results have been mixed. A 2012 repeat of the study found that the exercise raised happiness, but so did simply writing about a positive memory. In that repeat, it did not beat the comparison exercise for depression." },
+        { "p": "So treat it as a small, pleasant habit that tends to lift your mood a little. It is not a treatment for depression. If your mood stays low for weeks, please talk to a doctor or a therapist." },
+        { "tip": "Try to pick different things each night. Looking for new ones keeps the exercise fresh." }
+      ],
+      "tool": "three-good-things",
+      "practice": "Do three good things tonight, and again each night for a week. Then decide if it's worth keeping.",
+      "reflect": "What is one good thing from the past week that happened because of something you did?",
+      "sources": [
+        { "label": "Seligman, Steen, Park & Peterson (2005), American Psychologist", "url": "https://pubmed.ncbi.nlm.nih.gov/16045394/" },
+        { "label": "Mongrain & Anselmo-Matthews (2012): a replication of Seligman et al.", "url": "https://pubmed.ncbi.nlm.nih.gov/24469930/" }
+      ]
+    },
+    {
+      "id": "journal-06",
+      "title": "Writing through hard feelings",
+      "minutes": 4,
+      "blocks": [
+        { "p": "Some things don't fit in a five-minute entry. Maybe it's a fight that keeps replaying, a loss, something you're ashamed of, or a worry you keep pushing down. For those, there's a method called expressive writing." },
+        { "p": "It's the method James Pennebaker tested in the study from lesson 1, and researchers have used versions of it many times since." },
+        { "h": "The method" },
+        { "steps": [
+          "Pick something that's been bothering you. It should matter to you, but you should feel able to face it today.",
+          "Set a timer for 15 to 20 minutes.",
+          "Write your deepest thoughts and feelings about it. Keep going until the timer ends. Don't worry about spelling, grammar or making sense.",
+          "Do it again the next day, for three or four days in a row. You can write about the same thing or something different."
+        ] },
+        { "p": "Nobody will read this. You can delete it afterward if you want. What matters is the writing, so you don't have to keep the pages." },
+        { "example": "I keep telling people I'm fine about losing that job, but I'm not. I'm angry at them and more angry at myself for seeing it coming and doing nothing. I think the drinking got worse right after. I never put those two things together before." },
+        { "h": "You may feel worse at first" },
+        { "p": "This is normal, and it helps to know before you start. A review of expressive writing studies found that people often felt more upset right after writing. That short-term dip was not linked to how they did later." },
+        { "p": "So plan for it. Give yourself a few easy minutes afterward. You could take a walk, drink a glass of water or put on some music." },
+        { "h": "When to stop" },
+        { "p": "This should feel hard but manageable. Stop if you feel overwhelmed, panicky or numb, or if you can't stay in the present. Close the journal and do something that steadies you." },
+        { "p": "It's fine to pick an easier topic, or to decide a topic is too big to face alone. For serious trauma, a therapist is the right help, and a self-help app is not enough. If writing brings up thoughts of harming yourself, stop and call or text 988." },
+        { "tip": "Don't do this right before bed. Leave some time between the writing and sleep." }
+      ],
+      "tool": "expressive-writing",
+      "practice": "Choose one thing that's been weighing on you and try a 15-minute session. Plan something gentle to do right after.",
+      "reflect": "What is something you've been carrying that you haven't put into words yet?",
+      "sources": [
+        { "label": "Smyth (1998), Journal of Consulting and Clinical Psychology: research review", "url": "https://pubmed.ncbi.nlm.nih.gov/9489272/" },
+        { "label": "Pennebaker & Beall (1986), Journal of Abnormal Psychology", "url": "https://doi.org/10.1037/0021-843X.95.3.274" },
+        { "label": "988 Suicide & Crisis Lifeline", "url": "https://988lifeline.org/" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "morning-intention",
+      "title": "Morning intention",
+      "icon": "🌅",
+      "summary": "Set one focus for today and plan for what might get in the way",
+      "minutes": 2,
+      "save": "journal",
+      "steps": [
+        { "type": "choice", "key": "feeling", "title": "How are you feeling this morning?", "options": ["Rested", "Calm", "Hopeful", "Tired", "Stressed", "Low", "On edge"], "multi": true, "other": true },
+        { "type": "text", "key": "focus", "title": "My one focus today", "help": "Pick one thing that matters. Keep it small enough to do on a bad day.", "placeholder": "Walk for 20 minutes at lunch", "long": false },
+        { "type": "text", "key": "obstacle", "title": "One thing that might get in the way", "help": "Think of a person, a place, a time of day or a feeling.", "placeholder": "I'll be worn out after work", "long": false },
+        { "type": "text", "key": "plan", "title": "If that happens, I will...", "help": "Decide now, so you don't have to decide in the moment.", "placeholder": "Change into my shoes before I sit down", "long": false },
+        { "type": "info", "title": "You're set", "text": "You have one focus and a plan. Everything else you get done today is a bonus. Check back tonight with the evening review." }
+      ]
+    },
+    {
+      "id": "evening-review",
+      "title": "Evening review",
+      "icon": "🌙",
+      "summary": "Look back on your day honestly and kindly, then let it go",
+      "minutes": 5,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "Review the day like a coach", "text": "Go back over today from morning to night. Be honest, and be fair to yourself. You're here to learn from the day, and nobody is handing out a punishment." },
+        { "type": "text", "key": "well", "title": "What went well today?", "help": "Name what you did, even if it was small.", "placeholder": "Drank water all day and walked at lunch", "long": true },
+        { "type": "text", "key": "short", "title": "Where did I fall short?", "help": "Say it plainly, the way you would to a friend. No insults.", "placeholder": "I snapped at Sam about the bill", "long": true },
+        { "type": "text", "key": "tomorrow", "title": "What will I do differently tomorrow?", "help": "Choose one specific thing.", "placeholder": "Eat before we talk about money", "long": true },
+        { "type": "scale", "key": "rating", "title": "Rate your day (optional)", "min": 1, "max": 10, "labels": { "1": "Rough", "10": "Great" }, "advice": [
+          { "upTo": 3, "text": "Rough days happen, and you still showed up to look at this one. Go easy on yourself tonight. Tomorrow is a new start." },
+          { "upTo": 7, "text": "A mixed day, like most days. You named what worked and what to change, and that's the whole job." },
+          { "upTo": 10, "text": "A good day. Take a second to notice what made it good, so you can do more of it." }
+        ] },
+        { "type": "info", "title": "Done for today", "text": "You've looked at the day and picked one thing to try tomorrow. That's enough. Let the rest go and get some sleep." }
+      ]
+    },
+    {
+      "id": "three-good-things",
+      "title": "Three good things",
+      "icon": "✨",
+      "summary": "Write three things that went well today and why they happened",
+      "minutes": 5,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "How it works", "text": "Think back over today and find three things that went well. They can be small. For each one, also write why it happened. Try this every night for a week." },
+        { "type": "text", "key": "good1", "title": "First good thing, and why it happened", "help": "What went well? What caused it? Look for your own part in it.", "placeholder": "Skipped the afternoon vape. I went outside when the urge hit.", "long": true },
+        { "type": "text", "key": "good2", "title": "Second good thing, and why it happened", "placeholder": "My sister called. I've been better about calling her back.", "long": true },
+        { "type": "text", "key": "good3", "title": "Third good thing, and why it happened", "placeholder": "Cooked dinner at home. I bought groceries on Sunday.", "long": true },
+        { "type": "info", "title": "Nice work", "text": "Read your three things one more time before you close this. Come back tomorrow night and look for three new ones." }
+      ]
+    },
+    {
+      "id": "expressive-writing",
+      "title": "Expressive writing",
+      "icon": "✍️",
+      "summary": "Write for 15 minutes about something that's been bothering you",
+      "minutes": 20,
+      "save": "journal",
+      "steps": [
+        { "type": "info", "title": "How it works", "text": "Pick something that's been bothering you and that you feel able to face today. When the timer starts, write your deepest thoughts and feelings about it for 15 minutes. Don't worry about spelling, grammar or making sense. No one will read this." },
+        { "type": "info", "title": "What to expect, and when to stop", "text": "It's normal to feel a bit sad or stirred up right after. That usually passes. If you start to feel overwhelmed or panicky, stop writing and do something that steadies you. If thoughts of harming yourself come up, stop and call or text 988." },
+        { "type": "text", "key": "writing", "title": "Write until the timer ends", "help": "Keep going. If you get stuck, write the same line again until something new comes.", "placeholder": "What's really been bothering me is...", "long": true, "seconds": 900 },
+        { "type": "scale", "key": "after", "title": "How do you feel now?", "min": 1, "max": 10, "labels": { "1": "Very upset", "10": "Calm" }, "advice": [
+          { "upTo": 3, "text": "That was heavy. Take a walk, drink some water or reach out to someone you trust. If you feel unsafe or have thoughts of harming yourself, call or text 988 now. Next time, choose an easier topic." },
+          { "upTo": 6, "text": "Feeling stirred up after this is common and usually fades. Do something easy and kind for yourself now." },
+          { "upTo": 10, "text": "Good. Take a breath and move on with your day. If it helped, come back tomorrow. The usual pattern is three or four days in a row." }
+        ] }
+      ]
+    }
+  ],
+  "prompts": [
+    { "id": "journal-p001", "text": "What is the one thing that would make today feel like a good day?", "when": "morning", "tags": ["morning", "purpose"] },
+    { "id": "journal-p002", "text": "Which habit matters most today: water, a walk, a workout, reading or me time? When exactly will you do it?", "when": "morning", "tags": ["morning", "habits"] },
+    { "id": "journal-p003", "text": "When is an urge most likely to hit today, and what will you do for the first ten minutes of it?", "when": "morning", "tags": ["morning", "habits", "health"] },
+    { "id": "journal-p004", "text": "What might knock you off track today, and what's your plan if it happens?", "when": "morning", "tags": ["morning", "habits"] },
+    { "id": "journal-p005", "text": "Who will you talk to today, and how do you want to come across?", "when": "morning", "tags": ["morning", "relationships"] },
+    { "id": "journal-p006", "text": "What time will you stop working today? What will you do right after?", "when": "morning", "tags": ["morning", "work"] },
+    { "id": "journal-p007", "text": "What will you eat today that your body will thank you for?", "when": "morning", "tags": ["morning", "health"] },
+    { "id": "journal-p008", "text": "What is one thing you could skip buying today? What could that money go toward?", "when": "morning", "tags": ["morning", "money"] },
+    { "id": "journal-p009", "text": "How are you feeling as the day starts? What do you need because of that?", "when": "morning", "tags": ["morning", "feelings"] },
+    { "id": "journal-p010", "text": "What's one small win you can lock in before noon?", "when": "morning", "tags": ["morning", "habits", "growth"] },
+    { "id": "journal-p011", "text": "If today gets stressful, what's your first move instead of reaching for a vape, a drink or a snack?", "when": "morning", "tags": ["morning", "habits", "feelings"] },
+    { "id": "journal-p012", "text": "What kind of person do you want to be in today's hardest moment?", "when": "morning", "tags": ["morning", "values"] },
+    { "id": "journal-p013", "text": "What is today's most important task at work, and what can wait until tomorrow?", "when": "morning", "tags": ["morning", "work"] },
+    { "id": "journal-p014", "text": "Where will your me time fit today? Name the time and what you'll do with it.", "when": "morning", "tags": ["morning", "habits", "health"] },
+    { "id": "journal-p015", "text": "What's your caffeine plan for today, and when is your last cup?", "when": "morning", "tags": ["morning", "habits", "health"] },
+    { "id": "journal-p016", "text": "What would make it easier to drink enough water today?", "when": "morning", "tags": ["morning", "habits", "health"] },
+    { "id": "journal-p017", "text": "Is there a conversation you've been putting off? Write a calm first sentence for it.", "when": "morning", "tags": ["morning", "relationships"] },
+    { "id": "journal-p018", "text": "What's one thing you're looking forward to today?", "when": "morning", "tags": ["morning", "gratitude"] },
+    { "id": "journal-p019", "text": "What did yesterday teach you that you can use today?", "when": "morning", "tags": ["morning", "growth"] },
+    { "id": "journal-p020", "text": "If you could only get three things done today, what would they be?", "when": "morning", "tags": ["morning", "work", "purpose"] },
+    { "id": "journal-p021", "text": "What situation today might test your temper? What will you do when you feel it rising?", "when": "morning", "tags": ["morning", "feelings", "relationships"] },
+    { "id": "journal-p022", "text": "What is one kind thing you can do for yourself today that doesn't cost money?", "when": "morning", "tags": ["morning", "money", "health"] },
+    { "id": "journal-p023", "text": "Picture going to bed tonight proud of the day. What did you do?", "when": "morning", "tags": ["morning", "purpose", "values"] },
+
+    { "id": "journal-p024", "text": "What went well today, and what did you do to make it happen?", "when": "evening", "tags": ["evening", "gratitude", "growth"] },
+    { "id": "journal-p025", "text": "Where did you fall short today? What would you do differently next time? Answer the way a fair friend would.", "when": "evening", "tags": ["evening", "growth"] },
+    { "id": "journal-p026", "text": "When did an urge hit today? What was going on just before it?", "when": "evening", "tags": ["evening", "habits", "feelings"] },
+    { "id": "journal-p027", "text": "What was the hardest moment of the day, and how did you handle it?", "when": "evening", "tags": ["evening", "feelings", "growth"] },
+    { "id": "journal-p028", "text": "Did you get angry or irritated today? What set it off, and what did you do next?", "when": "evening", "tags": ["evening", "feelings", "relationships"] },
+    { "id": "journal-p029", "text": "What did you eat today that you feel good about?", "when": "evening", "tags": ["evening", "health"] },
+    { "id": "journal-p030", "text": "Where did your money go today? Was any of it something you'd skip next time?", "when": "evening", "tags": ["evening", "money"] },
+    { "id": "journal-p031", "text": "Did you stop working when you meant to? What helped, or what got in the way?", "when": "evening", "tags": ["evening", "work"] },
+    { "id": "journal-p032", "text": "Which habit did you keep today? How did it feel afterward?", "when": "evening", "tags": ["evening", "habits"] },
+    { "id": "journal-p033", "text": "Which habit did you miss today? What's the smallest version of it you could do tomorrow?", "when": "evening", "tags": ["evening", "habits"] },
+    { "id": "journal-p034", "text": "What are three things that went well today, and why did each one happen?", "when": "evening", "tags": ["evening", "gratitude"] },
+    { "id": "journal-p035", "text": "Who made your day a little better? Did you tell them?", "when": "evening", "tags": ["evening", "gratitude", "relationships"] },
+    { "id": "journal-p036", "text": "What did you say today that you're glad you said, or wish you had said differently?", "when": "evening", "tags": ["evening", "relationships"] },
+    { "id": "journal-p037", "text": "When did you feel most like yourself today?", "when": "evening", "tags": ["evening", "values", "feelings"] },
+    { "id": "journal-p038", "text": "Did you rest today? If guilt showed up, what did it say, and is that true?", "when": "evening", "tags": ["evening", "health", "feelings"] },
+    { "id": "journal-p039", "text": "What drained you today, and what gave you energy?", "when": "evening", "tags": ["evening", "health", "work"] },
+    { "id": "journal-p040", "text": "What is one thing you learned about yourself today?", "when": "evening", "tags": ["evening", "growth"] },
+    { "id": "journal-p041", "text": "If you could replay one moment from today, which one would it be, and what would you change?", "when": "evening", "tags": ["evening", "growth"] },
+    { "id": "journal-p042", "text": "What did you resist today that you would have given in to a month ago?", "when": "evening", "tags": ["evening", "habits", "growth"] },
+    { "id": "journal-p043", "text": "How did your body feel today? What might it be asking for?", "when": "evening", "tags": ["evening", "health"] },
+    { "id": "journal-p044", "text": "What's one thing you can set up tonight to make tomorrow easier?", "when": "evening", "tags": ["evening", "habits"] },
+    { "id": "journal-p045", "text": "Rate today from 1 to 10. What would have made it one point higher?", "when": "evening", "tags": ["evening", "growth"] },
+    { "id": "journal-p046", "text": "What are you still carrying from today that you can set down here?", "when": "evening", "tags": ["evening", "feelings"] },
+    { "id": "journal-p047", "text": "What did you do today that the person you want to be in a year would thank you for?", "when": "evening", "tags": ["evening", "purpose", "growth"] },
+    { "id": "journal-p048", "text": "If you slipped today, what happened right before? What will you try next time?", "when": "evening", "tags": ["evening", "habits", "growth"] },
+
+    { "id": "journal-p049", "text": "Describe your last strong craving. Where were you, what were you feeling and how long did it last?", "when": "any", "tags": ["habits", "feelings"] },
+    { "id": "journal-p050", "text": "What does vaping, drinking or snacking do for you in the moment? What else could do that job?", "when": "any", "tags": ["habits", "health"] },
+    { "id": "journal-p051", "text": "What's the best change you've noticed since you started cutting down?", "when": "any", "tags": ["habits", "health", "gratitude"] },
+    { "id": "journal-p052", "text": "Which is harder for you right now: starting good habits or stopping old ones? Why?", "when": "any", "tags": ["habits", "growth"] },
+    { "id": "journal-p053", "text": "Write a short note to yourself to read the next time an urge hits.", "when": "any", "tags": ["habits", "growth"] },
+    { "id": "journal-p054", "text": "What time of day are you strongest? When are you weakest? What does that tell you?", "when": "any", "tags": ["habits", "health"] },
+    { "id": "journal-p055", "text": "What do you tell yourself right before you give in? How could you answer back?", "when": "any", "tags": ["habits", "feelings"] },
+    { "id": "journal-p056", "text": "Who or what makes it harder for you to cut down? What boundary would help?", "when": "any", "tags": ["habits", "relationships"] },
+    { "id": "journal-p057", "text": "What does eating well look like for you on a normal, busy day?", "when": "any", "tags": ["health", "habits"] },
+    { "id": "journal-p058", "text": "When do you reach for junk food: bored, tired, stressed or celebrating? What pattern do you see?", "when": "any", "tags": ["health", "habits", "feelings"] },
+    { "id": "journal-p059", "text": "What did you buy lately that was truly worth it? What wasn't?", "when": "any", "tags": ["money", "values"] },
+    { "id": "journal-p060", "text": "What are you saving for? Describe it in enough detail that you can picture it.", "when": "any", "tags": ["money", "purpose"] },
+    { "id": "journal-p061", "text": "What feeling are you usually chasing when you spend money on extras?", "when": "any", "tags": ["money", "feelings"] },
+    { "id": "journal-p062", "text": "If you saved what you used to spend on vaping or drinks for a year, what could it pay for?", "when": "any", "tags": ["money", "habits"] },
+    { "id": "journal-p063", "text": "How would you know you've done enough work for one day? What does \"enough\" look like?", "when": "any", "tags": ["work", "values"] },
+    { "id": "journal-p064", "text": "What do you give up when you overwork? Who else pays for it?", "when": "any", "tags": ["work", "relationships", "health"] },
+    { "id": "journal-p065", "text": "What part of your work do you still enjoy? What part wears you down?", "when": "any", "tags": ["work", "feelings"] },
+    { "id": "journal-p066", "text": "What does real rest look like for you, as opposed to just scrolling?", "when": "any", "tags": ["health", "habits"] },
+    { "id": "journal-p067", "text": "Where did you learn that rest has to be earned? Do you still believe it?", "when": "any", "tags": ["health", "values", "work"] },
+    { "id": "journal-p068", "text": "List five things that recharge you and cost nothing.", "when": "any", "tags": ["health", "money"] },
+    { "id": "journal-p069", "text": "Think of the last time you lost your temper. What were you really upset about underneath?", "when": "any", "tags": ["feelings", "relationships"] },
+    { "id": "journal-p070", "text": "What are your early warning signs of anger in your body, your thoughts and your voice?", "when": "any", "tags": ["feelings", "health"] },
+    { "id": "journal-p071", "text": "Who do you find it hardest to stay calm around? What do you need from them?", "when": "any", "tags": ["relationships", "feelings"] },
+    { "id": "journal-p072", "text": "What's something you're still angry about? What would letting go of it give you?", "when": "any", "tags": ["feelings", "growth"] },
+    { "id": "journal-p073", "text": "What's something you need to say to someone? Write it here first, exactly how you'd want to say it.", "when": "any", "tags": ["relationships"] },
+    { "id": "journal-p074", "text": "When did you last feel truly heard? What did the other person do?", "when": "any", "tags": ["relationships", "gratitude"] },
+    { "id": "journal-p075", "text": "Think of a recent argument. How would the other person describe what happened?", "when": "any", "tags": ["relationships", "growth"] },
+    { "id": "journal-p076", "text": "Who do you owe an apology or a thank-you? What would you say?", "when": "any", "tags": ["relationships", "gratitude"] },
+    { "id": "journal-p077", "text": "What do you find hard to ask for? What's the worst that could happen if you asked?", "when": "any", "tags": ["relationships", "feelings"] },
+    { "id": "journal-p078", "text": "Where do you want to be one year from today? Describe an ordinary Tuesday in that life.", "when": "any", "tags": ["purpose", "growth"] },
+    { "id": "journal-p079", "text": "What are the three things you value most? How did the past week reflect them?", "when": "any", "tags": ["values", "purpose"] },
+    { "id": "journal-p080", "text": "What would you do with your evenings if you had more energy?", "when": "any", "tags": ["purpose", "health"] },
+    { "id": "journal-p081", "text": "Who do you admire? What exactly do they do that you'd like to do too?", "when": "any", "tags": ["values", "growth"] },
+    { "id": "journal-p082", "text": "What have you already changed that you once thought you couldn't?", "when": "any", "tags": ["growth", "gratitude"] },
+    { "id": "journal-p083", "text": "What is one thing you keep saying you'll do someday? What's the first ten-minute step?", "when": "any", "tags": ["purpose", "growth"] },
+    { "id": "journal-p084", "text": "Write a short letter from yourself one year from now. What does that future you want you to know?", "when": "any", "tags": ["purpose", "growth"] },
+    { "id": "journal-p085", "text": "What are you putting up with that you could change this month?", "when": "any", "tags": ["growth", "values"] },
+    { "id": "journal-p086", "text": "What's weighing on you most right now? Write it out without trying to fix it.", "when": "any", "tags": ["feelings"] },
+    { "id": "journal-p087", "text": "What feeling have you been avoiding lately? What might it be trying to tell you?", "when": "any", "tags": ["feelings", "growth"] },
+    { "id": "journal-p088", "text": "What are you worried about? Which parts are in your control, and which aren't?", "when": "any", "tags": ["feelings", "values"] },
+    { "id": "journal-p089", "text": "What would you say to a friend who was in your exact situation right now?", "when": "any", "tags": ["feelings", "growth"] },
+    { "id": "journal-p090", "text": "Who has stuck by you through a hard stretch? What did that mean to you?", "when": "any", "tags": ["gratitude", "relationships"] },
+    { "id": "journal-p091", "text": "What's something small you enjoyed this week that you'd normally overlook?", "when": "any", "tags": ["gratitude"] },
+    { "id": "journal-p092", "text": "What does your body let you do that you're thankful for?", "when": "any", "tags": ["gratitude", "health"] },
+    { "id": "journal-p093", "text": "How have your sleep, energy and mood been this week? What seems to affect them?", "when": "any", "tags": ["health", "feelings"] },
+    { "id": "journal-p094", "text": "What kind of movement do you actually enjoy? How could you do more of it?", "when": "any", "tags": ["health", "habits"] },
+    { "id": "journal-p095", "text": "Think of a setback from this month. What did it teach you that a good week couldn't?", "when": "any", "tags": ["growth"] },
+    { "id": "journal-p096", "text": "What book or idea has stuck with you lately, and why?", "when": "any", "tags": ["growth", "values"] },
+    { "id": "journal-p097", "text": "The Stoics said to focus on what you control. What's one thing bothering you that isn't in your control?", "when": "any", "tags": ["values", "feelings"] }
+  ],
+  "quotes": [
+    { "id": "q-seneca-j01", "text": "The spirit ought to be brought up for examination daily.", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." },
+    { "id": "q-seneca-j02", "text": "It was the custom of Sextius when the day was over, and he had betaken himself to rest, to inquire of his spirit: \"What bad habit of yours have you cured to-day? what vice have you checked? in what respect are you better?\"", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." },
+    { "id": "q-seneca-j03", "text": "Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat.", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." },
+    { "id": "q-seneca-j04", "text": "I pass the whole day in review before myself, and repeat all that I have said and done: I conceal nothing from myself, and omit nothing", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." },
+    { "id": "q-seneca-j05", "text": "A good man delights in receiving advice: all the worst men are the most impatient of guidance.", "by": "Seneca", "work": "On Anger, Book III, ch. 36", "translator": "Aubrey Stewart (1900)", "url": "https://en.wikisource.org/wiki/Of_Anger/Book_III#XXXVI." },
+    { "id": "q-plato-j01", "text": "the unexamined life is not worth living", "by": "Socrates, in Plato", "work": "Apology", "translator": "Benjamin Jowett", "url": "https://en.wikisource.org/wiki/Apology_(Jowett)" },
+    { "id": "q-marcus-j01", "text": "In the morning when thou risest unwillingly, let this thought be present,—I am rising to the work of a human being.", "by": "Marcus Aurelius", "work": "Meditations, Book V, 1", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_V" },
+    { "id": "q-marcus-j02", "text": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.", "by": "Marcus Aurelius", "work": "Meditations, Book V, 16", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_V" },
+    { "id": "q-marcus-j03", "text": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.", "by": "Marcus Aurelius", "work": "Meditations, Book VII, 59", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VII" },
+    { "id": "q-marcus-j04", "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.", "by": "Marcus Aurelius", "work": "Meditations, Book X, 16", "translator": "George Long", "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_X" },
+    { "id": "q-epictetus-j01", "text": "Let sleep not come upon thy languid eyes / Before each daily action thou hast scann'd; / What's done amiss, what done, what left undone; / From first to last examine all, and then / Blame what is wrong, in what is right rejoice.", "by": "Epictetus, quoting the Golden Verses attributed to Pythagoras", "work": "Discourses, Book III, ch. 10", "translator": "George Long (1877)", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/Book_3/Chapter_10" },
+    { "id": "q-epictetus-j02", "text": "Every habit and faculty is maintained and increased by the corresponding actions: the habit of walking by walking, the habit of running by running. If you would be a good reader, read; if a writer, write.", "by": "Epictetus", "work": "Discourses, Book II, ch. 18", "translator": "George Long (1877)", "url": "https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments/Book_2/Chapter_18" }
+  ]
+}

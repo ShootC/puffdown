@@ -64,6 +64,43 @@
         'Autopilot': 'keep no alcohol in the fridge so every drink is a choice'
       }
     },
+    caffeine: {
+      list: ['Waking up', 'Tired', 'Afternoon slump', 'Work', 'With food', 'Social', 'Boredom', 'Autopilot'],
+      phrase: {
+        'Waking up': 'I just woke up', 'Tired': "I'm tired", 'Afternoon slump': 'I hit the afternoon slump', 'Work': "I'm starting a work task",
+        'With food': "I'm eating", 'Social': "I'm out with people", 'Boredom': "I'm bored", 'Autopilot': 'I reach for it without thinking'
+      },
+      idea: {
+        'Waking up': 'drink a full glass of water and get some daylight before my first cup',
+        'Tired': 'take a 10-minute walk or a short rest first',
+        'Afternoon slump': 'step outside for 5 minutes and drink cold water',
+        'Work': 'keep water or decaf at my desk instead',
+        'With food': 'switch to water or decaf with meals',
+        'Social': 'order decaf, herbal tea or sparkling water',
+        'Boredom': 'stand up, stretch and drink some water',
+        'Autopilot': 'brew a smaller cup so every cup is a choice'
+      }
+    },
+    food: {
+      list: ['Stress', 'Boredom', 'Tired', 'Late night', 'Watching TV', 'Skipped a meal', 'Sugar craving', 'Social', 'Reward', 'Autopilot'],
+      phrase: {
+        'Stress': "I'm stressed", 'Boredom': "I'm bored", 'Tired': "I'm tired", 'Late night': "it's late at night", 'Watching TV': "I'm watching TV",
+        'Skipped a meal': "I skipped a meal and I'm starving", 'Sugar craving': 'I want something sweet', 'Social': "I'm out with people",
+        'Reward': 'I want to treat myself', 'Autopilot': 'I snack without thinking'
+      },
+      idea: {
+        'Stress': 'take 5 slow breaths and drink a glass of water first',
+        'Boredom': 'go for a short walk or do something with my hands',
+        'Tired': 'eat a real snack like fruit and nuts, then rest',
+        'Late night': 'brush my teeth after dinner to close the kitchen',
+        'Watching TV': 'have cut fruit or veggies ready instead of chips',
+        'Skipped a meal': "keep a healthy backup snack with me so I don't get that hungry",
+        'Sugar craving': 'eat a piece of fruit and wait 10 minutes',
+        'Social': 'eat something filling before I go',
+        'Reward': "pick a treat that isn't food, like a show or a walk",
+        'Autopilot': 'keep junk food out of sight or out of the house'
+      }
+    },
     generic: {
       list: ['Stress', 'Boredom', 'Tired', 'Bad mood', 'Social', 'Reward', 'Scrolling', 'Autopilot'],
       phrase: {
@@ -83,6 +120,10 @@
     }
   };
   const STACK = {
+    fruitveg: ['With breakfast', 'add a piece of fruit'],
+    journal: ['Right before bed', 'write in my journal for 5 minutes'],
+    eatout: ['When I feel like ordering takeout', 'check what I have at home and make something simple first'],
+    extras: ["When I want to buy something that isn't planned", 'put it in my cart and wait 48 hours'],
     water: ['After I wake up', 'drink a full glass of water'],
     walk: ['After lunch', 'walk for 10 minutes'],
     workout: ['When I get home on workout days', 'change into my gym clothes right away'],
@@ -97,14 +138,25 @@
   };
   const TPL = {
     vape: { kind: 'cut', name: 'Vape', icon: '💨', desc: 'Count puffs, step down to quit', unit: 'puff', units: 'puffs', pace: true, trig: 'vape', money: { kind: 'pack', price: 24.99, tax: 7, perWeek: 2 }, free: 0, help: 'nicotine' },
-    drinks: { kind: 'cut', name: 'Drinks', icon: '🍺', desc: 'Count drinks, add dry days', unit: 'drink', units: 'drinks', pace: false, trig: 'drink', money: { kind: 'each', price: 6, tax: 0 }, free: 3, help: 'alcohol' },
+    drinks: { kind: 'cut', name: 'Drinks', icon: '🍺', desc: 'Count drinks, add dry days', unit: 'drink', units: 'drinks', pace: false, trig: 'drink', money: { kind: 'each', price: 6, tax: 0 }, free: 3, help: 'alcohol',
+      plan: { goal: 'cut', target: 1, mode: 'amount', amount: 1, every: 7 },
+      editorNote: 'If you drink heavily or every day, stopping suddenly can be dangerous. Cutting down step by step is the safer way, and a doctor can help you plan it.' },
+    caffeine: { kind: 'cut', name: 'Caffeine', icon: '☕', desc: 'Coffee, energy drinks, soda', unit: 'cup', units: 'cups', pace: false, trig: 'caffeine', money: { kind: 'each', price: 0, tax: 0 }, free: 0,
+      plan: { goal: 'cut', target: 2, mode: 'amount', amount: 1, every: 7 },
+      editorNote: 'Cutting back about one cup at a time helps you avoid withdrawal headaches. Caffeine late in the day can also hurt your sleep.' },
+    junkfood: { kind: 'cut', name: 'Junk food', icon: '🍟', desc: 'Snacks, sweets, fast food', unit: 'time', units: 'times', pace: false, trig: 'food', money: { kind: 'each', price: 0, tax: 0 }, free: 0,
+      plan: { goal: 'cut', target: 1, mode: 'amount', amount: 1, every: 7 } },
     cutOther: { kind: 'cut', name: '', icon: '⛔', desc: 'Anything to do less of', unit: 'time', units: 'times', pace: false, trig: 'generic', money: { kind: 'each', price: 0, tax: 0 }, free: 0 },
     work: { kind: 'clock', name: 'Work', icon: '💼', desc: 'Clock out on time' },
+    eatout: { kind: 'spend', name: 'Eating out', icon: '🍔', desc: 'Restaurants, takeout, delivery', cats: ['Restaurant', 'Takeout', 'Delivery', 'Fast food', 'Coffee shop'] },
+    extras: { kind: 'spend', name: 'Extras', icon: '🛍️', desc: 'Shopping, impulse buys, subscriptions', cats: ['Shopping', 'Impulse buy', 'Entertainment', 'Subscriptions', 'Other'] },
     water: { kind: 'build', name: 'Water', icon: '💧', desc: 'Glasses a day', type: 'count', unit: 'glass', units: 'glasses', from: 5, to: 8, step: 1, every: 7, perWeek: 7, quick: 1, swap: 'Drink a glass of water', swapAmt: 1 },
+    fruitveg: { kind: 'build', name: 'Fruits and veggies', icon: '🥦', desc: 'Servings a day', type: 'count', unit: 'serving', units: 'servings', from: 3, to: 5, step: 1, every: 14, perWeek: 7, quick: 1, swap: 'Eat a piece of fruit', swapAmt: 1, note: 'One serving: a piece of fruit, a cup of salad or half a cup of cooked veggies.' },
     walk: { kind: 'build', name: 'Walk', icon: '🚶', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 7, perWeek: 7, quick: 10, timer: true, swap: 'Walk for 5 minutes', swapAmt: 5 },
     workout: { kind: 'build', name: 'Workout', icon: '🏋️', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 10 squats or push-ups', swapAmt: 0 },
     yoga: { kind: 'build', name: 'Yoga', icon: '🧘', desc: 'Days a week', type: 'check', from: 2, to: 4, step: 1, every: 14, swap: 'Do 5 minutes of yoga stretches', swapAmt: 1 },
     read: { kind: 'build', name: 'Read', icon: '📖', desc: 'Minutes a day', type: 'min', from: 10, to: 30, step: 5, every: 14, perWeek: 7, quick: 10, timer: true, swap: 'Read for 5 minutes', swapAmt: 5 },
+    journal: { kind: 'build', name: 'Journal', icon: '📓', desc: 'Checks itself off when you write', type: 'check', from: 3, to: 5, step: 1, every: 14, swap: 'Write down what you feel for 2 minutes', swapAmt: 1 },
     selfhelp: { kind: 'build', name: 'Self-help', icon: '🌱', desc: 'Journaling, reflection, growth', type: 'min', from: 10, to: 10, step: 0, every: 14, perWeek: 4, quick: 10, timer: true, swap: 'Write down how you feel for 5 minutes', swapAmt: 5 },
     learn: { kind: 'build', name: 'Learn a skill', icon: '🧠', desc: 'Practice something useful', type: 'min', from: 15, to: 30, step: 5, every: 14, perWeek: 4, quick: 15, timer: true, swap: '', swapAmt: 0 },
     clean: { kind: 'build', name: 'Cleaning', icon: '🧹', desc: 'A few minutes a day', type: 'min', from: 10, to: 10, step: 0, every: 14, perWeek: 6, quick: 5, timer: true, swap: 'Tidy one spot for 5 minutes', swapAmt: 5 },
@@ -228,10 +280,11 @@
   function normHabit(h) {
     const t = TPL[h.tpl] || {};
     const kind = h.kind || t.kind || 'build';
-    const base = { id: uid(), tpl: kind === 'cut' ? 'cutOther' : kind === 'clock' ? 'work' : 'buildOther', kind, name: t.name || 'Habit', icon: t.icon || '⭐', archived: false, created: '', plans: [] };
+    const base = { id: uid(), tpl: kind === 'cut' ? 'cutOther' : kind === 'clock' ? 'work' : kind === 'spend' ? 'extras' : 'buildOther', kind, name: t.name || 'Habit', icon: t.icon || '⭐', archived: false, created: '', plans: [] };
     let extra;
     if (kind === 'cut') extra = { unit: t.unit || 'time', units: t.units || 'times', pace: !!t.pace, trig: t.trig || 'generic', money: clone(t.money || { kind: 'each', price: 0, tax: 0 }), free: t.free || 0, phase: 'plan', measureStart: null, baseline: 0, ts: [], tags: {} };
     else if (kind === 'clock') extra = { workdays: [1, 2, 3, 4, 5], days: {}, link: null };
+    else if (kind === 'spend') extra = { cats: (t.cats || ['Other']).slice(), ents: [], baseline: 0 };
     else extra = { type: t.type || 'check', unit: t.unit || '', units: t.units || '', timer: !!t.timer, quick: t.quick || 1, swap: t.swap || '', swapAmt: t.swapAmt || 0, note: t.note || '', days: {} };
     const o = Object.assign(base, extra, h);
     o.kind = kind;
@@ -242,6 +295,10 @@
       o.ts = o.ts.filter(x => typeof x === 'number' && isFinite(x)).sort((a, b) => a - b);
       if (!isObj(o.tags)) o.tags = {};
       if (!isObj(o.money)) o.money = { kind: 'each', price: 0, tax: 0 };
+    } else if (kind === 'spend') {
+      if (!Array.isArray(o.ents)) o.ents = [];
+      o.ents = o.ents.filter(e => e && isFinite(e.t) && isFinite(e.amt)).sort((a, b) => a.t - b.t);
+      if (!Array.isArray(o.cats) || !o.cats.length) o.cats = ['Other'];
     } else {
       if (!isObj(o.days)) o.days = {};
       if (kind === 'clock' && !Array.isArray(o.workdays)) o.workdays = [1, 2, 3, 4, 5];
@@ -301,7 +358,7 @@
 
   /* ---------- habits ---------- */
   const H = id => S.habits.find(h => h.id === id) || null;
-  const KORD = { cut: 0, clock: 1, build: 2 };
+  const KORD = { cut: 0, clock: 1, spend: 2, build: 3 };
   const active = kind => S.habits.filter(h => !h.archived && (!kind || h.kind === kind)).sort((a, b) => KORD[a.kind] - KORD[b.kind]);
   function planFor(h, k) { let p = null; for (const q of h.plans) if (q.start <= k) p = q; return p; }
   const curPlan = h => h.plans[h.plans.length - 1] || null;
@@ -432,7 +489,7 @@
     }
     return { avoided: Math.round(avoided), money: avoided * pu };
   }
-  const totalSaved = () => active('cut').reduce((a, h) => a + Math.max(0, savings(h).money), 0);
+  const totalSaved = () => active('cut').reduce((a, h) => a + Math.max(0, savings(h).money), 0) + active('spend').reduce((a, h) => a + Math.max(0, spendSavings(h)), 0);
   function dayResults(h) {
     const out = [], first = h.plans[0] && h.plans[0].start, t = today();
     if (!first) return out;
@@ -546,6 +603,40 @@
     return `${v} ${bUnit(h, v)}`;
   }
 
+  /* ---------- spend habits (weekly money budget) ---------- */
+  const cash = n => (n == null ? '—' : Math.abs(n - Math.round(n)) < 0.005 ? (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString() : money(n));
+  function budgetFor(h, k) {
+    const p = planFor(h, k);
+    if (!p) return null;
+    const steps = p.step > 0 ? Math.floor(daysBetween(p.start, k) / Math.max(1, p.every)) : 0;
+    return Math.max(p.to, p.from - p.step * steps);
+  }
+  function spentOn(h, a, b) {
+    let sum = 0;
+    for (const e of h.ents) { const k = dayKey(e.t); if (k >= a && k <= (b || a)) sum += e.amt; }
+    return Math.round(sum * 100) / 100;
+  }
+  function spendWeek(h, k) {
+    const ws = weekStart(k), start = h.plans[0] ? h.plans[0].start : ws;
+    const b = budgetFor(h, ws < start ? start : ws);
+    const avail = 7 - clamp(daysBetween(ws, start), 0, 7);
+    const budget = b == null ? null : Math.round(b * avail / 7 * 100) / 100;
+    const spent = spentOn(h, ws, addDays(ws, 6));
+    return { ws, budget, spent, left: budget == null ? 0 : budget - spent, on: budget != null && spent <= budget, partial: avail < 7 };
+  }
+  function spendSavings(h) {
+    const first = h.plans[0] && h.plans[0].start, t = today();
+    if (!first || first >= t || !(h.baseline > 0)) return 0;
+    return h.baseline / 7 * daysBetween(first, t) - spentOn(h, first, addDays(t, -1));
+  }
+  function spendStats(h) {
+    const t = today(), start = h.plans[0] ? h.plans[0].start : t, cur = weekStart(t);
+    let ok = 0, total = 0, run = 0, sum = 0, n = 0;
+    for (let ws = weekStart(start); ws < cur; ws = addDays(ws, 7)) { const w = spendWeek(h, ws); total++; if (w.on) { ok++; run++; } else run = 0; }
+    for (let i = 1; i <= 4; i++) { const ws = addDays(cur, -7 * i); if (ws < weekStart(start)) break; sum += spendWeek(h, ws).spent; n++; }
+    return { ok, total, run, avg: n ? sum / n : null };
+  }
+
   /* ---------- timers ---------- */
   const timerOn = h => S.timers[h.id] || 0;
   function stopTimer(h) {
@@ -640,12 +731,14 @@
   function newDraft(tid, ctx) {
     const t = TPL[tid], d = { tpl: tid, kind: t.kind, ctx, name: t.name, icon: t.icon, measure: false };
     if (t.kind === 'cut') {
-      const dr = tid === 'drinks';
+      const pd = t.plan || {};
       Object.assign(d, {
         unit: t.unit, units: t.units, money: clone(t.money), free: t.free || 0, level: '',
-        goal: dr ? 'cut' : 'quit', target: 1, mode: dr ? 'amount' : 'date', quitDate: addDays(today(), 28),
-        every: dr ? 7 : 3, amount: 1, amountSet: dr, percent: 20
+        goal: pd.goal || 'quit', target: pd.target || 1, mode: pd.mode || 'date', quitDate: addDays(today(), 28),
+        every: pd.every || 3, amount: pd.amount || 1, amountSet: !!pd.amount, percent: 20
       });
+    } else if (t.kind === 'spend') {
+      Object.assign(d, { level: '', from: '', fromSet: false, lower: true, to: '', step: 10, every: 14 });
     } else if (t.kind === 'clock') {
       Object.assign(d, { cutoff: '18:00', earlier: false, to: '17:30', step: 15, every: 7, workdays: [1, 2, 3, 4, 5] });
     } else {
@@ -659,7 +752,7 @@
     return d;
   }
   function draftFromHabit(h) {
-    const d = newDraft(TPL[h.tpl] ? h.tpl : h.kind === 'cut' ? 'cutOther' : h.kind === 'clock' ? 'work' : 'buildOther', 'plan');
+    const d = newDraft(TPL[h.tpl] ? h.tpl : h.kind === 'cut' ? 'cutOther' : h.kind === 'clock' ? 'work' : h.kind === 'spend' ? 'extras' : 'buildOther', 'plan');
     d.hid = h.id; d.name = h.name; d.icon = h.icon;
     const k = today(), p = curPlan(h);
     if (h.kind === 'cut') {
@@ -673,6 +766,9 @@
         const q = quitKey(p);
         if (q > k) d.quitDate = q;
       }
+    } else if (h.kind === 'spend') {
+      const b = budgetFor(h, k) || 0, down = !!(p && p.step > 0 && p.to < b);
+      Object.assign(d, { level: h.baseline || b, from: b, fromSet: true, lower: down, to: down ? p.to : Math.round(b * 0.75), step: p && p.step > 0 ? p.step : 10, every: p ? p.every : 14 });
     } else if (h.kind === 'clock') {
       const c = cutoffFor(h, k), down = !!(p && p.step > 0 && p.to < c);
       Object.assign(d, { cutoff: toHHMM(c), earlier: down, to: toHHMM(down ? p.to : c - 30), step: p && p.step > 0 ? p.step : 15, every: p ? p.every : 7, workdays: h.workdays.slice() });
@@ -701,6 +797,13 @@
       if (d.mode === 'date' && (!d.quitDate || d.quitDate <= today())) return 'Pick a date after today.';
       if (d.mode === 'amount' && !(num(d.amount) >= 1)) return `Drop at least 1 ${d.unit || 'time'} per step.`;
       if (d.mode === 'percent' && !(num(d.percent) >= 1 && num(d.percent) <= 90)) return 'Use a percent between 1 and 90.';
+    } else if (d.kind === 'spend') {
+      if (d.ctx !== 'plan' && !(num(d.level) >= 1)) return 'Enter about how much you spend a week right now.';
+      if (!(num(d.from) >= 1)) return 'Set a weekly budget of at least $1.';
+      if (d.lower) {
+        if (!(num(d.to, -1) >= 0 && num(d.to) < num(d.from))) return 'Your goal budget has to be lower than where you start.';
+        if (!(num(d.step) >= 1)) return 'Lower it by at least $1 each step.';
+      }
     } else if (d.kind === 'clock') {
       if (!d.cutoff) return 'Pick a clock-out time.';
       if (d.earlier && !(hm(d.to) < hm(d.cutoff))) return 'Your final clock-out time has to be earlier than the starting one.';
@@ -722,6 +825,11 @@
       pushPlan(h, cutPlanOf(d, today()));
       if (d.ctx !== 'plan' || d.fromBaseline) h.baseline = Math.round(num(d.level));
       h.phase = 'plan';
+    } else if (h.kind === 'spend') {
+      const from = Math.round(num(d.from) * 100) / 100;
+      const to = d.lower ? Math.max(0, Math.min(from, num(d.to))) : from;
+      pushPlan(h, { from, to, step: d.lower && to < from ? Math.max(1, num(d.step, 10)) : 0, every: Math.max(1, Math.round(num(d.every, 14))) });
+      if (d.ctx !== 'plan') h.baseline = num(d.level);
     } else if (h.kind === 'clock') {
       const c = hm(d.cutoff);
       pushPlan(h, { from: c, to: d.earlier ? Math.min(c, hm(d.to)) : c, step: d.earlier ? num(d.step, 15) : 0, every: Math.max(1, num(d.every, 7)) });
@@ -760,10 +868,10 @@
 
   /* ---------- plan editors ---------- */
   function editorHTML(d) {
-    return d.kind === 'cut' ? cutEditorHTML(d) : d.kind === 'clock' ? clockEditorHTML(d) : buildEditorHTML(d);
+    return d.kind === 'cut' ? cutEditorHTML(d) : d.kind === 'clock' ? clockEditorHTML(d) : d.kind === 'spend' ? spendEditorHTML(d) : buildEditorHTML(d);
   }
   function previewHTML(d) {
-    return d.kind === 'cut' ? cutPreviewHTML(d) : d.kind === 'clock' ? clockPreviewHTML(d) : buildPreviewHTML(d);
+    return d.kind === 'cut' ? cutPreviewHTML(d) : d.kind === 'clock' ? clockPreviewHTML(d) : d.kind === 'spend' ? spendPreviewHTML(d) : buildPreviewHTML(d);
   }
   function moneyFieldsHTML(d) {
     const m = d.money;
@@ -794,7 +902,7 @@
       ${d.mode === 'amount' ? `<label class="fld"><span>How many ${u} to drop each step</span><input type="number" inputmode="numeric" min="1" data-plan="amount" value="${esc(d.amount)}"></label>` : ''}
       ${d.mode === 'percent' ? `<label class="fld"><span>Percent to drop each step</span><input type="number" inputmode="numeric" min="1" max="90" data-plan="percent" value="${esc(d.percent)}"></label>` : ''}
       <label class="fld"><span>How often the limit drops</span><select data-plan="every" data-num="1">${optsHTML([1, 2, 3, 4, 5, 7, 10, 14], d.every, evLabel)}</select></label>
-      ${d.tpl === 'drinks' ? '<p class="warnmsg">If you drink heavily or every day, stopping suddenly can be dangerous. Cutting down step by step is the safer way, and a doctor can help you plan it.</p>' : ''}
+      ${TPL[d.tpl] && TPL[d.tpl].editorNote ? `<p class="warnmsg">${esc(TPL[d.tpl].editorNote)}</p>` : ''}
       <div class="preview" id="pe-preview">${cutPreviewHTML(d)}</div>`;
   }
   function cutPreviewHTML(d) {
@@ -810,6 +918,47 @@
     else if (sc.segs[0].limit < p.level * 0.6) warns.push('Big first cut. Doable, but expect a rough few days.');
     if (sc.quitIdx > 90) warns.push("That's a long runway. Steady plans that land within a couple of months tend to keep their momentum.");
     return `${spend}<div class="pv-sum"><b>${plural(sc.segs.length, 'step')}</b> · ${T === 0 ? 'quit' : 'reach your goal'} in <b>${plural(sc.quitIdx, 'day')}</b></div>${stairSVG(null, p, false)}<ul class="pv-list">${list}</ul>${warns.map(w => `<p class="warnmsg">${w}</p>`).join('')}`;
+  }
+  function spendEditorHTML(d) {
+    const isNew = d.ctx !== 'plan';
+    return `${isNew ? `<label class="fld"><span>About how much do you spend on this a week right now? ($)</span><input type="number" inputmode="decimal" min="1" step="1" data-plan="level" value="${esc(d.level)}" placeholder="150"></label>` : ''}
+      <label class="fld"><span>Weekly budget${d.lower ? ' to start' : ''} ($)</span><input type="number" inputmode="decimal" min="1" step="1" data-plan="from" value="${esc(d.from)}"></label>
+      <div class="fld"><span>Over time</span>${segHTML('lower', d.lower, [[false, 'Keep it steady'], [true, 'Lower it']])}</div>
+      ${d.lower ? `<div class="grid2"><label class="fld"><span>Goal budget ($)</span><input type="number" inputmode="decimal" min="0" step="1" data-plan="to" value="${esc(d.to)}"></label>
+        <label class="fld"><span>Lower by ($)</span><input type="number" inputmode="decimal" min="1" step="1" data-plan="step" value="${esc(d.step)}"></label></div>
+        <label class="fld"><span>How often</span><select data-plan="every" data-num="1">${optsHTML([7, 14, 28], d.every, evLabel)}</select></label>` : ''}
+      <div class="preview" id="pe-preview">${spendPreviewHTML(d)}</div>`;
+  }
+  function spendPreviewHTML(d) {
+    const err = draftErrors(d, true);
+    if (err) return `<p class="warnmsg">${esc(err)}</p>`;
+    const from = num(d.from), level = num(d.level);
+    const save = level > from ? `<p class="bigspend">Sticking to it saves about <b>${cash(Math.round(level - from))}</b> a week, <b>${cash(Math.round((level - from) * 52))}</b> a year.</p>` : '';
+    if (!d.lower) return `${save}<p>Budget: <b>${cash(from)}</b> a week. Weeks run Monday to Sunday.</p>`;
+    const to = num(d.to), step = num(d.step, 10), every = num(d.every, 14), rows = [];
+    for (let i = 0, m = from; rows.length < 10; i++) { rows.push({ k: addDays(today(), i * every), m }); if (m <= to) break; m = Math.max(to, m - step); }
+    const end = level > to ? `<p class="small">At <b>${cash(to)}</b> a week you'd keep about <b>${cash(Math.round((level - to) * 52))}</b> a year.</p>` : '';
+    return `${save}<ul class="pv-list">${rows.map(r => `<li><span>${fmtDay(r.k)}</span><b>${cash(r.m)} a week</b></li>`).join('')}</ul>${end}`;
+  }
+  function spendModal(h) {
+    let cat = h.cats[0];
+    modal(`<h2>${esc(h.icon)} Log ${esc(h.name.toLowerCase())}</h2>
+      <label class="fld"><span>Amount ($)</span><input id="sp-amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="12.50"></label>
+      <div class="fld"><span>Category</span><div class="chips" id="sp-cats">${h.cats.map((c, i) => `<button class="chip${i === 0 ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+      <div class="grid2"><label class="fld"><span>Note (optional)</span><input id="sp-note" placeholder="Lunch out"></label>
+      <label class="fld"><span>Day</span><input id="sp-day" type="date" value="${today()}" max="${today()}"></label></div>
+      <div class="setup-nav"><button class="ghost" data-act="closeModal">Cancel</button><button class="primary" id="sp-ok">Save</button></div>`);
+    $('#sp-cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; $$('#sp-cats .chip').forEach(x => x.classList.toggle('on', x === b)); };
+    setTimeout(() => { const a = $('#sp-amt'); if (a) a.focus(); }, 60);
+    $('#sp-ok').onclick = () => {
+      const amt = Math.round(num($('#sp-amt').value, 0) * 100) / 100;
+      if (!(amt > 0)) return toast('Enter an amount');
+      const day = $('#sp-day').value || today();
+      const e = { t: day >= today() ? Date.now() : dayStartTs(day) + 8 * 36e5, amt, cat, note: $('#sp-note').value.trim() };
+      h.ents.push(e); h.ents.sort((a, b) => a.t - b.t); save(); closeModal(); render();
+      const w = spendWeek(h, today());
+      toast(`${money(amt)} logged${w.budget != null ? ` · ${w.left >= 0 ? `${cash(w.left)} left` : `${cash(-w.left)} over`} this week` : ''}`, 'Undo', () => { h.ents = h.ents.filter(x => x !== e); save(); render(); });
+    };
   }
   function clockEditorHTML(d) {
     return `<label class="fld"><span>Clock out by</span><input type="time" data-plan="cutoff" value="${esc(d.cutoff)}"></label>
@@ -1032,10 +1181,24 @@
       <p class="small">Start with one or two easy ones. Water and walking also help with cravings.</p>
       <div class="row-btns" style="justify-content:flex-start"><button class="primary sm" data-act="openAdd">Add a habit</button><button class="ghost sm" data-act="newsClose">Not now</button></div></div>`;
   }
+  function spendCard(h) {
+    const k = today(), w = spendWeek(h, k);
+    const head = n => `<div class="hc-t"><span class="ic">${esc(h.icon)}</span><span class="nm">${esc(h.name)}</span>${n ? `<span class="hc-n">${n}</span>` : ''}</div>`;
+    if (w.budget == null) return `<div class="hc"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head('')}<div class="hc-s">No budget yet</div></button><button class="ghost sm" data-act="editPlan" data-h="${h.id}">Set a budget</button></div></div>`;
+    const over = w.spent > w.budget, pct = w.budget > 0 ? w.spent / w.budget : 1;
+    const color = over ? 'var(--bad)' : pct >= 0.85 ? 'var(--warn)' : 'var(--accent)';
+    const daysLeft = 7 - daysBetween(w.ws, k);
+    const line = over ? `<b>${cash(w.spent - w.budget)} over</b> this week's budget. Log it anyway.` : `<b>${cash(w.left)}</b> left · ${plural(daysLeft, 'day')} to go this week`;
+    return `<div class="hc${over ? ' over' : ''}"><div class="hc-row"><button class="hc-main" data-act="openHabit" data-h="${h.id}">${head(`${cash(w.spent)} of ${cash(w.budget)}`)}
+      <div class="hbar"><i style="width:${(clamp(pct, 0, 1) * 100).toFixed(1)}%;background:${color}"></i></div>
+      <div class="hc-s ${over ? 'badc' : ''}">${line}</div><div class="hc-s">Today: ${cash(spentOn(h, k))}${w.partial ? ' · first week, budget scaled to the days left' : ''}</div></button>
+      <button class="plus cut" data-act="spendAdd" data-h="${h.id}" aria-label="Log spending">+$</button></div></div>`;
+  }
+  const gearBtn = () => '<button class="gear" data-act="tab" data-tab="more" aria-label="Settings and help">⚙</button>';
   function todayHTML() {
-    const k = today(), cuts = active('cut'), clocks = active('clock'), builds = active('build');
-    if (!cuts.length && !clocks.length && !builds.length) {
-      return `${installBanner()}<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div></div>
+    const k = today(), cuts = active('cut'), clocks = active('clock'), spends = active('spend'), builds = active('build');
+    if (!cuts.length && !clocks.length && !spends.length && !builds.length) {
+      return `${installBanner()}<div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div><div class="hdr-r">${gearBtn()}</div></div>
         <div class="empty"><h2>No habits yet</h2><p class="muted">Add one habit to cut down and one or two easy ones to build.</p><button class="primary" data-act="openAdd">Add a habit</button></div>`;
     }
     const counted = builds.filter(h => { const g = goalFor(h, k); return g && (g.perWeek >= 7 || hitOn(h, k) || !weekInfo(h, k).on); });
@@ -1045,16 +1208,18 @@
     builds.forEach(h => { const s = buildStreak(h); if (s.n > best.n) best = s; });
     cuts.forEach(h => { const s = cutStreak(h); if (s.cur > best.n) best = { n: s.cur, unit: 'day' }; });
     const tiles = [];
-    if (cuts.length) tiles.push(`<div class="tile"><div class="tv">${money(saved)}</div><div class="tl">saved so far</div></div>`);
-    if (cuts.length || clocks.length) tiles.push(`<div class="tile"><div class="tv">${winsOn(k)}</div><div class="tl">urges beaten today</div></div>`);
+    if (cuts.length || spends.length) tiles.push(`<div class="tile"><div class="tv">${money(saved)}</div><div class="tl">saved so far</div></div>`);
+    if (cuts.length || clocks.length || spends.length) tiles.push(`<div class="tile"><div class="tv">${winsOn(k)}</div><div class="tl">urges beaten today</div></div>`);
     tiles.push(`<div class="tile"><div class="tv">${best.n}</div><div class="tl">best ${best.unit} streak going</div></div>`);
+    const extra = EXT.today.map(f => { try { return f() || ''; } catch (e) { return ''; } }).join('');
     return `${installBanner()}
-      <div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div>${counted.length ? `<span class="chip-s${done === counted.length ? ' accent' : ''}">${done} of ${counted.length} done</span>` : ''}</div>
+      <div class="hdr"><div><div class="eyebrow">${esc(fmtDay(k))}</div><h1>Today</h1></div><div class="hdr-r">${counted.length ? `<span class="chip-s${done === counted.length ? ' accent' : ''}">${done} of ${counted.length} done</span>` : ''}${gearBtn()}</div></div>
       ${newsCard()}
-      ${cuts.length || clocks.length ? `<div class="sec">Cutting down</div>${cuts.map(cutCard).join('')}${clocks.map(clockCard).join('')}
+      ${cuts.length || clocks.length || spends.length ? `<div class="sec">Cutting back</div>${cuts.map(cutCard).join('')}${clocks.map(clockCard).join('')}${spends.map(spendCard).join('')}
         <button class="sosbtn" data-act="goSOS">🌊 Urge? Ride it out with SOS</button>` : ''}
       ${builds.length ? `<div class="sec">Building</div>${builds.map(buildCard).join('')}` : ''}
       <button class="ghost block addrow" data-act="openAdd">+ Add a habit</button>
+      ${extra}
       <div class="tiles${tiles.length}">${tiles.join('')}</div>
       ${yesterdayCard()}
       ${checkinCard(k)}
@@ -1073,6 +1238,7 @@
       return `${countOn(h, k)}/${L} today · ${sched(p).T ? 'goal' : 'quit'} ${fmtDate(q)}`;
     }
     if (h.kind === 'clock') return `Clock out by ${fmtMin(cutoffFor(h, k))}`;
+    if (h.kind === 'spend') { const w = spendWeek(h, k); return w.budget == null ? 'No budget yet' : `${cash(w.spent)} of ${cash(w.budget)} this week`; }
     const g = goalFor(h, k);
     if (!g) return '';
     const w = weekInfo(h, k);
@@ -1080,16 +1246,18 @@
   }
   function habitsHTML() {
     const list = active(), arch = S.habits.filter(h => h.archived);
-    const groups = [['cut', 'Cutting down'], ['clock', 'Limiting'], ['build', 'Building']];
-    return `<div class="hdr"><div><div class="eyebrow">Your habits</div><h1>Habits</h1></div><span class="chip-s">${list.length} active</span></div>
+    const groups = [['cut', 'Cutting down'], ['clock', 'Limiting'], ['spend', 'Spending'], ['build', 'Building']];
+    return `<div class="hdr"><div><div class="eyebrow">Since ${esc(fmtDate(trackStart()))}</div><h1>Habits</h1></div><div class="hdr-r"><span class="chip-s">${list.length} active</span>${gearBtn()}</div></div>
+      ${progressHTML()}
       ${groups.map(([kd, label]) => { const g = list.filter(h => h.kind === kd); return g.length ? `<div class="sec">${label}</div><div class="card list-card">${g.map(h => `<button class="hrow" data-act="openHabit" data-h="${h.id}"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>${esc(habitStatus(h))}</small></span><span class="chev">›</span></button>`).join('')}</div>` : ''; }).join('')}
       ${list.length ? '' : '<div class="empty"><h2>No habits yet</h2></div>'}
       <button class="primary block" data-act="openAdd">+ Add a habit</button>
       <div class="card"><div class="lbl">One at a time</div><p class="small">Trying to change everything at once is the most common way people stall. Add a new habit once your current ones have felt steady for about two weeks.</p></div>
+      ${accountabilityHTML()}
       ${arch.length ? `<div class="sec">Archived</div><div class="card list-card">${arch.map(h => `<div class="hrow"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>History kept</small></span><button class="ghost sm" data-act="unarchive" data-h="${h.id}">Restore</button><button class="x" data-act="delHabit" data-h="${h.id}" aria-label="Delete ${esc(h.name)} permanently">🗑</button></div>`).join('')}</div>` : ''}`;
   }
   function libraryHTML(mode) {
-    const groups = [['To cut down', ['vape', 'drinks', 'cutOther']], ['To limit', ['work']], ['To build', TPL_ORDER.filter(t => TPL[t].kind === 'build')]];
+    const groups = [['To cut down', TPL_ORDER.filter(t => TPL[t].kind === 'cut')], ['Time and money', TPL_ORDER.filter(t => TPL[t].kind === 'clock' || TPL[t].kind === 'spend')], ['To build', TPL_ORDER.filter(t => TPL[t].kind === 'build')]];
     const has = tid => !CUSTOM[tid] && S.habits.some(h => h.tpl === tid && !h.archived);
     return groups.map(([label, ids]) => `<div class="lbl" style="margin-top:14px">${label}</div><div class="lib">${ids.map(tid => {
       const t = TPL[tid], name = t.name || (tid === 'cutOther' ? 'Something else' : 'Something else');
@@ -1238,6 +1406,8 @@
           : `<div class="grid2">${f(`Cost per ${esc(h.unit)} ($)`, 'money.price', m.price || '', 'type="number" inputmode="decimal" step="0.01"')}${f(`Baseline ${esc(h.units)}/day`, 'baseline', h.baseline || '', 'type="number" inputmode="numeric"')}</div>`}
         <label class="fld"><span>${isAlcohol(h) ? 'Dry days' : 'Days with none'} each week (goal)</span><select data-hb="free" data-h="${h.id}" data-num="1">${optsHTML([0, 1, 2, 3, 4, 5, 6, 7], h.free, n => (n === 0 ? 'No goal' : n))}</select></label>
         <p class="small muted" data-live="cost:${h.id}">${costText(h)}</p>`;
+    } else if (h.kind === 'spend') {
+      extra = `${f('Categories (separate with commas)', 'cats', h.cats.join(', '))}${f('What you used to spend a week ($)', 'baseline', h.baseline || '', 'type="number" inputmode="decimal"')}`;
     } else if (h.kind === 'clock') {
       const opts = active('build').filter(b => b.type === 'min');
       extra = `<div class="fld"><span>Work days</span><div class="daypick">${WD.map(([v, l]) => `<button class="${h.workdays.includes(v) ? 'on' : ''}" data-act="hday" data-h="${h.id}" data-v="${v}" aria-label="${WDN[v]}">${l}</button>`).join('')}</div></div>
@@ -1387,49 +1557,90 @@
       ${ifThenCard(h)}
       ${settingsCard(h)}`;
   }
+  function spendPageHTML(h) {
+    const k = today(), p = curPlan(h);
+    if (!p) return `${pageHead(h, 'Spending')}<button class="primary block" data-act="editPlan" data-h="${h.id}">Set a budget</button>${settingsCard(h)}`;
+    const w = spendWeek(h, k), st = spendStats(h), sv = spendSavings(h), b = budgetFor(h, k);
+    let steps = '';
+    if (p.step > 0 && p.to < b) {
+      const rows = [], i0 = Math.floor(daysBetween(p.start, k) / p.every);
+      for (let i = i0; rows.length < 8; i++) {
+        const m = Math.max(p.to, p.from - p.step * i);
+        rows.push(`<li class="${i === i0 ? 'now' : ''}"><span class="sl" style="font-size:16px">${cash(m)}</span><span>${i === i0 ? 'Now' : `From ${fmtDate(addDays(p.start, i * p.every))}`}</span><span class="sr">a week</span></li>`);
+        if (m <= p.to) break;
+      }
+      steps = `<ul class="steps">${rows.join('')}</ul>`;
+    }
+    const weeks = [];
+    for (let i = 7; i >= 0; i--) { const ws = addDays(weekStart(k), -7 * i); if (addDays(ws, 6) < h.created) continue; const ww = spendWeek(h, ws); weeks.push({ k: ws, c: Math.round(ww.spent), L: ww.budget == null ? null : Math.round(ww.budget) }); }
+    const since = addDays(k, -29), cat = {};
+    h.ents.forEach(e => { if (dayKey(e.t) >= since) cat[e.cat] = (cat[e.cat] || 0) + e.amt; });
+    const cats = Object.entries(cat).sort((a, c) => c[1] - a[1]), cmax = cats.length ? cats[0][1] : 1;
+    const recent = h.ents.slice(-15).reverse();
+    return `${pageHead(h, 'Spending', `<span class="chip-s accent">${plural(st.run, 'week')} on budget</span>`)}
+      <div class="tiles2">
+        <div class="tile"><div class="tv">${cash(w.spent)}<span class="muted" style="font-size:15px">/${cash(w.budget)}</span></div><div class="tl">this week${w.partial ? ' (first week)' : ''}</div></div>
+        <div class="tile"><div class="tv okc">${money(Math.max(0, sv))}</div><div class="tl">saved vs. before</div></div>
+        <div class="tile"><div class="tv">${st.ok}<span class="muted" style="font-size:15px">/${st.total}</span></div><div class="tl">weeks on budget</div></div>
+        <div class="tile"><div class="tv">${st.avg != null ? cash(Math.round(st.avg)) : '—'}</div><div class="tl">average week (last 4)</div></div>
+      </div>
+      <button class="primary block" data-act="spendAdd" data-h="${h.id}">+ Log spending</button>
+      <div class="card"><div class="lbl">Your budget</div><p><b>${cash(b)}</b> a week${p.step > 0 && p.to < b ? `, dropping to ${cash(p.to)}` : ''}.${h.baseline > 0 ? ` You used to spend about ${cash(h.baseline)}.` : ''}</p>${steps}
+        <button class="ghost block" data-act="editPlan" data-h="${h.id}">✎ Change budget</button></div>
+      ${weeks.length ? `<div class="card"><div class="lbl">By week (starting Monday)</div>${barsSVG(weeks)}<div class="legend"><span><i style="background:var(--accent)"></i>On budget</span><span><i style="background:var(--bad)"></i>Over</span><span><i style="background:var(--text);height:2px"></i>Budget</span></div></div>` : ''}
+      <div class="card"><div class="lbl">Where it goes · last 30 days</div>${cats.length ? cats.map(([c, v]) => `<div class="hb"><span>${esc(c)}</span><span class="trk"><i style="width:${(v / cmax * 100).toFixed(0)}%"></i></span><span class="n">${cash(Math.round(v))}</span></div>`).join('') : '<p class="muted small">Nothing logged yet.</p>'}</div>
+      <div class="card list-card"><div class="lbl" style="padding-top:4px">Recent</div>${recent.length ? recent.map(e => `<div class="hrow"><span class="grow"><b>${money(e.amt)}</b> · ${esc(e.cat)}<small>${esc(fmtDay(dayKey(e.t)))}${e.note ? ` · ${esc(e.note)}` : ''}</small></span><button class="x" data-act="spendDel" data-h="${h.id}" data-t="${e.t}" aria-label="Delete this entry">✕</button></div>`).join('') : '<p class="muted small">Nothing logged yet.</p>'}</div>
+      ${ifThenCard(h)}
+      ${settingsCard(h)}`;
+  }
   function habitHTML() {
     const h = H(curH);
     if (!h) { view = 'habits'; return habitsHTML(); }
-    return h.kind === 'cut' ? cutPageHTML(h) : h.kind === 'clock' ? clockPageHTML(h) : buildPageHTML(h);
+    return h.kind === 'cut' ? cutPageHTML(h) : h.kind === 'clock' ? clockPageHTML(h) : h.kind === 'spend' ? spendPageHTML(h) : buildPageHTML(h);
   }
 
   /* ---------- SOS ---------- */
   function sosHTML() {
-    const cuts = active('cut'), clocks = active('clock'), builds = active('build').filter(b => b.swap);
+    const cuts = active('cut'), clocks = active('clock'), spends = active('spend'), builds = active('build').filter(b => b.swap);
     if (urge.h === null) urge.h = cuts[0] ? cuts[0].id : '';
-    const uh = urge.h ? H(urge.h) : null;
+    const ext = EXT.sos.find(x => x.id === urge.h);
+    const uh = !ext && urge.h ? H(urge.h) : null;
     const running = sos && !sos.done;
-    const opts = [...cuts.map(h => [h.id, `${h.icon} ${h.name}`]), ...clocks.map(h => [h.id, `${h.icon} Work late`]), ['', 'Something else']];
-    const partner = S.partnerPhone ? `<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="${esc(smsLink(S.partnerPhone, "I'm fighting an urge right now. Can you text or call me for a few minutes?"))}">💬 Text ${esc(S.partnerName || 'my partner')} for backup</a>` : '';
-    const gave = uh && uh.kind === 'cut' ? `I gave in · log 1 ${esc(uh.unit)}` : 'I gave in';
+    const opts = [...cuts.map(h => [h.id, `${h.icon} ${h.name}`]), ...spends.map(h => [h.id, `${h.icon} ${h.name}`]), ...clocks.map(h => [h.id, `${h.icon} Work late`]), ...EXT.sos.map(x => [x.id, x.label]), ['', 'Something else']];
+    const partner = S.partnerPhone ? `<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="${esc(smsLink(S.partnerPhone, "I'm having a hard moment right now. Can you text or call me for a few minutes?"))}">💬 Text ${esc(S.partnerName || 'my partner')} for backup</a>` : '';
+    const gave = uh && uh.kind === 'cut' ? `I gave in · log 1 ${esc(uh.unit)}` : uh && uh.kind === 'spend' ? 'I bought it · log it' : 'I gave in';
     const plans = uh ? ifThenFor(uh) : [];
-    return `<div class="hdr"><div><div class="eyebrow">Urge SOS</div><h1>Ride it out</h1></div><span class="chip-s">${S.wins.length} beaten</span></div>
-      ${opts.length > 1 ? `<div class="lbl">What's the urge?</div><div class="chips" style="margin-bottom:6px">${opts.map(([id, l]) => `<button class="chip${urge.h === id ? ' on' : ''}" data-act="urgeH" data-h="${id}">${esc(l)}</button>`).join('')}</div>` : ''}
-      <p class="muted small">An urge builds, peaks and fades, usually within minutes. You don't have to win an argument with it. Just outlast it.</p>
+    let panel = '';
+    if (ext) { try { panel = ext.panel() || ''; } catch (e) { panel = ''; } }
+    return `<div class="hdr"><div><div class="eyebrow">SOS</div><h1>${ext && ext.title ? esc(ext.title) : 'Ride it out'}</h1></div><span class="chip-s">${S.wins.length} beaten</span></div>
+      ${opts.length > 1 ? `<div class="lbl">What's going on?</div><div class="chips" style="margin-bottom:6px">${opts.map(([id, l]) => `<button class="chip${urge.h === id ? ' on' : ''}" data-act="urgeH" data-h="${id}">${esc(l)}</button>`).join('')}</div>` : ''}
+      ${panel}
+      <p class="muted small">${ext && ext.blurb ? esc(ext.blurb) : "An urge builds, peaks and fades, usually within minutes. You don't have to win an argument with it. Just outlast it."}</p>
       <div class="sos-wrap">${ringSVG(running ? 1 : 0, 'var(--accent)', 'sos-ring')}
         <div class="breath" id="breath"><div class="breath-circle"></div><div class="breath-txt"><div id="breath-txt">${running ? 'Breathe in' : sos && sos.done ? 'You made it' : 'Pick a timer'}</div><div class="sos-time" id="sos-time">${running ? '' : 'Breathe with the circle'}</div></div></div></div>
-      ${sos && sos.done ? `<div class="card center"><h2>Time's up. Did the urge pass?</h2><div class="row-btns"><button class="primary" data-act="sosWin">Yes, log the win</button><button class="ghost" data-act="sosStart" data-m="5">Still there, 5 more</button></div></div>`
+      ${sos && sos.done ? `<div class="card center"><h2>Time's up. Did it pass?</h2><div class="row-btns"><button class="primary" data-act="sosWin">Yes, log the win</button><button class="ghost" data-act="sosStart" data-m="5">Still there, 5 more</button></div></div>`
         : running ? `<div class="row-btns"><button class="ghost" data-act="sosStop">Stop</button><button class="primary" data-act="sosWin">It passed. I won</button></div>`
           : `<div class="row-btns">${[3, 5, 10].map(m => `<button class="${m === 5 ? 'primary' : 'ghost'}" data-act="sosStart" data-m="${m}">${m} min</button>`).join('')}</div>
-             <div class="center"><button class="ghost sm" data-act="sosWin">I already beat one, log it</button></div>`}
-      ${builds.length ? `<div class="card"><div class="lbl">Try a swap instead</div><p class="muted small">Pick one or more. They count toward those habits when you log the win.</p>
+             <div class="center"><button class="ghost sm" data-act="sosWin">I already got through one, log it</button></div>`}
+      ${builds.length && !ext ? `<div class="card"><div class="lbl">Try a swap instead</div><p class="muted small">Pick one or more. They count toward those habits when you log the win.</p>
         ${builds.map(b => `<button class="swap${urge.sw.includes(b.id) ? ' on' : ''}" data-act="swapT" data-h="${b.id}"><span class="ic">${esc(b.icon)}</span><span class="grow"><b>${esc(b.swap)}</b><small>${b.swapAmt > 0 ? `Counts toward ${esc(b.name)}` : 'A quick healthy swap'}</small></span><span class="ck">${urge.sw.includes(b.id) ? '✓' : ''}</span></button>`).join('')}</div>` : ''}
-      <div class="center"><button class="ghost sm" data-act="gaveIn">${gave}</button></div>
+      ${ext ? '' : `<div class="center"><button class="ghost sm" data-act="gaveIn">${gave}</button></div>`}
       <div class="card"><div class="lbl">The 4 D's</div><div class="dees">
         <div><b>Delay</b>Wait out the timer before you decide anything.</div>
         <div><b>Deep breathe</b>In 4, hold 4, out 4, hold 4.</div>
         <div><b>Drink water</b>A full glass, slowly. Cold is better.</div>
         <div><b>Do something else</b>Move, change rooms, use your hands.</div></div></div>
       ${whyCard()}
-      ${plans.length ? `<div class="card"><div class="lbl">Your if-then plans</div>${plans.map(x => `<div class="it"><div><b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.</div></div>`).join('')}</div>` : ''}
+      ${plans.length ? `<div class="card"><div class="lbl">Your if-then plans</div>${plans.map(x => `<div class="it"><div>${uh.kind === 'cut' ? `<b>If</b> ${esc(x.when)}, <b>then</b> I will ${esc(x.action)}.` : `<b>${esc(x.when)}</b>, I will ${esc(x.action)}.`}</div></div>`).join('')}</div>` : ''}
       <details class="card learn"><summary>Urge surfing, step by step</summary><ol class="list small">
-        <li>Notice where you feel the urge: mouth, chest, hands, stomach.</li>
+        <li>Notice where you feel it: mouth, chest, hands, stomach.</li>
         <li>Rate it from 1 to 10. Breathe slowly and just watch it.</li>
         <li>Picture it as a wave: it builds, crests and breaks. You're riding it, not fighting it.</li>
         <li>Re-rate it every minute. Notice it shrinking.</li></ol></details>
       ${partner}
       ${uh && isNicotine(uh) ? '<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18007848669">📞 Call 1-800-QUIT-NOW (free coaching)</a>' : ''}
-      ${uh && isAlcohol(uh) ? '<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18006624357">📞 SAMHSA Helpline 1-800-662-4357 (free, 24/7)</a>' : ''}`;
+      ${uh && isAlcohol(uh) ? '<a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:18006624357">📞 SAMHSA Helpline 1-800-662-4357 (free, 24/7)</a>' : ''}
+      <a class="ghost block center" style="text-decoration:none;margin-top:8px" href="tel:988">💚 In crisis? Call or text 988</a>`;
   }
   function sosTick() {
     if (!sos || sos.done || view !== 'sos') return;
@@ -1460,6 +1671,9 @@
       } else if (h.kind === 'clock') {
         const s = clockStatus(h, k), m = outMin(h, k);
         lines.push(`${h.icon} ${h.name}: ${s === 'open' ? `stop time ${fmtMin(cutoffFor(h, k))}` : s === 'off' ? 'day off ✅' : s === 'worked' ? 'worked on a day off ❌' : `clocked out ${fmtMin(m)} ${s === 'ok' ? '✅' : '❌'}`}`);
+      } else if (h.kind === 'spend') {
+        const w = spendWeek(h, k);
+        if (w.budget != null) lines.push(`${h.icon} ${h.name}: ${cash(w.spent)} of ${cash(w.budget)} this week ${w.on ? '✅' : '❌'}`);
       } else {
         const g = goalFor(h, k);
         if (!g) return;
@@ -1468,37 +1682,29 @@
       }
     });
     lines.push(`Urges beaten: ${S.wins.length}`);
-    if (active('cut').some(h => perUnit(h) > 0)) lines.push(`Money saved: ${money(totalSaved())}`);
+    if (active('cut').some(h => perUnit(h) > 0) || active('spend').length) lines.push(`Money saved: ${money(totalSaved())}`);
     return lines.join('\n');
   }
-  function statsHTML() {
-    const k = today(), saved = totalSaved(), list = active();
+  function progressHTML() {
+    const k = today(), saved = totalSaved();
     let hits = 0, targets = 0;
     active('build').forEach(h => { const w = weekInfo(h, k); hits += Math.min(w.hits, w.perWeek); targets += w.perWeek; });
     const reward = S.rewardName && S.rewardCost > 0 ? saved / S.rewardCost : null;
-    const partnerBtn = S.partnerPhone ? `<a class="primary block center" style="text-decoration:none" href="${esc(smsLink(S.partnerPhone, reportText()))}">💬 Text my report to ${esc(S.partnerName || 'my partner')}</a>` : '';
-    const row = h => {
-      let s;
-      if (h.kind === 'cut') { const st = cutStreak(h); s = h.phase === 'measure' ? 'Counting baseline' : `${st.ok}/${st.total} days under limit · ${st.cur}-day streak`; }
-      else if (h.kind === 'clock') { const cs = clockStats(h); s = `${cs.ok}/${cs.wd} work days on time · ${cs.run}-day streak`; }
-      else { const w = weekInfo(h, k); s = `${w.hits}/${w.perWeek} days this week · ${streakText(buildStreak(h)).toLowerCase()}`; }
-      return `<button class="hrow" data-act="openHabit" data-h="${h.id}"><span class="ic">${esc(h.icon)}</span><span class="grow"><b>${esc(h.name)}</b><small>${esc(s)}</small></span><span class="chev">›</span></button>`;
-    };
-    return `<div class="hdr"><div><div class="eyebrow">Since ${esc(fmtDate(trackStart()))}</div><h1>Progress</h1></div></div>
-      <div class="tiles2">
-        ${active('cut').length ? `<div class="tile"><div class="tv okc">${money(saved)}</div><div class="tl">money saved</div></div>` : ''}
-        <div class="tile"><div class="tv">${S.wins.length}</div><div class="tl">urges beaten</div></div>
-        ${targets ? `<div class="tile"><div class="tv">${hits}<span class="muted" style="font-size:15px">/${targets}</span></div><div class="tl">good-habit goals this week</div></div>` : ''}
-        <div class="tile"><div class="tv">${list.length}</div><div class="tl">habits going</div></div>
-      </div>
+    const tiles = [];
+    if (active('cut').length || active('spend').length) tiles.push(`<div class="tile"><div class="tv okc">${money(saved)}</div><div class="tl">money saved</div></div>`);
+    tiles.push(`<div class="tile"><div class="tv">${S.wins.length}</div><div class="tl">urges beaten</div></div>`);
+    if (targets) tiles.push(`<div class="tile"><div class="tv">${hits}<span class="muted" style="font-size:15px">/${targets}</span></div><div class="tl">good-habit goals this week</div></div>`);
+    return `<div class="tiles${tiles.length}">${tiles.join('')}</div>
       ${reward != null ? `<div class="card"><div class="lbl">Saving for: ${esc(S.rewardName)}</div><div class="bar"><i style="width:${(clamp(reward, 0, 1) * 100).toFixed(1)}%"></i></div>
-        <p class="small">${money(saved)} of ${money(S.rewardCost)}${reward >= 1 ? ' — <b class="okc">you earned it! 🎉</b>' : ''}</p></div>` : ''}
-      ${list.length ? `<div class="card list-card"><div class="lbl" style="padding-top:4px">Each habit · tap for details</div>${list.map(row).join('')}</div>` : ''}
-      <div class="card"><div class="lbl">Accountability</div>
-        <p class="small">A daily check-in with someone you trust keeps you honest. Send it every evening.</p>
-        ${partnerBtn}
-        <button class="ghost block" style="margin-top:8px" data-act="share">Share report…</button>
-        ${S.partnerPhone ? '' : '<p class="muted small">Add an accountability partner in More to text them in one tap.</p>'}</div>`;
+        <p class="small">${money(saved)} of ${money(S.rewardCost)}${reward >= 1 ? ' — <b class="okc">you earned it! 🎉</b>' : ''}</p></div>` : ''}`;
+  }
+  function accountabilityHTML() {
+    const partnerBtn = S.partnerPhone ? `<a class="primary block center" style="text-decoration:none" href="${esc(smsLink(S.partnerPhone, reportText()))}">💬 Text my report to ${esc(S.partnerName || 'my partner')}</a>` : '';
+    return `<div class="card"><div class="lbl">Accountability</div>
+      <p class="small">A daily check-in with someone you trust keeps you honest. Send it every evening.</p>
+      ${partnerBtn}
+      <button class="ghost block" style="margin-top:8px" data-act="share">Share report…</button>
+      ${S.partnerPhone ? '' : '<p class="muted small">Add an accountability partner in Settings (⚙) to text them in one tap.</p>'}</div>`;
   }
 
   /* ---------- More ---------- */
@@ -1629,16 +1835,20 @@
   }
 
   /* ---------- render ---------- */
+  const EXT = { views: {}, tabs: {}, acts: {}, ticks: [], sos: [], backups: [], resets: [], today: [], after: [] };
   function render() {
     const root = $('#view');
     document.body.classList.toggle('setup', !S.setupDone);
     if (!S.setupDone) { $('#tabs').hidden = true; root.innerHTML = setupHTML(); return; }
     $('#tabs').hidden = false;
-    const fn = { today: todayHTML, habits: habitsHTML, habit: habitHTML, sos: sosHTML, stats: statsHTML, more: moreHTML }[view] || todayHTML;
+    if (view === 'stats') view = 'habits';
+    const views = { today: todayHTML, habits: habitsHTML, habit: habitHTML, sos: sosHTML, more: moreHTML };
+    const fn = views[view] || EXT.views[view] || todayHTML;
     root.innerHTML = fn();
-    const tab = view === 'habit' ? 'habits' : view;
+    const tab = view === 'habit' ? 'habits' : EXT.tabs[view] || view;
     $$('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
     if (view === 'sos') sosTick();
+    EXT.after.forEach(f => { try { f(view); } catch (e) { console.error(e); } });
   }
   const go = v => { view = v; render(); window.scrollTo(0, 0); };
 
@@ -1666,6 +1876,13 @@
   const hOf = el => H(el.dataset.h);
   const ACT = {
     tab: el => { curH = null; go(el.dataset.tab); },
+    spendAdd: el => { const h = hOf(el); if (h) spendModal(h); },
+    spendDel: el => {
+      const h = hOf(el), e = h && h.ents.find(x => String(x.t) === el.dataset.t);
+      if (!e) return;
+      h.ents = h.ents.filter(x => x !== e); save(); render();
+      toast(`Deleted ${money(e.amt)}`, 'Undo', () => { h.ents.push(e); h.ents.sort((a, b) => a.t - b.t); save(); render(); });
+    },
     openHabit: el => { curH = el.dataset.h; go('habit'); },
     goSOS: () => go('sos'),
     closeModal: () => closeModal(),
@@ -1859,6 +2076,7 @@
       const h = urge.h ? H(urge.h) : null;
       sos = null; urge.sw = [];
       if (h && h.kind === 'cut') { logCut(h); go('today'); toast("Logged. Tag what triggered it, then back to the plan."); }
+      else if (h && h.kind === 'spend') { go('today'); spendModal(h); }
       else { go('today'); toast("That's okay. Every urge you ride out makes the next one easier."); }
     },
     fixDay: el => {
@@ -1903,7 +2121,7 @@
     },
     export: async () => {
       const name = `stepwise-backup-${today()}.json`;
-      const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(backupData())], { type: 'application/json' });
       try {
         const file = new File([blob], name, { type: 'application/json' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Stepwise backup' }); return; }
@@ -1914,8 +2132,8 @@
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     },
     import: () => { const f = $('#importFile'); if (f) f.click(); },
-    reset: () => confirmModal('Reset everything?', '<p>This deletes every habit, plan, log and setting on this phone. It cannot be undone. Back up first if you might want it.</p>', 'Delete all', () => {
-      localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY);
+    reset: () => confirmModal('Reset everything?', '<p>This deletes every habit, plan, log, journal entry and setting on this phone. It cannot be undone. Back up first if you might want it.</p>', 'Delete all', () => {
+      localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); EXT.resets.forEach(f => { try { f(); } catch (e) { /* ignore */ } });
       S = normalize(fresh()); dirty(); _sc.clear(); view = 'today'; curH = null; setup = { step: 0, picks: [], drafts: [] }; render(); window.scrollTo(0, 0);
     }, true),
     pickT: el => {
@@ -1951,11 +2169,17 @@
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act]');
     if (!el) return;
-    const f = ACT[el.dataset.act];
+    const f = ACT[el.dataset.act] || EXT.acts[el.dataset.act];
     if (!f) return;
     e.preventDefault();
     f(el, e);
   });
+  function backupData() {
+    const o = Object.assign({}, S), ex = {};
+    EXT.backups.forEach(b => { try { const v = b.get(); if (v != null) ex[b.key] = v; } catch (e) { /* ignore */ } });
+    if (Object.keys(ex).length) o.extras = ex;
+    return o;
+  }
   function setPath(obj, path, v) {
     const parts = path.split('.');
     let o = obj;
@@ -1978,6 +2202,7 @@
       if (el.dataset.hb === 'link') v = el.value || null;
       if (['name', 'icon', 'unit', 'units'].includes(el.dataset.hb) && !String(v).trim()) return;
       if (el.dataset.hb === 'quick') v = Math.max(1, Math.round(num(v, 1)));
+      if (el.dataset.hb === 'cats') { v = String(el.value).split(',').map(x => x.trim()).filter(Boolean); if (!v.length) return; }
       setPath(h, el.dataset.hb, v);
       save();
       $$('[data-live]').forEach(n => { if (n.dataset.live === 'cost:' + h.id) n.innerHTML = costText(h); });
@@ -1989,6 +2214,8 @@
       if (f === 'amount') draft.amountSet = true;
       if (f === 'level' && !draft.amountSet) draft.amount = Math.max(1, Math.round(num(v) * 0.15));
       if (f === 'units') draft.unit = singular(v);
+      if (f === 'from') draft.fromSet = true;
+      if (f === 'level' && draft.kind === 'spend' && !draft.fromSet) { draft.from = v; const fi = document.querySelector('[data-plan="from"]'); if (fi) fi.value = v; }
       const pv = $('#pe-preview');
       if (pv) pv.innerHTML = previewHTML(draft);
     }
@@ -2002,9 +2229,12 @@
         const data = JSON.parse(r.result);
         const v2 = data && Array.isArray(data.habits), v1 = data && Array.isArray(data.puffs);
         if (!v2 && !v1) throw new Error('bad');
-        const desc = v2 ? `It has ${plural(data.habits.length, 'habit')}.` : `It's a PuffDown backup with ${data.puffs.length.toLocaleString()} puffs logged.`;
+        const desc = v2 ? `It has ${plural(data.habits.length, 'habit')}${data.extras && data.extras.journal ? ' and your journal' : ''}.` : `It's a PuffDown backup with ${data.puffs.length.toLocaleString()} puffs logged.`;
         confirmModal('Restore this backup?', `<p>${desc} This replaces everything currently on this phone.</p>`, 'Restore', () => {
-          S = v2 ? normalize(data) : migrateV1(data); dirty(); _sc.clear(); save(); view = 'today'; curH = null; toast('Backup restored'); render();
+          const extras = data.extras; delete data.extras;
+          S = v2 ? normalize(data) : migrateV1(data); dirty(); _sc.clear(); save();
+          if (extras) EXT.backups.forEach(b => { if (extras[b.key] !== undefined) { try { b.set(extras[b.key]); } catch (e) { /* ignore */ } } });
+          view = 'today'; curH = null; toast('Backup restored'); render();
         });
       } catch (err) { toast("That file isn't a Stepwise or PuffDown backup"); }
     };
@@ -2017,6 +2247,7 @@
   setInterval(() => {
     if (view === 'sos' && sos && !sos.done) sosTick();
     $$('[data-tm]').forEach(n => { const s = S.timers[n.dataset.tm]; if (s) n.textContent = mmss(Date.now() - s); });
+    EXT.ticks.forEach(f => { try { f(); } catch (e) { /* ignore */ } });
   }, 250);
   setInterval(() => {
     const k = today();
@@ -2034,5 +2265,29 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 
-  render();
+  window.Stepwise = {
+    get S() { return S; }, get view() { return view; },
+    save, render, go, toast, modal, closeModal, confirmModal, modalOpen, isTyping,
+    esc, pad, clamp, num, plural, money, mmss, ringSVG, C, uid,
+    today, dayKey, addDays, daysBetween, dayStartTs, weekStart, fmtDate, fmtDay, fmtTime,
+    H, active, valOn, hitOn, goalFor,
+    markDone(tpl) {
+      const h = S.habits.find(x => x.tpl === tpl && !x.archived && x.kind === 'build');
+      if (!h || !goalFor(h, today())) return null;
+      const k = today();
+      if (h.type === 'check') { if (valOn(h, k) >= 1) return null; h.days[k] = 1; } else addVal(h, k, h.quick || 1);
+      save();
+      return h;
+    },
+    addView(name, fn, tab) { EXT.views[name] = fn; if (tab) EXT.tabs[name] = tab; },
+    addActs(o) { Object.assign(EXT.acts, o); },
+    addTick(f) { EXT.ticks.push(f); },
+    addSos(o) { EXT.sos.push(o); },
+    addBackup(o) { EXT.backups.push(o); },
+    onReset(f) { EXT.resets.push(f); },
+    addTodayCard(f) { EXT.today.push(f); },
+    onRender(f) { EXT.after.push(f); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => render());
+  else setTimeout(render, 0);
 })();
